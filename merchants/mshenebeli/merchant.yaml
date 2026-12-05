@@ -1,0 +1,8 @@
+id: merchant_mshenebeli
+name_ka: მშენებელი
+name_en: Mshenebeli Supply
+payee: GE29TB7777777777777703
+trust: 90
+# Solana Devnet rail (spec-solana §5.3, ADR-0016): the payee wallet comes from this registry only (R3).
+accepted_rails: [solana, tbc]
+solana_wallet: 2612qCUNTqeiMU9GMU3oNBVm7vEShaCPwvZEUoaLKbTF

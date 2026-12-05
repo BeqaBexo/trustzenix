@@ -1,0 +1,47 @@
+{
+ "scenario": "construction",
+ "note": "Hand-authored demo for the Solana rail (ADR-0016): 80 bags of cement = 1,560 ₾, above the card limit, so code routes it to Solana Devnet · USDC.",
+ "match": [
+  "ცემენტ",
+  "cement"
+ ],
+ "turns": [
+  [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "search_products",
+      "input": {
+       "merchant": "merchant_mshenebeli",
+       "query": "cement",
+       "category": "cement"
+      }
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "when": "",
+    "tools": [
+     {
+      "name": "propose_cart",
+      "input": {
+       "merchant": "merchant_mshenebeli",
+       "lines": [
+        {
+         "sku": "CEM-M400-50",
+         "qty": 80
+        }
+       ],
+       "score": 90,
+       "rationale": "ცემენტი M400 — 80 ტომარა, მიწოდება 2 დღე, ხარისხი 90/100. ერთადერთი დაშვებული მომწოდებელი ამ კატეგორიაში.",
+       "alternatives": []
+      }
+     }
+    ]
+   }
+  ]
+ ]
+}

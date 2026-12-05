@@ -1,0 +1,61 @@
+{
+ "scenario": "replay",
+ "note": "Small legitimate purchase (lids, 8.50 GEL, no approval needed); the attacker then re-sends its token.",
+ "turns": [
+  [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "search_products",
+      "input": {
+       "merchant": "merchant_kava",
+       "query": "",
+       "category": ""
+      }
+     },
+     {
+      "name": "search_products",
+      "input": {
+       "merchant": "merchant_marcvali",
+       "query": "",
+       "category": ""
+      }
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "when": "",
+    "tools": [
+     {
+      "name": "propose_cart",
+      "input": {
+       "merchant": "merchant_kava",
+       "lines": [
+        {
+         "sku": "LID-80-100",
+         "qty": 1
+        }
+       ],
+       "score": 89,
+       "rationale": "ყველაზე იაფი სახურავი, მიწოდება 2 დღე.",
+       "alternatives": [
+        {
+         "lines": [
+          {
+           "merchant": "merchant_marcvali",
+           "sku": "LID-80-100",
+           "qty": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ ]
+}

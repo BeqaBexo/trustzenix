@@ -1,0 +1,16 @@
+.venv
+.env
+keys
+data
+**/__pycache__
+.pytest_cache
+.ruff_cache
+web/*
+!web/src
+web/src/*
+!web/src/locales
+web/dist
+web/.angular
+docs
+tests
+!tests/fixtures

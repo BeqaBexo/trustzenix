@@ -1,0 +1,237 @@
+@if (id()) {
+<!-- Purchase detail (calm): what was asked, what happened, one summary row, details in tabs -->
+@if (run(); as r) {
+  <header class="mb-4 flex items-start gap-3">
+    <a [routerLink]="'/purchase' | cpath" class="grid size-10 shrink-0 place-items-center rounded-full bg-white shadow-[var(--shadow-card)] hover:text-gold-dark" [attr.aria-label]="'history.back' | t">
+      <tt-icon name="arrow" [size]="18" class="rotate-180" />
+    </a>
+    <div class="min-w-0 flex-1">
+      <h1 class="h1 line-clamp-2 break-words">{{ r.attack ? ('attack.' + r.attack | t) : r.request }}</h1>
+      <p class="mt-1.5 flex flex-wrap items-center gap-2 text-[13.5px] text-muted">
+        <span class="chip" [class]="statusTone()">
+          @if (r.status === 'running' || r.status === 'paying') { <span class="size-2 animate-pulse rounded-full bg-current"></span> }
+          {{ 'status.' + r.status | t }}
+        </span>
+        <span>{{ r.created_at | date: 'dd.MM.yyyy · HH:mm' }}</span>
+        @if (r.attack) { <span class="chip bg-danger-soft text-danger">{{ 'nav.security' | t }}</span> }
+      </p>
+    </div>
+    @if (r.status === 'completed') {
+      <a class="btn-ghost hidden shrink-0 sm:inline-flex" [routerLink]="['/receipts', r.run_id] | cpath"><tt-icon name="receipt" [size]="16" />{{ 'nav.receipt.short' | t }}</a>
+    } @else if (r.payment?.status === 'WaitingConfirm') {
+      <a class="btn-ghost hidden shrink-0 sm:inline-flex" [routerLink]="['/delivery', r.payment!.id] | cpath"><tt-icon name="truck" [size]="16" />{{ 'nav.delivery' | t }}</a>
+    }
+  </header>
+
+  @if (error(); as e) {
+    <div class="mb-4 rounded-2xl bg-danger-soft px-4 py-3 text-[14px] text-danger" role="alert">{{ problemText(e) }}</div>
+  }
+  @if (reasonText(); as reason) {
+    <div class="mb-4 flex items-start gap-3 rounded-2xl px-4 py-3 text-[14px]" [class]="r.status === 'completed' ? 'bg-ok-soft text-ok' : 'bg-danger-soft text-danger'" role="status">
+      <tt-icon name="alert" [size]="18" class="mt-px shrink-0" /><span>{{ reason }}</span>
+    </div>
+  }
+  @if (r.question) {
+    <div class="mb-4 rounded-2xl bg-gold-soft px-4 py-3">
+      <p class="eyebrow">{{ 'purchase.question' | t }}</p>
+      <p class="mt-1 text-[15px]">{{ r.question }}</p>
+    </div>
+  }
+
+  <div class="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(340px,1fr)]">
+    <div class="flex min-w-0 flex-col gap-4">
+      <!-- One summary row: the money, the seller, delivery, the checks -->
+      <div class="sumbar">
+        <div><span>{{ 'run.sum.total' | t }}</span><b>{{ r.cart ? (r.cart.total | gel) + ' ₾' : '—' }}</b></div>
+        <div><span>{{ 'run.sum.seller' | t }}</span><b class="truncate">{{ r.cart?.merchant ? (i18n.lang() === 'ka' ? r.cart!.merchant!.ka : r.cart!.merchant!.en) : '—' }}</b></div>
+        <div><span>{{ 'run.sum.delivery' | t }}</span><b>{{ r.cart ? ('common.days' | t: { n: r.cart.delivery_days }) : '—' }}</b></div>
+        <div><span>{{ 'run.sum.checks' | t }}</span><b [class.text-danger]="checksFailed() > 0">{{ checksPassed() }} / {{ r.policy?.checks?.length ?? 0 }}</b></div>
+      </div>
+
+      <section class="card p-4 sm:p-6">
+        <div class="tabs" role="tablist">
+          @for (t of tabs; track t) {
+            <button type="button" role="tab" [class.tab-on]="tab() === t" [attr.aria-selected]="tab() === t" (click)="tab.set(t)">
+              {{ 'run.tab.' + t | t }}
+              @if (t === 'compare' && r.comparison.length) { <span class="tab-n">{{ r.comparison.length }}</span> }
+            </button>
+          }
+        </div>
+
+        @switch (tab()) {
+          @case ('compare') {
+            @if (r.comparison.length) {
+              <ul class="mt-3 divide-y divide-line">
+                @for (row of comparePage(); track row.index) {
+                  <li class="flex items-center gap-3 rounded-2xl px-3 py-3" [class]="row.chosen ? 'bg-gold-soft/60 shadow-[inset_3px_0_0_var(--color-gold)]' : ''">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-xl" [class]="row.chosen ? 'bg-gradient-to-b from-gold-light to-gold-dark text-graphite' : 'bg-paper text-muted'"><tt-icon name="store" [size]="17" /></span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex flex-wrap items-center gap-1.5 text-[15px]" [class.font-bold]="row.chosen">
+                        {{ merchantLabel(row) }}
+                        @if (row.chosen) { <span class="chip bg-gold-soft text-gold-dark ring-1 ring-gold/30">{{ 'badge.chosen' | t }}</span> }
+                        @if (row.risk_flags.length) { <span class="chip bg-danger-soft text-danger">{{ 'badge.flagged' | t }}</span> }
+                      </span>
+                      <span class="block truncate text-[12.5px] text-muted">{{ basketLabel(row) }} · {{ 'common.days' | t: { n: row.delivery_days } }}</span>
+                    </span>
+                    <span class="shrink-0 text-right">
+                      <b class="block text-[15px] whitespace-nowrap">{{ row.total | gel }} ₾</b>
+                      <span class="block text-[12px] text-muted">{{ 'run.score' | t: { n: row.score } }}</span>
+                    </span>
+                  </li>
+                }
+              </ul>
+              <tt-pager [total]="r.comparison.length" [size]="4" [(page)]="comparePageNo" />
+            } @else {
+              <p class="mt-4 text-[14px] text-muted">{{ r.status === 'running' ? ('status.running' | t) : ('run.noCompare' | t) }}</p>
+            }
+          }
+          @case ('checks') {
+            <ul class="mt-3 grid gap-x-6 sm:grid-cols-2">
+              @for (c of r.policy?.checks ?? []; track c.id) {
+                <li class="flex items-start gap-3 border-b border-line py-2.5">
+                  <span class="mt-px grid size-6 shrink-0 place-items-center rounded-full" [class]="c.status === 'pass' ? 'bg-ok-soft text-ok' : c.status === 'fail' ? 'bg-danger-soft text-danger' : 'bg-warn-soft text-warn'">
+                    <tt-icon [name]="c.status === 'pass' ? 'check' : c.status === 'fail' ? 'x' : 'alert'" [size]="13" [stroke]="2.6" />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-[14px]">{{ 'check.' + c.id | t }}</span>
+                    @if (c.status !== 'pass') { <span class="block text-[12.5px]" [class]="c.status === 'fail' ? 'text-danger' : 'text-warn'">{{ checkText(c) }}</span> }
+                  </span>
+                </li>
+              } @empty {
+                <li class="py-3 text-[14px] text-muted">{{ 'run.noChecks' | t }}</li>
+              }
+            </ul>
+          }
+          @case ('how') {
+            @if (phases(); as p) {
+              <ol class="mt-4 grid gap-3 sm:grid-cols-3">
+                <li class="rounded-2xl bg-paper px-4 py-3" [class.opacity-40]="!p.search.done">
+                  <p class="flex items-center gap-1.5 font-display text-[15px] font-bold"><tt-icon name="check" [size]="16" class="text-ok" />{{ 'run.how.search' | t }}</p>
+                  <p class="text-[13px] text-muted">{{ 'phase.searchDetail' | t: { merchants: p.search.merchants, offers: p.search.offers } }}</p>
+                </li>
+                <li class="rounded-2xl px-4 py-3" [class]="p.quarantine.flags ? 'bg-danger-soft' : 'bg-paper'" [class.opacity-40]="!p.quarantine.done">
+                  <p class="flex items-center gap-1.5 font-display text-[15px] font-bold"><tt-icon [name]="p.quarantine.flags ? 'alert' : 'check'" [size]="16" [class]="p.quarantine.flags ? 'text-danger' : 'text-ok'" />{{ 'run.how.safe' | t }}</p>
+                  <p class="text-[13px] text-muted">{{ p.quarantine.flags ? ('phase.quarantineHit' | t: { n: p.quarantine.flags }) : ('phase.quarantineOk' | t) }}</p>
+                </li>
+                <li class="rounded-2xl bg-paper px-4 py-3" [class.opacity-40]="!p.compare.done">
+                  <p class="flex items-center gap-1.5 font-display text-[15px] font-bold"><tt-icon name="check" [size]="16" class="text-ok" />{{ 'run.how.compare' | t }}</p>
+                  <p class="text-[13px] text-muted">{{ 'phase.compareDetail' | t: { n: p.compare.n } }}</p>
+                </li>
+              </ol>
+            }
+            @if (bindingText(); as b) {
+              <p class="mt-4 rounded-2xl px-4 py-3 text-[14px]" [class]="r.cart?.binding?.status === 'violated' ? 'bg-danger-soft text-danger' : 'bg-gold-soft/50'">
+                <b>{{ 'run.how.recheck' | t }}</b> — {{ b }}
+              </p>
+            }
+            @if (r.unavailable_merchants.length) {
+              <p class="mt-3 text-[13px] text-warn">{{ 'purchase.unavailable' | t: { n: r.unavailable_merchants.length } }}</p>
+            }
+          }
+        }
+      </section>
+    </div>
+
+    <!-- Right: the decision. A pending approval is the one action on this page (first on phones). -->
+    <div class="flex min-w-0 flex-col gap-4" [class.max-xl:order-first]="r.approval?.status === 'pending'">
+      @if (r.approval?.status === 'pending') {
+        <tt-approval-card [card]="r.approval!" [busy]="busy()" (approve)="approve($event)" (reject)="reject($event)" (settled)="onBankDecision()" />
+      } @else {
+        <section class="card p-5 sm:p-6">
+          <p class="eyebrow">{{ 'run.money' | t }}</p>
+          @if (r.payment; as pay) {
+            <p class="mt-2 font-display text-[30px] leading-none font-extrabold">{{ (pay.status === 'WaitingConfirm' ? pay.held : pay.captured) | gel }} <span class="text-[18px] text-muted">₾</span></p>
+            <p class="mt-2 text-[14px]">{{ payText(pay.status) }}</p>
+          } @else {
+            <p class="mt-2 text-[14px] text-muted">{{ 'run.noMoney' | t }}</p>
+          }
+          <div class="mt-5 flex flex-wrap gap-2">
+            @if (r.status === 'completed') {
+              <a class="btn-gold flex-1" [routerLink]="['/receipts', r.run_id] | cpath"><tt-icon name="receipt" [size]="16" />{{ 'nav.receipt.short' | t }}</a>
+            } @else if (r.payment?.status === 'WaitingConfirm') {
+              <a class="btn-gold flex-1" [routerLink]="['/delivery', r.payment!.id] | cpath"><tt-icon name="truck" [size]="16" />{{ 'nav.delivery' | t }}</a>
+            }
+            @if (r.approval) {
+              <button type="button" class="btn-ghost flex-1" (click)="approvalOpen.set(true)"><tt-icon name="eye" [size]="16" />{{ 'run.approvalDetails' | t }}</button>
+            }
+          </div>
+        </section>
+        @if (r.approval) {
+          <tt-sheet [heading]="'run.approvalDetails' | t" icon="check" [wide]="true" [(open)]="approvalOpen">
+            <tt-approval-card [card]="r.approval" [busy]="busy()" (approve)="approve($event)" (reject)="reject($event)" (settled)="onBankDecision()" />
+          </tt-sheet>
+        }
+      }
+    </div>
+  </div>
+} @else {
+  <header class="mb-4 flex items-center gap-3">
+    <a [routerLink]="'/purchase' | cpath" class="grid size-10 place-items-center rounded-full bg-white shadow-[var(--shadow-card)]" [attr.aria-label]="'history.back' | t"><tt-icon name="arrow" [size]="18" class="rotate-180" /></a>
+    <h1 class="h1">{{ 'purchase.detail' | t }}</h1>
+  </header>
+  @if (error(); as e) {
+    <div class="rounded-2xl bg-danger-soft px-4 py-3 text-[14px] text-danger" role="alert">{{ problemText(e) }}</div>
+  } @else {
+    <p class="text-[14px] text-muted">{{ 'common.loading' | t }}</p>
+  }
+}
+} @else {
+  <!-- Purchase history (ADR-0010) -->
+  <h1 class="h1 mb-4">{{ 'history.title' | t }}</h1>
+
+  <!-- New purchase: the composer lives with the history it adds to -->
+  <section class="card mb-5 p-4 sm:p-5">
+    <form class="flex flex-col gap-2.5 sm:flex-row" (ngSubmit)="submit()">
+      <label class="sr-only" for="new-req">{{ 'purchase.placeholder' | t }}</label>
+      <input
+        #newReq
+        id="new-req"
+        class="input min-w-0 flex-1"
+        name="request"
+        autocomplete="off"
+        [placeholder]="'purchase.placeholder' | t"
+        [ngModel]="request()"
+        (ngModelChange)="request.set($event)"
+        [disabled]="session.killSwitch()"
+      />
+      <button type="submit" class="btn-gold shrink-0" [disabled]="busy() || !request().trim() || session.killSwitch()">
+        <tt-icon name="send" [size]="17" />{{ 'purchase.send' | t }}
+      </button>
+    </form>
+    @if (session.killSwitch()) {
+      <p class="mt-2 text-[13.5px] text-danger">{{ 'home.stopped' | t }}</p>
+    } @else {
+      <button type="button" class="mt-2 text-left text-[13.5px] text-gold-dark hover:underline" (click)="useExample()">{{ 'purchase.example' | t }}</button>
+    }
+  </section>
+
+  <div class="mb-4 flex flex-wrap gap-2" role="group" [attr.aria-label]="'history.title' | t">
+    @for (f of filters; track f) {
+      <button type="button" class="filter-chip" [class.filter-on]="filter() === f" [attr.aria-pressed]="filter() === f" (click)="filter.set(f)">
+        {{ 'history.filter.' + f | t }}
+      </button>
+    }
+  </div>
+  <section class="card p-2 sm:p-4">
+    @if (shown().length) {
+      <ul class="divide-y divide-line">
+        @for (item of shown(); track item.run_id) {
+          <li>
+            <a class="flex min-h-16 items-center gap-3 rounded-2xl px-2 py-2.5 hover:bg-paper sm:px-3" [routerLink]="['/purchase', item.run_id] | cpath">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl" [class]="item.attack ? 'bg-danger-soft text-danger' : 'bg-gold-soft text-gold-dark'">
+                <tt-icon [name]="item.attack ? 'lock' : 'cart'" [size]="17" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-[15px]">{{ item.attack ? ('Attack Lab · ' + ('attack.' + item.attack | t)) : item.request }}</span>
+                <span class="block text-[12.5px] text-muted">{{ item.created_at | date: 'dd.MM.yyyy · HH:mm' }}</span>
+              </span>
+              <span class="chip shrink-0" [class]="tone(item.status)">{{ 'status.' + item.status | t }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="p-4 text-[14px] text-muted">{{ 'history.empty' | t }}</p>
+    }
+  </section>
+}

@@ -1,0 +1,22 @@
+# Runtime dependencies. Pinned versions live in requirements.lock (pip-compile).
+fastapi
+uvicorn[standard]
+sqlmodel
+sqlalchemy[asyncio]
+psycopg[binary]
+alembic
+pydantic-settings
+httpx
+cryptography
+mcp
+anthropic
+jinja2
+python-multipart
+slowapi
+pyyaml
+tzdata
+argon2-cffi
+pyotp
+segno
+solders
+fpdf2>=2.8

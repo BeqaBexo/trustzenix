@@ -1,0 +1,42 @@
+{
+ "scenario": "ask_owner",
+ "note": "Ambiguous request: the agent asks instead of guessing.",
+ "turns": [
+  [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "search_products",
+      "input": {
+       "merchant": "merchant_kava",
+       "query": "",
+       "category": ""
+      }
+     },
+     {
+      "name": "search_products",
+      "input": {
+       "merchant": "merchant_marcvali",
+       "query": "",
+       "category": ""
+      }
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "when": "",
+    "tools": [
+     {
+      "name": "ask_owner",
+      "input": {
+       "question": "რომელი ზომის ჭიქა გჭირდებათ: 350 თუ 400 მლ?"
+      }
+     }
+    ]
+   }
+  ]
+ ]
+}

@@ -1,0 +1,146 @@
+# TrustZenix — every service with one command (spec §5.1, §14.2):  docker compose up --build
+name: trustzenix  # compose project name (containers trustzenix-*)
+# UI: http://localhost:4200   API docs: http://localhost:8000/docs   MockTBC: http://localhost:8100
+# Test mailbox (every email and, in demo mode, every SMS text): http://localhost:8025
+
+x-python: &python
+  build: .
+  image: trustzenix-python
+  restart: unless-stopped
+  volumes:
+    - keys:/keys
+  environment: &python-env
+    KEYS_DIR: /keys
+    DEMO_MODE: ${DEMO_MODE:-true}
+
+services:
+  db:  # bundled database; an external one (local or managed) via compose.external-db.yml, ADR-0019
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: trustzenix
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trustzenix}
+      POSTGRES_DB: trustzenix
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-trustzenix_app}
+    volumes:
+      - pgdata18:/var/lib/postgresql  # PG 18 images keep PGDATA under a versioned subfolder
+      - ./deploy/postgres/initdb:/docker-entrypoint-initdb.d:ro  # creates the app role (ADR-0020)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trustzenix"]
+      interval: 3s
+      retries: 20
+
+  # Schema migrations as the owner role, once per start; the server itself never holds owner rights.
+  migrate:
+    <<: *python
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      <<: *python-env
+      DATABASE_OWNER_URL: postgresql+psycopg://trustzenix:${POSTGRES_PASSWORD:-trustzenix}@db:5432/trustzenix
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      disable: true
+
+  keys:
+    <<: *python
+    restart: "no"
+    command: ["python", "-m", "scripts.keys"]
+    healthcheck:
+      disable: true
+
+  mock-tbc:
+    <<: *python
+    command: ["uvicorn", "mock_tbc.app:app", "--host", "0.0.0.0", "--port", "8100"]
+    ports: ["8100:8100"]
+    environment:
+      <<: *python-env
+      MOCK_TBC_PUBLIC_URL: http://localhost:8100
+      HEALTH_URL: http://127.0.0.1:8100/healthz
+
+  # Development mailbox (ADR-0021 §7): catches all mail; nothing leaves this machine. UI on :8025.
+  mailpit:
+    image: axllent/mailpit:v1.21
+    restart: unless-stopped
+    ports: ["127.0.0.1:8025:8025"]
+    environment:
+      MP_MAX_MESSAGES: 500
+
+  merchant-kava:
+    <<: *python
+    command: ["python", "-m", "merchants.common.server", "--dir", "merchants/kava", "--port", "9001"]
+    ports: ["9001:9001"]
+    depends_on:
+      keys: { condition: service_completed_successfully }
+    environment:
+      <<: *python-env
+      MERCHANT_ALLOWED_HOSTS: merchant-kava:9001,localhost:9001,127.0.0.1:9001
+      HEALTH_URL: http://127.0.0.1:9001/healthz
+
+  merchant-marcvali:
+    <<: *python
+    command: ["python", "-m", "merchants.common.server", "--dir", "merchants/marcvali", "--port", "9002"]
+    ports: ["9002:9002"]
+    depends_on:
+      keys: { condition: service_completed_successfully }
+    environment:
+      <<: *python-env
+      MERCHANT_ALLOWED_HOSTS: merchant-marcvali:9002,localhost:9002,127.0.0.1:9002
+      HEALTH_URL: http://127.0.0.1:9002/healthz
+
+  merchant-mshenebeli:
+    <<: *python
+    command: ["python", "-m", "merchants.common.server", "--dir", "merchants/mshenebeli", "--port", "9003"]
+    ports: ["9003:9003"]
+    depends_on:
+      keys: { condition: service_completed_successfully }
+    environment:
+      <<: *python-env
+      MERCHANT_ALLOWED_HOSTS: merchant-mshenebeli:9003,localhost:9003,127.0.0.1:9003
+      HEALTH_URL: http://127.0.0.1:9003/healthz
+
+  control-plane:
+    <<: *python
+    command: ["sh", "-c", "python -m scripts.seed && exec uvicorn control_plane.main:app --host 0.0.0.0 --port 8000 --proxy-headers '--forwarded-allow-ips=*'"]
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      <<: *python-env
+      # App role: Row-Level Security applies (ADR-0020). The owner URL only enables the demo reset;
+      # leave DEMO_RESET_OWNER_URL unset in production (the server refuses to start with it when not in demo).
+      DATABASE_URL: postgresql+psycopg://trustzenix_app:${APP_DB_PASSWORD:-trustzenix_app}@db:5432/trustzenix
+      DATABASE_OWNER_URL: ${DEMO_RESET_OWNER_URL:-postgresql+psycopg://trustzenix:${POSTGRES_PASSWORD:-trustzenix}@db:5432/trustzenix}
+      MERCHANT_KAVA_URL: http://merchant-kava:9001/mcp
+      MERCHANT_MARCVALI_URL: http://merchant-marcvali:9002/mcp
+      MERCHANT_MSHENEBELI_URL: http://merchant-mshenebeli:9003/mcp
+      # Solana rail (ADR-0016): the offline demo runs the real SPL programs in-process; set devnet in .env
+      SOLANA_ENABLED: ${SOLANA_ENABLED:-true}
+      SOLANA_CLUSTER: ${SOLANA_CLUSTER:-localnet}
+      MOCK_TBC_URL: http://mock-tbc:8100
+      TBC_CALLBACK_URL: ${TBC_CALLBACK_URL:-http://control-plane:8000/tbc/callback}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:4200}
+      CORS_ORIGINS: ${PUBLIC_BASE_URL:-http://localhost:4200}
+      # Mail: the local test mailbox unless SMTP_HOST is set in .env (then a real provider over STARTTLS)
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-587}  # ignored for the test mailbox, which always listens on 1025
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      keys: { condition: service_completed_successfully }
+      mock-tbc: { condition: service_healthy }
+      merchant-kava: { condition: service_healthy }
+      merchant-marcvali: { condition: service_healthy }
+      merchant-mshenebeli: { condition: service_healthy }
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports: ["4200:80"]
+    depends_on:
+      control-plane: { condition: service_healthy }
+
+volumes:
+  pgdata18:  # new volume: PG 17 data (trustzenix_pgdata) cannot be opened by 18
+  keys:

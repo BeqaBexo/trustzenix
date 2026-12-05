@@ -1,0 +1,59 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: trustzenix
+          POSTGRES_PASSWORD: trustzenix
+          POSTGRES_DB: trustzenix_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U trustzenix" --health-interval 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://trustzenix:trustzenix@localhost:5432/trustzenix_test
+      LLM_PROVIDER: replay
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip, cache-dependency-path: requirements*.lock }
+      - run: pip install -r requirements.lock -r requirements-dev.lock
+      - name: Lint (ruff)
+        run: ruff check . && ruff format --check .
+      - name: Tests (policy, firewall, mandates, audit, payments, e2e)
+        run: pytest -q
+      - name: Attack Lab regression (5/5, 0 GEL)
+        run: pytest -q tests/attacks
+      - name: Dependency audit
+        run: pip-audit -r requirements.lock
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: web }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npm run i18n:check
+      - run: npm test -- --watch=false
+      - run: npm run build

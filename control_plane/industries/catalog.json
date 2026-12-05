@@ -1,0 +1,14 @@
+{
+  "profiles": [
+    {"code": "FASHION_DISCOUNT", "lifecycle": "HOLD_CAPTURE", "name_ka": "ბრენდული სამოსი ფასდაკლებით", "name_en": "Branded fashion on discount"},
+    {"code": "IMPORT_LANDED_COST", "lifecycle": "HOLD_CAPTURE", "name_ka": "იმპორტი EU / US / CN", "name_en": "Import from EU / US / CN"},
+    {"code": "CRYPTO_DIP_REVERSAL", "lifecycle": "INSTANT_WALLET_TRANSFER", "name_ka": "კრიპტო: ვარდნა და აღმავალი ტრენდი", "name_en": "Crypto: dip and reversal"},
+    {"code": "AUTO_AUCTION_AI", "lifecycle": "BID_WIN_PAY", "name_ka": "ავტოიმპორტი აუქციონიდან", "name_en": "Car import from auctions"}
+  ],
+  "demo_companies": [
+    {"key": "DRESSUP", "profile_code": "FASHION_DISCOUNT", "business": "Dressup", "business_ka": "Dressup", "website": "https://dressup.ge", "base_currency": "GEL", "sort": 1},
+    {"key": "EXTRA_GE", "profile_code": "IMPORT_LANDED_COST", "business": "Extra.ge", "business_ka": "Extra.ge", "website": "https://extra.ge", "base_currency": "GEL", "sort": 2},
+    {"key": "SOLANA_CRYPTO", "profile_code": "CRYPTO_DIP_REVERSAL", "business": "Solana Crypto", "business_ka": "Solana კრიპტო", "website": "https://solana.com", "base_currency": "GEL", "sort": 3},
+    {"key": "AUTO_IMPORT", "profile_code": "AUTO_AUCTION_AI", "business": "Auto Import", "business_ka": "ავტოიმპორტიორი", "website": null, "base_currency": "GEL", "sort": 4}
+  ]
+}

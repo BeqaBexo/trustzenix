@@ -1,0 +1,31 @@
+[project]
+name = "trustzenix"
+version = "0.1.0"
+description = "Agent Trust Layer: AI procurement within signed mandates, Hold-to-Verify payments over TBC E-Commerce."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["web", "control_plane/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "ASYNC", "DTZ", "PT"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]  # asserts in tests; Georgian text is intentional
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "DTZ"]
+"control_plane/agent/prompts.py" = ["E501"]  # prompt prose
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+markers = [
+  "db: needs PostgreSQL (started automatically with testcontainers)",
+]
+filterwarnings = [
+  "ignore::DeprecationWarning:testcontainers.*",
+  "ignore:(?s).*session.exec:DeprecationWarning",
+]

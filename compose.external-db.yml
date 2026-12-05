@@ -1,0 +1,33 @@
+# External PostgreSQL instead of the bundled `db` container (ADR-0019): a local server or a managed one.
+# Turn it on in .env (Compose reads these from the project's .env):
+#   COMPOSE_PATH_SEPARATOR=;
+#   COMPOSE_FILE=docker-compose.yml;compose.external-db.yml
+#   DOCKER_DATABASE_URL=postgresql+psycopg://trustzenix_app:<password>@host.docker.internal:5433/trustzenix
+#   DOCKER_DATABASE_OWNER_URL=postgresql+psycopg://trustzenix:<password>@host.docker.internal:5433/trustzenix
+#   DEMO_RESET_OWNER_URL=<the owner URL>   # demo only: lets Settings → reset wipe the demo data
+# Managed/remote servers: add ?sslmode=verify-full (or at least require) to the URLs. Create the app role
+# first (LOGIN, no superuser, no BYPASSRLS) — see ADR-0020.
+services:
+  db:
+    profiles: ["bundled-db"]  # never started in this mode
+
+  migrate:
+    environment:
+      DATABASE_OWNER_URL: ${DOCKER_DATABASE_OWNER_URL:?set DOCKER_DATABASE_OWNER_URL in .env (ADR-0020)}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on: !reset {}
+
+  control-plane:
+    environment:
+      DATABASE_URL: ${DOCKER_DATABASE_URL:?set DOCKER_DATABASE_URL in .env (ADR-0019)}
+      DATABASE_OWNER_URL: ${DEMO_RESET_OWNER_URL:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # Linux hosts; Docker Desktop already provides it
+    depends_on: !override
+      migrate: { condition: service_completed_successfully }
+      keys: { condition: service_completed_successfully }
+      mock-tbc: { condition: service_healthy }
+      merchant-kava: { condition: service_healthy }
+      merchant-marcvali: { condition: service_healthy }
+      merchant-mshenebeli: { condition: service_healthy }

@@ -1,0 +1,180 @@
+<header class="ph">
+  <div class="ph-text">
+    <h1 class="ph-title">
+      {{ isActive() ? ('mandate.activeTitle' | t) : ('mandate.title' | t) }}
+      @if (isActive()) { <span class="badge" data-tone="ok">{{ 'mandate.status.active' | t }}</span> }
+    </h1>
+    <p class="ph-lead">{{ (isActive() ? 'mandate.codeDecides' : 'mandate.lead') | t }}</p>
+  </div>
+  @if (isActive()) {
+    <div class="ph-actions">
+      <button type="button" class="btn-ghost !text-danger" [disabled]="busy()" (click)="revoke()"><tt-icon name="x" [size]="16" />{{ 'mandate.revoke' | t }}</button>
+      <button type="button" class="btn-dark" (click)="startNew()"><tt-icon name="rules" [size]="16" />{{ 'mandate.newVersion' | t }}</button>
+    </div>
+  }
+</header>
+
+@if (error(); as e) {
+  <div class="callout mb-4" data-tone="danger" role="alert"><tt-icon name="alert" [size]="17" />{{ 'common.error' | t }}</div>
+}
+@if (binding() && busy()) {
+  <div class="callout mb-4" data-tone="gold" role="status"><tt-icon name="card" [size]="17" />{{ 'mandate.binding' | t }}</div>
+}
+
+@if (isActive()) {
+  @if (shown(); as terms) {
+    <div class="tabs" role="tablist" [attr.aria-label]="'nav.mandate' | t">
+      <button type="button" role="tab" [class.tab-on]="tab() === 'rules'" [attr.aria-selected]="tab() === 'rules'" (click)="tab.set('rules')"><tt-icon name="rules" [size]="15" />{{ 'mandate.tab.rules' | t }}</button>
+      <button type="button" role="tab" [class.tab-on]="tab() === 'repeat'" [attr.aria-selected]="tab() === 'repeat'" (click)="tab.set('repeat')"><tt-icon name="refresh" [size]="15" />{{ 'rep.title' | t }}</button>
+    </div>
+
+    @if (tab() === 'rules') {
+      <div class="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <!-- Limits, each as one plain sentence -->
+        <section class="panel" aria-labelledby="m-terms">
+          <div class="panel-h"><h2 id="m-terms"><tt-icon name="rules" [size]="17" />{{ 'mandate.panel.terms' | t }}</h2></div>
+          <div class="panel-b !py-1">
+            <div class="fact">
+              <span class="fact-ico"><tt-icon name="card" [size]="17" /></span>
+              <p class="fact-t">{{ 'mandate.fact.month' | t }}
+                @if (session.budget(); as b) { <span>{{ 'mandate.fact.monthLeft' | t: { v: (b.remaining | gel) } }}</span> }
+              </p>
+              <b class="fact-v">{{ terms.limits.monthly_cap | gel }} ₾</b>
+            </div>
+            <div class="fact">
+              <span class="fact-ico"><tt-icon name="user" [size]="17" /></span>
+              <p class="fact-t">{{ 'mandate.fact.approval' | t }}</p>
+              <b class="fact-v">{{ terms.limits.approval_threshold | gel }} ₾</b>
+            </div>
+            <div class="fact">
+              <span class="fact-ico"><tt-icon name="cart" [size]="17" /></span>
+              <p class="fact-t">{{ 'mandate.fact.order' | t }}</p>
+              <b class="fact-v">{{ terms.limits.per_order_cap | gel }} ₾</b>
+            </div>
+            <div class="fact">
+              <span class="fact-ico"><tt-icon name="truck" [size]="17" /></span>
+              <p class="fact-t">{{ 'mandate.fact.delivery' | t }}</p>
+              <b class="fact-v">{{ 'common.days' | t: { n: terms.constraints.max_delivery_days } }}</b>
+            </div>
+            <div class="fact">
+              <span class="fact-ico"><tt-icon name="clock" [size]="17" /></span>
+              <p class="fact-t">{{ 'mandate.fact.valid' | t }} <span>{{ 'mandate.kpi.daysLeft' | t: { n: daysLeft(terms.valid_until) } }}</span></p>
+              <b class="fact-v">{{ date(terms.valid_until) }}</b>
+            </div>
+          </div>
+        </section>
+
+        <div class="flex min-w-0 flex-col gap-5">
+          <!-- What, from whom, how it pays -->
+          <section class="panel" aria-labelledby="m-scope">
+            <div class="panel-h"><h2 id="m-scope"><tt-icon name="cart" [size]="17" />{{ 'mandate.sec.scope' | t }}</h2></div>
+            <div class="panel-b">
+              <div class="flex flex-wrap gap-1.5">
+                @for (c of terms.allowed_categories; track c) { <span class="badge" data-tone="gold" data-plain>{{ 'cat.' + c | t }}</span> } @empty { {{ 'common.none' | t }} }
+              </div>
+              <div class="mt-4 grid gap-2 sm:grid-cols-2">
+                <a class="attn flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-semibold" [routerLink]="'/merchants' | cpath">
+                  <tt-icon name="store" [size]="17" class="text-gold-dark" />
+                  <span class="min-w-0 flex-1">{{ 'mandate.merchantsCount' | t: { n: terms.allowed_merchants.length } }}</span>
+                  <tt-icon name="arrow" [size]="14" class="text-gold-dark" />
+                </a>
+                <a class="attn flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-semibold" [routerLink]="'/payments' | cpath">
+                  <tt-icon name="card" [size]="17" class="text-gold-dark" />
+                  <span class="min-w-0 flex-1 truncate">{{ session.mandate()?.card_mask }}
+                    @if (terms.rails?.allowed?.includes('solana')) { · {{ 'rail.crypto' | t }} }
+                  </span>
+                  <tt-icon name="arrow" [size]="14" class="text-gold-dark" />
+                </a>
+              </div>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="m-words">
+            <div class="panel-h"><h2 id="m-words"><tt-icon name="spark" [size]="17" />{{ 'mandate.yourWords' | t }}</h2></div>
+            <blockquote class="panel-b font-display text-[15px] leading-relaxed italic">„{{ terms.source_text }}“</blockquote>
+          </section>
+        </div>
+      </div>
+    } @else {
+      <tt-repeat-orders [threshold]="terms.limits.approval_threshold" />
+    }
+  }
+} @else {
+  <!-- Draft flow: describe → review → sign -->
+  <ol class="steps mb-5" [attr.aria-label]="'mandate.flow' | t">
+    <li class="step" [attr.data-state]="draft() ? 'done' : 'now'"><span class="step-n">1</span><div><b>{{ 'mandate.flow.1' | t }}</b><span>{{ 'mandate.flow.1sub' | t }}</span></div></li>
+    <li class="step" [attr.data-state]="draft() ? 'now' : ''"><span class="step-n">2</span><div><b>{{ 'mandate.flow.2' | t }}</b><span>{{ 'mandate.flow.2sub' | t }}</span></div></li>
+    <li class="step"><span class="step-n">3</span><div><b>{{ 'mandate.flow.3' | t }}</b><span>{{ 'mandate.flow.3sub' | t }}</span></div></li>
+  </ol>
+
+  <div class="grid gap-5 lg:grid-cols-2">
+    <section class="panel flex flex-col" aria-labelledby="m-compose">
+      <div class="panel-h"><h2 id="m-compose"><tt-icon name="spark" [size]="17" />{{ 'mandate.compose' | t }}</h2></div>
+      <div class="panel-b flex flex-1 flex-col gap-3">
+        <label class="sr-only" for="rules">{{ 'mandate.title' | t }}</label>
+        <textarea id="rules" rows="6" class="input min-h-40 flex-1 resize-y text-[15.5px] leading-relaxed" [placeholder]="'mandate.placeholder' | t"
+                  [ngModel]="text()" (ngModelChange)="text.set($event); draft.set(null)"></textarea>
+        <div class="flex flex-wrap gap-2">
+          @for (chip of chips; track chip) {
+            <button type="button" class="chip min-h-9 bg-gold-soft text-gold-dark hover:ring-1 hover:ring-gold/50" (click)="addChip(chip)">{{ chip | t }}</button>
+          }
+          @if (!text()) {
+            <button type="button" class="chip min-h-9 bg-paper text-muted hover:ring-1 hover:ring-line" (click)="useExample()">{{ 'mandate.example' | t }}</button>
+          }
+        </div>
+        <button type="button" class="btn-dark" [disabled]="busy() || text().trim().length < 3" (click)="understand()">
+          <tt-icon name="spark" [size]="18" />{{ 'mandate.understand' | t }}
+        </button>
+        @if (diff().length) {
+          <ul class="callout flex-col !gap-1" data-tone="warn">
+            @for (d of diff(); track d.code) { <li>• {{ diffText(d) }}</li> }
+          </ul>
+        }
+      </div>
+    </section>
+
+    <section class="panel flex flex-col" aria-labelledby="m-preview">
+      <div class="panel-h">
+        <h2 id="m-preview"><tt-icon name="rules" [size]="17" />{{ 'mandate.preview' | t }}</h2>
+        @if (draft()) { <span class="badge" data-tone="gold">{{ 'mandate.understood' | t }}</span> }
+      </div>
+      @if (draft(); as terms) {
+        <dl class="kv panel-b !py-1.5">
+          <div><dt>{{ 'mandate.budget' | t }}</dt><dd>{{ 'mandate.perMonth' | t: { v: (terms.limits.monthly_cap | gel) } }}</dd></div>
+          <div><dt>{{ 'mandate.approval' | t }}</dt><dd>{{ 'mandate.approvalFrom' | t: { v: (terms.limits.approval_threshold | gel) } }}</dd></div>
+          <div><dt>{{ 'mandate.perOrder' | t }}</dt><dd>{{ terms.limits.per_order_cap | gel }} ₾</dd></div>
+          <div><dt>{{ 'mandate.categories' | t }}</dt><dd>{{ categories(terms) }}</dd></div>
+          <div><dt>{{ 'mandate.merchants' | t }}</dt><dd>{{ 'mandate.merchantsCount' | t: { n: terms.allowed_merchants.length } }}</dd></div>
+          <div><dt>{{ 'mandate.delivery' | t }}</dt><dd>≤ {{ 'common.days' | t: { n: terms.constraints.max_delivery_days } }}</dd></div>
+          <div><dt>{{ 'mandate.validUntil' | t }}</dt><dd>{{ date(terms.valid_until) }}</dd></div>
+          <div><dt>{{ 'mandate.card' | t }}</dt><dd>{{ 'mandate.cardOnSign' | t }}</dd></div>
+        </dl>
+        <div class="panel-b !pt-0">
+          <p class="sec-label">{{ 'mandate.rails' | t }}</p>
+          <label class="flex items-center gap-2.5 text-[14px] font-medium">
+            <input type="checkbox" class="size-4 accent-[var(--color-gold-dark)]" [checked]="!!terms.rails?.allowed?.includes('solana')" (change)="toggleSolana($any($event.target).checked)" />
+            {{ 'mandate.railsSolana' | t }}
+          </label>
+          @if (terms.rails?.allowed?.includes('solana')) {
+            <div class="mt-2 flex items-center gap-2">
+              <input class="input !w-36" inputmode="decimal" [attr.aria-label]="'mandate.budgetUsdc' | t" [ngModel]="terms.rails!.budget_usdc" (ngModelChange)="setBudgetUsdc($event)" />
+              <span class="text-[13px] font-semibold text-muted">USDC</span>
+            </div>
+            <p class="mt-1.5 text-[12px] text-muted">{{ 'mandate.budgetUsdcHint' | t }}</p>
+          }
+        </div>
+        <div class="panel-f mt-auto flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <button type="button" class="btn-gold min-h-12 flex-1 text-[15px]" [disabled]="busy()" (click)="sign()">
+            <tt-icon name="shield" [size]="17" />{{ busy() ? ('mandate.signing' | t) : ('mandate.sign' | t) }}
+          </button>
+          <p class="text-[12.5px] sm:max-w-[15rem]">{{ 'mandate.bindHint' | t }}</p>
+        </div>
+      } @else {
+        <div class="empty flex-1 justify-center">
+          <span class="empty-ico"><tt-icon name="rules" [size]="24" /></span>
+          <h3>{{ 'mandate.previewEmpty' | t }}</h3>
+          <p>{{ 'mandate.previewEmptyText' | t }}</p>
+        </div>
+      }
+    </section>
+  </div>
+}

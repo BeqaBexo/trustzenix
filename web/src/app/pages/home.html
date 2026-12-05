@@ -1,0 +1,112 @@
+<h1 class="sr-only">{{ 'home.title' | t }}</h1>
+
+<!-- One screen on laptops (no page scroll): the diagram flexes, the three panels below have a fixed size -->
+<div class="home flex flex-col gap-5">
+
+<!-- The latest purchase, live, as the page's centrepiece -->
+<section class="hero-panel home-hero px-4 py-4 sm:px-6 md:py-2 lg:min-h-0 lg:flex-1" [attr.aria-label]="'pipeline.eyebrow' | t">
+  <tt-trust-pipeline class="block" [run]="data()?.latest_run ?? null" />
+  @if (data()?.latest_run; as r) {
+    <a class="hero-open" [routerLink]="['/purchase', r.run_id] | cpath">
+      {{ 'home.openLatest' | t }} <tt-icon name="arrow" [size]="14" />
+    </a>
+  }
+</section>
+
+@if (error(); as e) {
+  <div class="rounded-2xl bg-danger-soft px-4 py-3 text-[14px] text-danger" role="alert">
+    {{ i18n.has('reason.' + e.code) ? ('reason.' + e.code | t) : ('common.error' | t) }}
+  </div>
+}
+
+<div class="grid shrink-0 gap-5 md:grid-cols-2 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)]">
+  <!-- 1. Numbers by type: each tile opens its screen; month, year or a date range -->
+  <section class="card home-card p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="seg" role="group" [attr.aria-label]="'home.period' | t">
+        @for (p of periods; track p) {
+          <button type="button" [class.seg-on]="period() === p" [attr.aria-pressed]="period() === p" (click)="setPeriod(p)">{{ 'home.period.' + p | t }}</button>
+        }
+      </div>
+      <a [routerLink]="'/purchase' | cpath" [queryParams]="{ new: 1 }" class="btn-gold shrink-0 !min-h-9 !px-3.5 !text-[13px] whitespace-nowrap" [attr.aria-label]="'home.newPurchase' | t"><span aria-hidden="true">+</span>{{ 'home.new' | t }}</a>
+    </div>
+    @if (period() === 'range') {
+      <div class="mt-2.5 flex items-center gap-1.5">
+        <label class="sr-only" for="st-from">{{ 'home.from' | t }}</label>
+        <input id="st-from" type="date" class="date-in flex-1" [max]="to()" [value]="from()" (change)="setRange('from', $any($event.target).value)" />
+        <span class="text-muted">–</span>
+        <label class="sr-only" for="st-to">{{ 'home.to' | t }}</label>
+        <input id="st-to" type="date" class="date-in flex-1" [min]="from()" [value]="to()" (change)="setRange('to', $any($event.target).value)" />
+      </div>
+    }
+    @if (numbers(); as m) {
+      <div class="mt-3 grid grid-cols-2 gap-2.5">
+        <a class="tile" [routerLink]="'/purchase' | cpath"><span class="tile-icon"><tt-icon name="cart" [size]="16" /></span><b>{{ m.purchases }}</b><span>{{ 'home.stat.purchases' | t }}</span></a>
+        <a class="tile" [routerLink]="'/receipts' | cpath"><span class="tile-icon"><tt-icon name="receipt" [size]="16" /></span><b>{{ m.completed }}</b><span>{{ 'home.stat.completed' | t }}</span></a>
+        <a class="tile" [routerLink]="'/purchase' | cpath" [queryParams]="{ filter: 'blocked' }"><span class="tile-icon"><tt-icon name="shield" [size]="16" /></span><b>{{ m.blocked }}</b><span>{{ 'home.stat.blocked' | t }}</span></a>
+        <a class="tile" [routerLink]="'/security' | cpath"><span class="tile-icon"><tt-icon name="lock" [size]="16" /></span><b>{{ m.attacks_stopped }}</b><span>{{ 'home.stat.attacks' | t }}</span></a>
+      </div>
+    }
+  </section>
+
+  <!-- 2. What needs you: ranked by code, top three, each opens the screen that resolves it -->
+  <section class="card home-card p-5 max-md:order-first">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="home-h">{{ 'home.attention' | t }}</h2>
+      @if ((data()?.alerts?.length ?? 0) > 3) {
+        <span class="chip bg-paper text-muted">+{{ data()!.alerts.length - 3 }}</span>
+      }
+    </div>
+    @if (data(); as d) {
+      @if (d.alerts.length) {
+        <ul class="mt-3 flex flex-col gap-2">
+          @for (a of d.alerts.slice(0, 3); track a.kind) {
+            <li>
+              <a class="alert-row" [attr.data-sev]="a.severity" [routerLink]="a.route | cpath">
+                <span class="alert-icon"><tt-icon [name]="alertIcon[a.kind]" [size]="15" /></span>
+                <span class="line-clamp-2 min-w-0 flex-1 text-[13px] leading-snug font-semibold">{{ 'alert.' + a.kind | t: { n: a.count, days: a.days ?? 0 } }}</span>
+                <tt-icon name="arrow" [size]="15" class="shrink-0 opacity-60" />
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="mt-3 flex h-[8.5rem] flex-col items-center justify-center gap-2 rounded-2xl bg-ok-soft text-ok">
+          <span class="grid size-10 place-items-center rounded-full bg-white"><tt-icon name="check" [size]="20" /></span>
+          <span class="text-[14px] font-semibold">{{ 'home.allClear' | t }}</span>
+        </div>
+      }
+    }
+  </section>
+
+  <!-- 3. Recent (fixed: three rows, the rest lives in Purchases) -->
+  <section class="card home-card p-5 md:col-span-2 xl:col-span-1">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="home-h">{{ 'home.recent' | t }}</h2>
+      <a [routerLink]="'/purchase' | cpath" class="inline-flex items-center gap-1 text-[13px] font-semibold text-gold-dark hover:underline">{{ 'home.all' | t }} <tt-icon name="arrow" [size]="14" /></a>
+    </div>
+    @if (data(); as d) {
+      @if (d.recent.length) {
+        <ul class="mt-2 divide-y divide-line">
+          @for (item of d.recent; track item.run_id) {
+            <li>
+              <a class="flex min-h-12 items-center gap-3 py-1.5 hover:text-gold-dark" [routerLink]="['/purchase', item.run_id] | cpath">
+                <span class="grid size-8 shrink-0 place-items-center rounded-xl" [class]="item.attack ? 'bg-danger-soft text-danger' : 'bg-gold-soft text-gold-dark'">
+                  <tt-icon [name]="item.attack ? 'lock' : 'cart'" [size]="15" />
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-[14px]">{{ item.attack ? ('Attack Lab · ' + ('attack.' + item.attack | t)) : item.request }}</span>
+                  <span class="block text-[11.5px] text-muted">{{ item.created_at | date: 'dd.MM · HH:mm' }}</span>
+                </span>
+                <span class="chip shrink-0 !text-[11.5px]" [class]="tone(item.status)">{{ 'status.' + item.status | t }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="mt-3 text-[14px] text-muted">{{ 'home.empty' | t }}</p>
+      }
+    }
+  </section>
+</div>
+</div>

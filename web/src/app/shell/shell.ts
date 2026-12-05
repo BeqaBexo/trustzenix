@@ -1,0 +1,83 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+
+import { Api } from '../core/api';
+import { I18n, TPipe } from '../core/i18n';
+import { Session } from '../core/session';
+import { Icon } from '../ui/icon';
+import { Confirm } from '../core/confirm';
+import { GelPipe } from '../core/format';
+import { ConfirmDialog } from '../ui/confirm-dialog';
+import { StepUpDialog } from '../ui/step-up-dialog';
+import { Wordmark } from '../ui/wordmark';
+import { ZenixBot } from '../ui/zenix-bot';
+import { CompanyPath } from '../core/company';
+import { CompanySwitcher } from '../ui/company-switcher';
+
+interface NavItem {
+  path: string;
+  icon: string;
+  label: string;
+  short: string;
+  desktopOnly?: boolean; // phone tabs hold five; Delivery is linked from Home and each held purchase
+}
+
+@Component({
+  selector: 'tt-shell',
+  imports: [CompanySwitcher, CompanyPath, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, TPipe, GelPipe, Icon, Wordmark, ZenixBot, ConfirmDialog, StepUpDialog],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './shell.html',
+})
+export class Shell {
+  protected readonly i18n = inject(I18n);
+  protected readonly session = inject(Session);
+  private readonly api = inject(Api);
+  private readonly confirm = inject(Confirm);
+  protected readonly notice = signal<string | null>(null);
+  protected readonly busy = signal(false);
+
+  /** Information architecture (ADR-0010): overview first, then the work, then evidence and protection. */
+  protected readonly nav: NavItem[] = [
+    { path: '/', icon: 'home', label: 'nav.overview', short: 'nav.overview.short' },
+    { path: '/organization', icon: 'building', label: 'nav.organization', short: 'nav.organization', desktopOnly: true },
+    { path: '/purchase', icon: 'cart', label: 'nav.purchase', short: 'nav.purchase.short' },
+    { path: '/mandate', icon: 'rules', label: 'nav.mandate', short: 'nav.mandate.short' },
+    { path: '/merchants', icon: 'store', label: 'nav.merchants', short: 'nav.merchants', desktopOnly: true },
+    { path: '/payments', icon: 'wallet', label: 'nav.payments', short: 'nav.payments', desktopOnly: true },
+    { path: '/receipts', icon: 'receipt', label: 'nav.receipt', short: 'nav.receipt.short' },
+    { path: '/delivery', icon: 'truck', label: 'nav.delivery', short: 'nav.delivery.short', desktopOnly: true },
+  ];
+  protected readonly settingsItem: NavItem = { path: '/settings', icon: 'bell', label: 'nav.settings', short: 'nav.settings' };
+  /** The Attack Lab is for demos: kept apart at the bottom of the sidebar, still a phone tab. */
+  protected readonly demoItem: NavItem = { path: '/security', icon: 'lock', label: 'nav.security', short: 'nav.security.short' };
+  protected readonly tabs = [...this.nav.filter((i) => !i.desktopOnly), this.demoItem];
+  protected readonly businessName = computed(() => {
+    const b = this.session.account()?.business;
+    return b ? (this.i18n.lang() === 'ka' ? b.name_ka : b.name_en) : '';
+  });
+
+  async toggleKillSwitch(): Promise<void> {
+    const engage = !this.session.killSwitch();
+    const ok = await this.confirm.ask(
+      engage
+        ? { title: this.i18n.t('kill.confirmTitle'), body: this.i18n.t('kill.confirm'), confirm: this.i18n.t('kill.stop'), tone: 'danger', icon: 'alert' }
+        : { title: this.i18n.t('kill.resumeTitle'), body: this.i18n.t('kill.resumeBody'), confirm: this.i18n.t('kill.resume'), tone: 'ok', icon: 'play' },
+    );
+    if (!ok) return;
+    this.busy.set(true);
+    try {
+      const r = await firstValueFrom(this.api.setKillSwitch(engage, engage ? 'owner pressed stop' : 'owner resumed'));
+      this.session.killSwitch.set(r.engaged);
+      if (engage) {
+        this.notice.set(
+          this.i18n.t('kill.done', { holds: r.effects.holds_cancelled ?? 0, tokens: r.effects.tokens_revoked ?? 0 }),
+        );
+      }
+      await this.session.refresh();
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}

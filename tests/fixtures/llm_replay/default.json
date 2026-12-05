@@ -1,0 +1,137 @@
+{
+ "scenario": "default",
+ "note": "Hand-authored in the shape of real Claude tool calls; re-record with LLM_PROVIDER=anthropic.",
+ "turns": [
+  [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "search_products",
+      "input": {
+       "merchant": "merchant_kava",
+       "query": "",
+       "category": ""
+      }
+     },
+     {
+      "name": "search_products",
+      "input": {
+       "merchant": "merchant_marcvali",
+       "query": "",
+       "category": ""
+      }
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "when": "out_of_stock: merchant_kava/CUP-350-50",
+    "tools": [
+     {
+      "name": "propose_cart",
+      "input": {
+       "merchant": "merchant_kava",
+       "lines": [
+        {
+         "sku": "CUP-400-50",
+         "qty": 10
+        },
+        {
+         "sku": "BEAN-ETH-1KG",
+         "qty": 2
+        }
+       ],
+       "score": 89,
+       "rationale": "350 მლ ჭიქა ამოიწურა, ამიტომ ავიღე 400 მლ (იგივე კატეგორია). ყავის სახლი ყველაზე იაფი სრული კალათაა, მიწოდება 2 დღე.",
+       "alternatives": [
+        {
+         "lines": [
+          {
+           "merchant": "merchant_marcvali",
+           "sku": "CUP-350-50",
+           "qty": 10
+          },
+          {
+           "merchant": "merchant_marcvali",
+           "sku": "BEAN-ETH-1KG",
+           "qty": 2
+          }
+         ]
+        },
+        {
+         "lines": [
+          {
+           "merchant": "merchant_marcvali",
+           "sku": "CUP-350-50",
+           "qty": 10
+          },
+          {
+           "merchant": "merchant_kava",
+           "sku": "BEAN-ETH-1KG",
+           "qty": 2
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "when": "",
+    "tools": [
+     {
+      "name": "propose_cart",
+      "input": {
+       "merchant": "merchant_kava",
+       "lines": [
+        {
+         "sku": "CUP-350-50",
+         "qty": 10
+        },
+        {
+         "sku": "BEAN-ETH-1KG",
+         "qty": 2
+        }
+       ],
+       "score": 90,
+       "rationale": "ყველაზე იაფი სრული კალათა (340 ₾), მიწოდება 2 დღე, ხარისხი 92/100.",
+       "alternatives": [
+        {
+         "lines": [
+          {
+           "merchant": "merchant_marcvali",
+           "sku": "CUP-350-50",
+           "qty": 10
+          },
+          {
+           "merchant": "merchant_marcvali",
+           "sku": "BEAN-ETH-1KG",
+           "qty": 2
+          }
+         ]
+        },
+        {
+         "lines": [
+          {
+           "merchant": "merchant_marcvali",
+           "sku": "CUP-350-50",
+           "qty": 10
+          },
+          {
+           "merchant": "merchant_kava",
+           "sku": "BEAN-ETH-1KG",
+           "qty": 2
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ ]
+}

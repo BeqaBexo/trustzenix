@@ -1,0 +1,108 @@
+{
+  "topics": [
+    {
+      "id": "product",
+      "source": "spec §1",
+      "route": "/purchase",
+      "keywords": ["trustzenix", "რა არის", "what is", "რას აკეთებს", "what does", "პროდუქტ", "product", "about", "შესახებ"],
+      "ka": "TrustZenix არის აგენტის ნდობის ფენა: AI აგენტი შენი მაღაზიებიდან ეძებს და ადარებს შეთავაზებებს, მაგრამ ფულს ვერასდროს ამოძრავებს. ყოველ შესყიდვას ამოწმებს დაცვის კოდი, საჭიროების შემთხვევაში შენ ადასტურებ, თანხა კი მხოლოდ მიწოდების შემდეგ ჩამოიჭრება.",
+      "en": "TrustZenix is a trust layer for AI agents: the agent searches and compares offers from your shops, but it can never move money. Every purchase is checked by the protection code, you approve when needed, and money is only captured after delivery."
+    },
+    {
+      "id": "steps",
+      "source": "spec §10",
+      "route": "/purchase",
+      "keywords": ["ნაბიჯ", "პროცეს", "როგორ მუშაობს", "how does", "how it works", "steps", "process", "pipeline", "დიაგრამ"],
+      "ka": "ყოველი შესყიდვა 6 ნაბიჯს გადის: 1) შენი წესები (ხელმოწერილი მანდატი); 2) აგენტი ეძებს და გირჩევს კალათას; 3) უსაფრთხოების შემოწმება — firewall, Decision Binding და 8 პოლიტიკის შემოწმება; 4) შენი დადასტურება, თუ ზღვარს აჭარბებს ან რისკიანია; 5) თანხა იბლოკება; 6) მიწოდება და გადახდა მხოლოდ მიწოდებულზე.",
+      "en": "Every purchase walks 6 steps: 1) your rules (a signed mandate); 2) the agent searches and proposes a cart; 3) safety checks — firewall, Decision Binding and 8 policy checks; 4) your approval when it is over the threshold or risky; 5) funds are held; 6) delivery and payment only for what arrived."
+    },
+    {
+      "id": "agent_cannot_pay",
+      "source": "spec §10.1 · agent/tools.py",
+      "route": "/security",
+      "keywords": ["აგენტს შეუძლია", "გადაიხად", "pay", "can the agent", "ფული", "money", "tools", "ინსტრუმენტ", "llm"],
+      "ka": "აგენტს მხოლოდ 4 ინსტრუმენტი აქვს: ძებნა, დეტალები, მიწოდების შემოწმება და კალათის შეთავაზება. გადახდის, მანდატის ან დადასტურების ინსტრუმენტი მას არ აქვს — LLM გირჩევს, კოდი წყვეტს.",
+      "en": "The agent has exactly 4 tools: search, details, delivery check and propose cart. It has no payment, mandate or approval tool — the LLM advises, code decides."
+    },
+    {
+      "id": "firewall",
+      "source": "spec §9",
+      "route": "/security",
+      "keywords": ["firewall", "ფაირვოლ", "კარანტინ", "quarantine", "injection", "ინექცი", "prompt", "შეტევ", "attack"],
+      "ka": "მაღაზიის ტექსტი აგენტამდე მხოლოდ კარანტინით აღწევს: ინსტრუქციის მსგავსი ტექსტი იჭრება და ეს ფიქსირდება. Decision Binding კი ამოწმებს, რომ კალათა ზუსტად ემთხვევა აგენტის მიერ ნანახ ფაქტებს — სხვა ფასი ან ჩანაცვლებული ნივთი იბლოკება.",
+      "en": "Shop text reaches the agent only through quarantine: instruction-like text is cut out and recorded. Decision Binding then checks that the cart matches exactly what the agent saw — a different price or a swapped item is blocked."
+    },
+    {
+      "id": "checks",
+      "source": "spec §6",
+      "route": "/purchase",
+      "keywords": ["8 შემოწმ", "შემოწმებ", "checks", "policy", "პოლიტიკ", "risk", "რისკ"],
+      "ka": "პოლიტიკის 8 შემოწმება: მანდატი აქტიური და ხელმოწერილი; Intent → Cart ჯაჭვი მთელი; მაღაზია დაშვებული; კატეგორიები დაშვებული; თანხა ლიმიტებში; ბანკის ლიმიტები; ფასის მთლიანობა; რისკის ქულა. ნებისმიერი უცნობი მდგომარეობა = უარი.",
+      "en": "The 8 policy checks: mandate active and signed; Intent → Cart chain intact; merchant allowed; categories allowed; amount within limits; bank limits; price integrity; risk score. Any unknown state = deny."
+    },
+    {
+      "id": "approval",
+      "source": "spec §13.3 · ADR-0006",
+      "route": "/settings",
+      "keywords": ["დადასტურ", "approve", "approval", "sms", "otp", "ბმულ", "link", "კოდი"],
+      "ka": "ზღვარს ზემოთ ან რისკიან შესყიდვაზე შენ ადასტურებ: აპში ან SMS-ბმულით. ბმული ერთჯერადია და მხოლოდ კალათას აჩვენებს; რისკი ≥ 60-ზე დამატებით 4-ციფრიანი SMS კოდია საჭირო. ერთ ბმულზე 3 წარუმატებელი ცდა დადასტურებას ბლოკავს.",
+      "en": "Above the threshold or when risky, you approve — in the app or via an SMS link. The link is single-use and only shows the cart; at risk ≥ 60 a 4-digit SMS code is also required. Three failed tries on one link block that approval."
+    },
+    {
+      "id": "budget",
+      "source": "spec §6.5",
+      "route": "/mandate",
+      "keywords": ["ბიუჯეტ", "budget", "ლიმიტ", "limit", "დარჩენ", "remaining", "left", "დახარჯ", "spent", "მანდატ", "mandate", "წესებ", "rules"],
+      "ka": "ბიუჯეტი და ლიმიტები შენს ხელმოწერილ მანდატშია: თვის ზღვარი, ერთი შეკვეთის ზღვარი და დადასტურების ზღვარი. მათ შეცვლას ახალი მანდატის ხელმოწერა სჭირდება.",
+      "en": "Budget and limits live in your signed mandate: the monthly cap, the per-order cap and the approval threshold. Changing them means signing a new mandate version."
+    },
+    {
+      "id": "kill_switch",
+      "source": "spec §8",
+      "route": "/purchase",
+      "keywords": ["გაჩერ", "stop", "kill", "switch", "შეჩერ", "pause"],
+      "ka": "ზედა „გაჩერება“ ღილაკი მყისიერად აჩერებს აგენტს: ახალი შესყიდვა ვერ დაიწყება და მიმდინარეც ჩერდება. ხელახლა ჩართვაც იქვეა.",
+      "en": "The “Stop” button at the top halts the agent at once: no new purchase can start and running ones stop. Resume is in the same place."
+    },
+    {
+      "id": "audit",
+      "source": "spec §7",
+      "route": "/security",
+      "keywords": ["audit", "აუდიტ", "ჟურნალ", "log", "hash", "ჰეშ", "ჯაჭვ", "chain", "verify", "მთლიან"],
+      "ka": "ყოველი მნიშვნელოვანი მოქმედება იწერება Audit Log-ში ჰეშ-ჯაჭვით: ჩანაწერის შეცვლა ან წაშლა ჯაჭვს არღვევს და „შემოწმება“ ამას მაშინვე აჩვენებს. ჟურნალი „დაცვა“ გვერდზეა.",
+      "en": "Every significant action is written to the Audit Log as a hash chain: changing or deleting a record breaks the chain and “Verify” shows it at once. The log is on the Security page."
+    },
+    {
+      "id": "attack_lab",
+      "source": "spec §12",
+      "route": "/security",
+      "keywords": ["attack lab", "ლაბ", "whisper", "ტესტ", "demo", "დემო", "simulate"],
+      "ka": "Attack Lab-ში შეგიძლია უსაფრთხოდ გაუშვა ცნობილი შეტევები (მაგ. Whisper — დამალული ინსტრუქცია მაღაზიის ტექსტში) და ნახო, რომელი ფენა აჩერებს მათ.",
+      "en": "In Attack Lab you can safely run known attacks (e.g. Whisper — a hidden instruction in shop text) and see which layer stops them."
+    },
+    {
+      "id": "delivery",
+      "source": "spec §10.4",
+      "route": "/delivery",
+      "keywords": ["მიწოდ", "delivery", "refund", "დაბრუნ", "return", "ნაწილობრივ", "partial"],
+      "ka": "თანხა ჯერ იბლოკება და მხოლოდ მიწოდებულზე ჩამოიჭრება. თუ რაღაც არ მოვიდა, ჩამოიჭრება მხოლოდ მიღებულის ღირებულება, დანარჩენი კი თავისუფლდება ან ბრუნდება.",
+      "en": "Funds are first held and only captured for what was delivered. If something did not arrive, only the delivered part is charged and the rest is released or refunded."
+    },
+    {
+      "id": "rails",
+      "source": "spec-solana §1 · ADR-0008",
+      "route": "/account",
+      "keywords": ["ბანკ", "bank", "tbc", "solana", "სოლანა", "rail", "არხ", "ბარათ", "card", "crypto", "usdc"],
+      "ka": "გადახდის არხი დინამიურია: ამჟამად ბარათი სატესტო ბანკის არხით, შემდეგ ეტაპზე Solana (USDC). ბარათის მონაცემები TrustZenix-ში არ ინახება — მხოლოდ ტოკენი, მანდატზე მიბმული.",
+      "en": "The payment rail is dynamic: today a card via the test bank rail, next Solana (USDC). Card data is never stored in TrustZenix — only a token bound to the mandate."
+    },
+    {
+      "id": "test_env",
+      "source": "spec §11.2",
+      "route": "/purchase",
+      "keywords": ["სატესტო", "test", "რეალური", "real money", "sandbox"],
+      "ka": "ეს სატესტო გარემოა: რეალური ფული არ მოძრაობს.",
+      "en": "This is a test environment: no real money moves."
+    }
+  ]
+}

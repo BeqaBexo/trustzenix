@@ -1,0 +1,26 @@
+# Secrets — never commit
+.env
+keys/
+*.pem
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Data
+data/
+# Web
+web/node_modules/
+web/dist/
+web/.angular/
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Local development tooling (kept on this machine only)
+CLAUDE.md
+.claude/

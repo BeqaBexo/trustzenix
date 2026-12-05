@@ -1,0 +1,8 @@
+# Dev/test tools, constrained to the runtime lock.
+-c requirements.lock
+pytest
+pytest-asyncio
+ruff
+testcontainers[postgres]
+pip-audit
+pre-commit

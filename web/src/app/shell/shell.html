@@ -1,0 +1,200 @@
+<div class="flex min-h-dvh">
+  <!-- Sidebar: full on laptop (≥1024), icon rail on tablet (640–1023), hidden on phone -->
+  <aside
+    class="sidebar no-print sticky top-3 my-3 ml-3 hidden h-[calc(100dvh-1.5rem)] shrink-0 flex-col overflow-hidden rounded-[28px] text-white/80 sm:flex sm:w-[76px] lg:w-[248px]"
+    aria-label="TrustZenix"
+  >
+    <a [routerLink]="'/' | cpath" class="brand-home mx-2 mt-4 mb-6 flex items-center gap-3 rounded-2xl px-2 py-2 lg:px-4" [attr.aria-label]="'nav.home' | t">
+      <span class="brand-mark grid size-11 place-items-center rounded-2xl bg-gradient-to-b from-gold-light to-gold-dark text-graphite shadow-lg">
+        <tt-icon name="shield" [size]="22" [fill]="true" />
+      </span>
+      <span class="hidden lg:block">
+        <tt-wordmark class="text-[22px]" />
+        <span class="mt-1.5 block text-[12.5px] text-white/65">{{ 'brand.tagline' | t }}</span>
+      </span>
+    </a>
+    <!-- The company in use: always visible, switchable (ADR-0020 §3) -->
+    <tt-company-switcher class="mx-3 mb-5" />
+
+    <nav class="flex flex-1 flex-col gap-1.5 px-3">
+      @for (item of nav; track item.path) {
+        <a
+          [routerLink]="item.path | cpath"
+          routerLinkActive="nav-active"
+          [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+          class="nav-item group flex min-h-12 items-center gap-3 rounded-2xl px-3 text-[14.5px]"
+          [attr.title]="item.label | t"
+        >
+          <tt-icon [name]="item.icon" class="nav-icon" />
+          <span class="hidden truncate lg:block">{{ item.label | t }}</span>
+        </a>
+      }
+      <a
+        [routerLink]="settingsItem.path | cpath"
+        routerLinkActive="nav-active"
+        class="nav-item flex min-h-12 items-center gap-3 rounded-2xl px-3 text-[14.5px]"
+        [attr.title]="settingsItem.label | t"
+      >
+        <tt-icon [name]="settingsItem.icon" class="nav-icon" />
+        <span class="hidden truncate lg:block">{{ settingsItem.label | t }}</span>
+      </a>
+      <p class="mt-3 hidden px-3 text-[11px] font-bold tracking-[0.12em] text-white/40 uppercase lg:block">{{ 'nav.demo' | t }}</p>
+      <span class="mx-3 mt-2 block h-px bg-white/10 lg:hidden" aria-hidden="true"></span>
+      <a
+        [routerLink]="demoItem.path | cpath"
+        routerLinkActive="nav-active"
+        class="nav-item flex min-h-12 items-center gap-3 rounded-2xl px-3 text-[14.5px]"
+        [attr.title]="demoItem.label | t"
+      >
+        <tt-icon [name]="demoItem.icon" class="nav-icon" />
+        <span class="hidden truncate lg:block">{{ demoItem.label | t }}</span>
+      </a>
+    </nav>
+
+    <a
+      [routerLink]="'/account' | cpath"
+      routerLinkActive="nav-active"
+      class="nav-item mx-3 mb-4 flex min-h-12 items-center justify-center rounded-2xl lg:hidden"
+      [attr.title]="'account.open' | t"
+      [attr.aria-label]="'account.open' | t"
+    >
+      <tt-icon name="user" class="nav-icon" />
+    </a>
+    @if (session.account(); as a) {
+      <a
+        [routerLink]="'/account' | cpath"
+        routerLinkActive="!ring-gold/60"
+        class="group m-4 hidden rounded-2xl bg-white/[0.07] p-4 text-[13px] leading-6 ring-1 ring-white/10 transition hover:bg-white/[0.1] hover:-translate-y-px hover:ring-gold/50 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none lg:block"
+        [attr.aria-label]="'account.open' | t"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-display text-[15px] font-bold text-white">{{ businessName() }}</span>
+          <tt-icon name="user" [size]="16" class="text-white/45 transition group-hover:text-gold-light" />
+        </div>
+        <div class="text-white/65">{{ a.business.person }} · {{ 'role.' + a.business.role | t }}</div>
+        <div class="text-white/65">
+          {{ 'business.card' | t }} <span class="font-semibold text-gold-light">{{ a.card?.mask ?? '—' }}</span>
+        </div>
+        @if (a.plan; as p) {
+          <div class="text-white/65">{{ 'business.plan' | t }} <span class="font-semibold text-gold-light">{{ p.name }}</span></div>
+        }
+      </a>
+    }
+  </aside>
+
+  <div class="flex min-w-0 flex-1 flex-col">
+
+    <!-- Phone top bar -->
+    <header class="topbar no-print sticky top-0 z-20 flex items-center gap-2 px-3 py-2.5 text-white min-[400px]:gap-3 min-[400px]:px-4 sm:hidden">
+      <a [routerLink]="'/' | cpath" class="brand-home min-w-0 flex-1 rounded-xl" [attr.aria-label]="'nav.home' | t">
+        <tt-wordmark class="text-[17px] whitespace-nowrap min-[400px]:text-[18px]" />
+        <span class="block truncate text-[12px] text-white/60">
+          {{ session.killSwitch() ? ('agent.stopped' | t) : ('agent.active' | t) }} · {{ 'env.test' | t }}
+        </span>
+      </a>
+      @if (session.budget(); as b) {
+        <span class="hidden shrink-0 rounded-full bg-white/10 px-2 py-1 text-[11.5px] font-semibold whitespace-nowrap ring-1 ring-white/15 min-[360px]:inline min-[400px]:px-2.5 min-[400px]:text-[12px]">{{ b.spent.split('.')[0] }} / {{ b.cap.split('.')[0] }} ₾</span>
+      }
+      <tt-company-switcher [compact]="true" />
+      <ng-container *ngTemplateOutlet="langSwitch; context: { compact: true }" />
+      <a
+        [routerLink]="'/account' | cpath"
+        routerLinkActive="bg-gradient-to-b from-gold-light to-gold-dark text-graphite"
+        class="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 text-gold-light ring-1 ring-white/15 min-[400px]:size-10"
+        [attr.aria-label]="'account.open' | t"
+      >
+        <tt-icon name="user" [size]="18" />
+      </a>
+    </header>
+
+    <!-- Desktop/tablet status row: budget, language and the agent's power, together on the right -->
+    <div class="no-print relative z-30 hidden items-center justify-end gap-2.5 px-6 pt-5 sm:flex lg:px-10">
+      <!-- Test environment (spec v2.1 §11.4): a quiet chip, not a banner; the demo's expiry is on the Organization page -->
+      <span class="env-chip mr-auto" role="note" [attr.title]="'banner.test' | t"><span class="env-dot" aria-hidden="true"></span>{{ 'env.test' | t }}</span>
+      @if (session.budget(); as b) {
+        <a [routerLink]="'/mandate' | cpath" class="budget-pill flex min-w-0 items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5" [attr.aria-label]="'budget.month' | t" [title]="'budget.left' | t: { left: (b.remaining | gel) }">
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-gold-light to-gold-dark text-graphite"><tt-icon name="card" [size]="15" /></span>
+          <span class="shrink-0">
+            <span class="block text-[11px] leading-tight whitespace-nowrap text-muted">{{ 'budget.month' | t }}</span>
+            <span class="font-display block leading-tight whitespace-nowrap"><b class="text-[15px]">{{ b.spent | gel }}</b><span class="text-[12px] text-muted"> / {{ b.cap | gel }} ₾</span></span>
+          </span>
+          <span class="hidden h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-[#efe6d3] lg:block"><span class="block h-full rounded-full bg-gradient-to-r from-gold-dark to-gold-light" [style.width.%]="session.budgetPct()"></span></span>
+        </a>
+      }
+      <ng-container *ngTemplateOutlet="langSwitch" />
+      <!-- Kill switch (spec §8): a small power button; green dot = agent working, red = stopped. Hint on hover/focus. -->
+      <button
+        type="button"
+        role="switch"
+        class="agent-power"
+        [class.agent-power-off]="session.killSwitch()"
+        [attr.aria-checked]="!session.killSwitch()"
+        [attr.aria-label]="'kill.switch' | t"
+        [disabled]="busy()"
+        (click)="toggleKillSwitch()"
+      >
+        <tt-icon name="power" [size]="19" [stroke]="2.2" />
+        <span class="agent-power-dot" aria-hidden="true"></span>
+        <span class="agent-power-tip" role="tooltip">
+          <b>{{ session.killSwitch() ? ('agent.stopped' | t) : ('agent.active' | t) }}</b>
+          {{ session.killSwitch() ? ('kill.tipResume' | t) : ('kill.tipStop' | t) }}
+        </span>
+      </button>
+    </div>
+
+    @if (notice(); as n) {
+      <div class="no-print mx-4 mt-3 flex items-start gap-3 rounded-2xl bg-ok-soft px-4 py-3 text-[14px] text-ok sm:mx-6 lg:mx-10" role="status">
+        <tt-icon name="check" />
+        <span class="flex-1">{{ n }}</span>
+        <button type="button" class="opacity-60 hover:opacity-100" (click)="notice.set(null)" aria-label="close"><tt-icon name="x" [size]="16" /></button>
+      </div>
+    }
+
+    <main class="flex-1 px-4 pt-4 pb-28 sm:px-6 sm:pb-10 lg:px-10">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+<tt-zenix-bot />
+<tt-confirm-dialog />
+<tt-step-up-dialog />
+
+<!-- Phone bottom tabs (thumb zone) -->
+<nav
+  class="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden"
+>
+  @for (item of tabs; track item.path) {
+    <a
+      [routerLink]="item.path | cpath"
+      [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+      routerLinkActive="text-gold-dark [&_span.dot]:bg-gradient-to-b [&_span.dot]:from-gold-light [&_span.dot]:to-gold-dark [&_span.dot]:text-graphite"
+      class="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 text-[11.5px] text-muted"
+    >
+      <span class="dot grid size-8 place-items-center rounded-xl bg-paper"><tt-icon [name]="item.icon" [size]="18" /></span>
+      <span class="max-w-full truncate px-1">{{ item.short | t }}</span>
+    </a>
+  }
+</nav>
+
+<ng-template #langSwitch let-compact="compact">
+  <div class="flex shrink-0 rounded-full bg-white p-1 font-semibold shadow-[var(--shadow-card)]" [class]="compact ? 'text-[12px]' : 'text-[13px]'" role="group" aria-label="Language">
+    @for (l of ['ka', 'en']; track l) {
+      <button
+        type="button"
+        class="rounded-full transition"
+        [class.min-h-8]="compact"
+        [class.min-w-9]="compact"
+        [class.px-2]="compact"
+        [class.min-h-9]="!compact"
+        [class.min-w-11]="!compact"
+        [class.px-3]="!compact"
+        [class]="i18n.lang() === l ? 'bg-gradient-to-b from-gold-light to-gold-dark text-graphite' : 'text-muted'"
+        [attr.aria-pressed]="i18n.lang() === l"
+        (click)="i18n.set($any(l))"
+      >
+        {{ l.toUpperCase() }}
+      </button>
+    }
+  </div>
+</ng-template>

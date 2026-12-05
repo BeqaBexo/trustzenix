@@ -1,0 +1,52 @@
+{
+  "email_code": {
+    "ka": [
+      "TrustZenix — დადასტურების კოდი",
+      "თქვენი კოდია {code}. მოქმედებს 15 წუთი. თუ ეს თქვენ არ ყოფილხართ, უბრალოდ უგულებელყავით."
+    ],
+    "en": [
+      "TrustZenix — confirmation code",
+      "Your code is {code}. It is valid for 15 minutes. If this wasn't you, ignore this message."
+    ]
+  },
+  "signup_attempt": {
+    "ka": [
+      "TrustZenix — რეგისტრაციის მცდელობა",
+      "ვიღაცამ სცადა ამ ელფოსტით რეგისტრაცია. ანგარიში უკვე გაქვთ: შედით ჩვეულებრივ. თუ ეს თქვენ არ ყოფილხართ, არაფერი გააკეთოთ."
+    ],
+    "en": [
+      "TrustZenix — sign-up attempt",
+      "Someone tried to sign up with this email. You already have an account: just sign in. If this wasn't you, no action is needed."
+    ]
+  },
+  "mfa_locked": {
+    "ka": [
+      "TrustZenix — შესვლა დაიბლოკა",
+      "[TrustZenix] 5 არასწორი კოდის გამო მეორე საფეხური 15 წუთით დაიბლოკა. თუ ეს თქვენ არ ყოფილხართ, შეცვალეთ პაროლი."
+    ],
+    "en": [
+      "TrustZenix — sign-in locked",
+      "[TrustZenix] After 5 wrong codes the second step is locked for 15 minutes. If this wasn't you, change your password."
+    ]
+  },
+  "phone_code": {
+    "ka": [
+      "",
+      "[TrustZenix] ტელეფონის დადასტურების კოდი: {code} · 10 წთ"
+    ],
+    "en": [
+      "",
+      "[TrustZenix] phone confirmation code: {code} · 10 min"
+    ]
+  },
+  "reset_link": {
+    "ka": [
+      "TrustZenix — პაროლის აღდგენა",
+      "პაროლის შესაცვლელად გახსენით ბმული (მოქმედებს 20 წუთი):\n{url}\n\nთუ ეს თქვენ არ მოგითხოვიათ, არაფერი გააკეთოთ."
+    ],
+    "en": [
+      "TrustZenix — reset your password",
+      "Open this link to choose a new password (valid for 20 minutes):\n{url}\n\nIf you didn't ask for this, no action is needed."
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "ka": {
+    "approval_title": "🛡 TrustZenix · საჭიროა დადასტურება",
+    "risk_line": "რისკი {risk}/100 · ბიუჯეტი შემდეგ: {after} ₾",
+    "expires": "ვადა: {minutes} წთ · თანხა მხოლოდ დაიბლოკება, ჩამოიჭრება მიწოდების შემდეგ",
+    "step_up": "მაღალი რისკი — დაადასტურეთ აპლიკაციაში: {url}",
+    "btn_approve": "✅ დადასტურება",
+    "btn_reject": "✖ უარყოფა",
+    "approved": "✅ დადასტურდა Telegram-ით",
+    "rejected": "✖ უარყოფილია Telegram-ით",
+    "already": "უკვე გადაწყვეტილია ({status})",
+    "expired": "ვადა გავიდა — სთხოვეთ აგენტს ახალი შეთავაზება",
+    "not_allowed": "ამ ქმედების უფლება არ გაქვთ",
+    "step_up_needed": "მაღალი რისკი: დაადასტურეთ აპლიკაციაში",
+    "payment_blocked": "პოლიტიკამ გადახდა დაბლოკა",
+    "failed": "ვერ შესრულდა — სცადეთ აპლიკაციაში",
+    "start": "TrustZenix ბოტი მზადაა. აქ მიიღებთ დასადასტურებელ შესყიდვებს და გაფრთხილებებს."
+  },
+  "en": {
+    "approval_title": "🛡 TrustZenix · approval needed",
+    "risk_line": "Risk {risk}/100 · budget after: {after} GEL",
+    "expires": "Expires in {minutes} min · money is only held, captured after delivery",
+    "step_up": "High risk — approve in the app: {url}",
+    "btn_approve": "✅ Approve",
+    "btn_reject": "✖ Reject",
+    "approved": "✅ Approved in Telegram",
+    "rejected": "✖ Rejected in Telegram",
+    "already": "Already decided ({status})",
+    "expired": "Expired — ask the agent for a fresh quote",
+    "not_allowed": "You are not allowed to do this",
+    "step_up_needed": "High risk: approve in the app",
+    "payment_blocked": "The policy blocked the payment",
+    "failed": "Could not complete — try in the app",
+    "start": "TrustZenix bot is ready. Purchases to approve and alerts arrive here."
+  }
+}
