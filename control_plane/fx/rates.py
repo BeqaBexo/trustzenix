@@ -36,7 +36,7 @@ async def rates_for(settings: Settings, day: date) -> list[FxRate]:
     if settings.fx_provider == "off":
         return []
     cached = await _cached(settings, day)
-    if cached:
+    if len(cached) == len(settings.fx_currencies):
         return cached
     await sync_day(settings, day)
     return await _cached(settings, day)
@@ -53,8 +53,10 @@ async def snapshot(settings: Settings, currency: str, day: date | None = None) -
     return None
 
 
-async def _claim(day: date) -> bool:
-    """Take the day's lease unless it is done or someone else holds it. Committed before any HTTP call."""
+async def _claim(day: date, wanted: int) -> bool:
+    """Take the day's lease unless it is done or someone else holds it. Committed before any HTTP call.
+    A day done with fewer rates than now configured (a currency was added) is fetched again, at most every
+    10 minutes."""
     async with db.session_scope() as s:
         row = (
             await s.execute(
@@ -63,11 +65,12 @@ async def _claim(day: date) -> bool:
                     "VALUES (:d, 'running', 1, now() + make_interval(secs => :lease)) "
                     "ON CONFLICT (sync_date) DO UPDATE SET status = 'running', "
                     "attempts = fx_sync.attempts + 1, lease_until = EXCLUDED.lease_until "
-                    "WHERE fx_sync.status <> 'ok' "
+                    "WHERE (fx_sync.status <> 'ok' OR (fx_sync.rates < :wanted "
+                    "AND fx_sync.finished_at < now() - interval '10 minutes')) "
                     "AND (fx_sync.lease_until IS NULL OR fx_sync.lease_until < now()) "
                     "RETURNING sync_date"
                 ),
-                {"d": day, "lease": LEASE_S},
+                {"d": day, "lease": LEASE_S, "wanted": wanted},
             )
         ).first()
     return row is not None
@@ -77,7 +80,7 @@ async def sync_day(settings: Settings, day: date) -> str:
     """ok | skipped (done or another instance is on it) | failed | off. Safe to call any number of times."""
     if settings.fx_provider == "off":
         return "off"
-    if not await _claim(day):
+    if not await _claim(day, len(settings.fx_currencies)):
         return "skipped"
     fetched = await _fetch(settings, day)  # outside any DB transaction
     async with db.session_scope() as s:
@@ -86,7 +89,7 @@ async def sync_day(settings: Settings, day: date) -> str:
                 s.add(r)
         state = await s.get(FxSync, day)
         assert state is not None
-        state.status = "ok" if fetched else "failed"
+        state.status = "ok" if fetched else "failed"  # a missing currency is retried later (see _claim)
         state.rates, state.finished_at, state.lease_until = len(fetched), clock.now(), None
     log.info("NBG rates for %s: %s (%d)", day, state.status, len(fetched))
     return state.status
@@ -117,14 +120,23 @@ async def _cached(settings: Settings, day: date) -> list[FxRate]:
 
 
 async def _fetch(settings: Settings, day: date) -> list[FxRate]:
-    params = {"currencies": ",".join(settings.fx_currencies), "date": day.isoformat()}
+    """One request per currency: NBG sometimes answers a multi-currency query with an empty list (seen
+    2026-12-05), while single-currency queries keep working. A currency that fails is missing for now and is
+    asked again later (see _claim)."""
+    found: list[FxRate] = []
+    async with httpx.AsyncClient(timeout=settings.fx_timeout_s) as client:
+        for code in settings.fx_currencies:
+            found += await _fetch_one(client, settings.nbg_rates_url, code, day)
+    return found
+
+
+async def _fetch_one(client: httpx.AsyncClient, url: str, code: str, day: date) -> list[FxRate]:
     try:
-        async with httpx.AsyncClient(timeout=settings.fx_timeout_s) as client:
-            r = await client.get(settings.nbg_rates_url, params=params)
-            r.raise_for_status()
-            return parse(r.text)
+        r = await client.get(url, params={"currencies": code, "date": day.isoformat()})
+        r.raise_for_status()
+        return [rate for rate in parse(r.text) if rate.code == code]
     except (httpx.HTTPError, ValueError, KeyError) as exc:
-        log.warning("NBG rates unavailable for %s: %s", day, exc)
+        log.warning("NBG %s rate unavailable for %s: %s", code, day, exc)
         return []
 
 

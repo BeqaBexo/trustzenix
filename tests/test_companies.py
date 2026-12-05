@@ -6,7 +6,10 @@ from collections.abc import AsyncIterator
 
 import httpx
 import pytest
+from sqlmodel import select
 
+from control_plane import db, tenancy
+from control_plane.models import AuditLog, IndustryParameterValue, Tenant
 from control_plane.seed import seed
 from tests.harness import System, build_system
 from tests.identity import csrf, demo_sign_in, onboard, sign_in
@@ -94,8 +97,54 @@ async def test_the_organization_page_shows_only_your_own_company(system: System)
     async with _client(system, auth=False) as c:
         await demo_sign_in(c)
         listed = (await c.get("/companies")).json()["companies"]
-        dressup = (await c.get(f"/companies/{listed[1]['slug']}")).json()["company"]
+        dressup = (await c.get(f"/companies/{listed[0]['slug']}")).json()["company"]
         assert dressup["profile"]["code"] == "FASHION_DISCOUNT"
         assert dressup["base_currency"] == "GEL"
         assert (dressup["timezone"], dressup["members"]) == ("Asia/Tbilisi", 1)
         assert (await c.get("/companies/sadarbazo")).json()["code"] == "tenant_not_found"  # not a member
+
+
+async def test_the_industry_page_follows_the_company_in_the_url(system: System) -> None:
+    async with _client(system, auth=False) as c:
+        await demo_sign_in(c)
+        listed = (await c.get("/companies")).json()["companies"]
+        crypto = await c.get("/industry", headers={"X-Tenant": listed[2]["slug"]})
+        assert crypto.json()["profile"]["code"] == "CRYPTO_DIP_REVERSAL"
+        fields = {f["key"]: f for f in crypto.json()["template"]["fields"]}
+        assert fields["min_drop_pct"]["value"] == "5"
+        assert crypto.json()["template"]["limit_24h_minor"] == 300_000
+        assert (
+            await c.get("/industry", headers={"X-Tenant": "sadarbazo"})
+        ).status_code == 404  # not a member
+
+
+async def test_industry_settings_are_edited_validated_versioned_and_audited(system: System) -> None:
+    async with _client(system, auth=False) as c:
+        await demo_sign_in(c)
+        dressup = (await c.get("/companies")).json()["companies"][0]["slug"]
+        h = await csrf(c) | {"X-Tenant": dressup}
+        before = (await c.get("/industry", headers=h)).json()
+        assert before["profile"]["version"] == 1
+        saved = await c.put("/industry/settings", json={"changes": {"min_discount_pct": "30"}}, headers=h)
+        assert saved.status_code == 200, saved.text
+        fields = {f["key"]: f for f in saved.json()["template"]["fields"]}
+        assert (saved.json()["profile"]["version"], fields["min_discount_pct"]["value"]) == (2, "30")
+        bad = await c.put("/industry/settings", json={"changes": {"default_qty": 9}}, headers=h)
+        assert bad.status_code == 422
+        assert bad.json()["errors"] == [{"field": None, "code": "default_qty_above_max_per_sku"}]
+        locked = await c.put(
+            "/industry/settings", json={"changes": {"recheck_price_before_pay": True, "nope": 1}}, headers=h
+        )
+        assert locked.json()["errors"] == [{"field": "nope", "code": "not_editable"}]
+    with tenancy.use(None):
+        async with db.session_scope() as s:
+            tenant = (await s.exec(select(Tenant).where(Tenant.slug == dressup))).one()
+    with tenancy.use(tenant.id):  # the entry is in Dressup's own chain (RLS)
+        async with db.session_scope() as s:
+            rows = (await s.exec(select(AuditLog).where(AuditLog.event == "industry.settings_changed"))).all()
+    assert len(rows) == 1
+    assert rows[0].payload_json["diff"] == {"min_discount_pct": {"from": "25", "to": "30"}}
+    with tenancy.use(tenant.id):  # stored as key → value, version 2
+        async with db.session_scope() as s:
+            values = (await s.exec(select(IndustryParameterValue))).all()
+    assert [(v.parameter_key, v.value, v.version) for v in values] == [("min_discount_pct", "30", 2)]

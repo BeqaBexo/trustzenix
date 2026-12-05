@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
 
 import { Me, MeCompany, Organization } from './auth';
-import {
+import { IndustryView,
   Account,
   DeviceSession,
   TotpSetup,
@@ -94,6 +94,14 @@ export class Api {
   }
   companies() {
     return this.get<{ companies: MeCompany[]; choices: CompanyChoices }>('/companies');
+  }
+  industry() {
+    return this.get<IndustryView>('/industry');
+  }
+  saveIndustrySettings(changes: Record<string, unknown>) {
+    return this.http
+      .put<IndustryView>(API + '/industry/settings', { changes })
+      .pipe(catchError((e) => throwError(() => toProblem(e))));
   }
   organization(slug: string) {
     return this.get<{ company: Organization }>(`/companies/${encodeURIComponent(slug)}`);
@@ -249,7 +257,7 @@ export class Api {
     return this.get<{ engaged: boolean; reason: string | null }>('/kill-switch');
   }
   setKillSwitch(engaged: boolean, reason: string) {
-    return this.post<{ engaged: boolean; effects: { holds_cancelled?: number; tokens_revoked?: number } }>(
+    return this.post<{ engaged: boolean; effects: { holds_cancelled?: number; tokens_revoked?: number; agent_purchases_stopped?: number } }>(
       '/kill-switch',
       { engaged, reason },
     );

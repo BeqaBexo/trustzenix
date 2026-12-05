@@ -47,6 +47,9 @@ import { Icon } from './icon';
               @if (o.slug === c.slug) { <tt-icon name="check" [size]="16" class="text-gold-dark" /> }
             </button>
           }
+          <a role="menuitem" class="cs-item mt-1 border-t border-line pt-3 text-[14px] text-ink" [routerLink]="'/organization' | cpath" (click)="open.set(false)">
+            <span class="cs-avatar cs-avatar-light" aria-hidden="true"><tt-icon name="building" [size]="15" /></span>{{ 'co.details' | t }}
+          </a>
           @if (!c.is_demo) {
             <a role="menuitem" class="cs-item mt-1 border-t border-line pt-3 text-[14px] font-semibold text-gold-dark" [routerLink]="'/companies/new' | cpath" (click)="open.set(false)">
               <span class="cs-avatar cs-avatar-light" aria-hidden="true">+</span>{{ 'co.add' | t }}

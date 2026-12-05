@@ -34,3 +34,8 @@ National Bank of Georgia (NBG) publishes the official rate for every day through
 The card is still charged in GEL by TBC; the bank's own card FX is not involved. Commercial (TBC) rates can be
 added later as another provider behind the same table.
 Code: `control_plane/fx/`; migration `0008`; tests: `tests/test_fx.py`.
+
+## Amendment (2026-12-05, ADR-0025)
+NBG is asked one currency per request (it answered some multi-currency queries with `[]`); `FX_CURRENCIES`
+defaults to USD, EUR, GBP, CAD (the currencies live sources quote); a day stored with fewer rates than configured
+is asked again, at most every 10 minutes.

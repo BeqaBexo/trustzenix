@@ -1,0 +1,119 @@
+<!-- Journal: header (what this is + actions) · status groups and search · the list (table on desktop, cards on phones) -->
+<header class="jl-head">
+  <div class="jl-head-text">
+    <p class="flex flex-wrap items-center gap-2">
+      <span class="hm-eyebrow">{{ 'jl.eyebrow' | dt }}</span>
+      @if (live()) {
+        <span class="jl-live"><span class="hm-dot hm-dot-live" aria-hidden="true"></span>{{ 'jl.live' | dt }}</span>
+      }
+    </p>
+    <h1 class="jl-title">{{ 'jl.title' | dt }}</h1>
+    <p class="jl-lead">{{ 'jl.lead' | dt }}</p>
+  </div>
+  <div class="jl-actions">
+    <a class="btn-ghost jl-btn" [routerLink]="'/journal/import' | cpath"><tt-icon name="table" [size]="15" />{{ 'jl.import' | dt }}</a>
+    <a class="btn-gold jl-btn" [routerLink]="'/journal/new' | cpath"><span aria-hidden="true">+</span>{{ 'jl.new' | dt }}</a>
+  </div>
+</header>
+
+<div class="jl-bar">
+  <div class="jl-chips" role="tablist" [attr.aria-label]="'jl.groups' | dt">
+    @for (g of groups(); track g.code) {
+      <button type="button" role="tab" class="jl-chip" [class.jl-chip-on]="isOn(g)" [attr.aria-selected]="isOn(g)" [attr.data-tone]="g.tone" (click)="pick(g.code)">
+        {{ text.pick(g.name) }}<span class="jl-chip-n">{{ count(g) }}</span>
+      </button>
+    }
+  </div>
+  <label class="jl-search">
+    <tt-icon name="eye" [size]="15" class="text-muted" />
+    <input class="min-w-0 flex-1 bg-transparent text-[13.5px] outline-none" type="search" [placeholder]="'jl.search' | dt" [attr.aria-label]="'jl.search' | dt" [ngModel]="q()" (ngModelChange)="q.set($event); page.set(1)" />
+  </label>
+</div>
+
+@if (error()) {
+  <p class="login-alert mt-4" role="alert"><tt-icon name="alert" [size]="16" />{{ content() ? ('jl.error' | dt) : ('common.error' | t) }}</p>
+} @else if (loaded() && !rows().length) {
+  <!-- Empty journal: how it works, in three steps, and the two ways to start -->
+  <section class="jl-empty">
+    <span class="empty-ico"><tt-icon name="file" [size]="24" /></span>
+    <h2 class="jl-empty-h">{{ 'jl.emptyTitle' | dt }}</h2>
+    <p class="jl-empty-p">{{ 'jl.emptyBody' | dt }}</p>
+    <ol class="jl-steps">
+      @for (n of [1, 2, 3]; track n) {
+        <li><span class="jl-step-n">{{ n }}</span>{{ 'jl.step' + n | dt }}</li>
+      }
+    </ol>
+    <div class="flex flex-wrap justify-center gap-2">
+      <a class="btn-gold jl-btn" [routerLink]="'/journal/new' | cpath"><span aria-hidden="true">+</span>{{ 'jl.new' | dt }}</a>
+      <a class="btn-ghost jl-btn" [routerLink]="'/journal/import' | cpath"><tt-icon name="table" [size]="15" />{{ 'jl.import' | dt }}</a>
+    </div>
+  </section>
+} @else if (loaded() && !filtered().length) {
+  <section class="jl-empty">
+    <p class="jl-empty-p">{{ 'jl.noMatch' | dt }}</p>
+    <button type="button" class="btn-ghost jl-btn" (click)="clear()">{{ 'jl.clearFilter' | dt }}</button>
+  </section>
+} @else if (loaded()) {
+  <div class="jl-list">
+    <table class="jl-table">
+      <colgroup><col class="w-24" /><col /><col class="w-32" /><col class="w-36" /><col class="w-[29%]" /><col class="w-24" /></colgroup>
+      <thead>
+        <tr>
+          <th>{{ 'jl.col.number' | dt }}</th>
+          <th>{{ 'jl.col.title' | dt }}</th>
+          <th>{{ 'jl.col.priority' | dt }}</th>
+          <th class="text-right">{{ 'jl.col.budget' | dt }}</th>
+          <th>{{ 'jl.col.status' | dt }}</th>
+          <th class="text-right">{{ 'jl.col.updated' | dt }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of shown(); track r.id) {
+          @let v = view(r.status);
+          <tr>
+            <td class="mono text-[12.5px] text-muted"><a class="jr-row-link" [routerLink]="('/journal/' + r.id) | cpath">{{ r.number }}</a></td>
+            <td class="max-w-0">
+              <span class="block truncate font-semibold text-ink">{{ r.title }}</span>
+              <span class="block text-[12px] text-muted">{{ 'jl.lines' | dt: { n: r.line_count || 1 } }}</span>
+            </td>
+            <td><span class="jr-prio" [attr.data-p]="r.priority">{{ 'jl.prio.' + r.priority | dt }}</span></td>
+            <td class="text-right tabular-nums">
+              @if (r.budget) { <b class="font-semibold text-ink">{{ r.budget }}</b> <span class="text-[12px] text-muted">{{ r.currency }}</span> }
+              @else { <span class="text-[12.5px] text-muted">{{ 'jl.noBudget' | dt }}</span> }
+            </td>
+            <td class="max-w-0">
+              <span class="jl-status" [attr.data-tone]="v?.tone ?? 'muted'">
+                <span class="jl-status-dot" [class.jl-status-live]="v?.live" aria-hidden="true"></span>{{ v ? text.pick(v.name) : r.status }}
+              </span>
+              @if (v) { <span class="jl-hint">{{ text.pick(v.hint) }}</span> }
+            </td>
+            <td class="text-right text-[12.5px] text-muted">{{ ago(r.updated_at) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <ul class="jl-cards">
+      @for (r of shown(); track r.id) {
+        @let v = view(r.status);
+        <li>
+          <a class="jl-card" [routerLink]="('/journal/' + r.id) | cpath">
+            <span class="flex items-center justify-between gap-2">
+              <span class="mono text-[12px] text-muted">{{ r.number }}</span>
+              <span class="text-[12px] text-muted">{{ ago(r.updated_at) }}</span>
+            </span>
+            <span class="mt-1 block truncate font-semibold text-ink">{{ r.title }}</span>
+            <span class="mt-2 flex flex-wrap items-center gap-2">
+              <span class="jl-status" [attr.data-tone]="v?.tone ?? 'muted'">
+                <span class="jl-status-dot" [class.jl-status-live]="v?.live" aria-hidden="true"></span>{{ v ? text.pick(v.name) : r.status }}
+              </span>
+              <span class="jr-prio" [attr.data-p]="r.priority">{{ 'jl.prio.' + r.priority | dt }}</span>
+            </span>
+            @if (v) { <span class="jl-hint">{{ text.pick(v.hint) }}</span> }
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+  @if (size()) { <tt-pager [total]="filtered().length" [size]="size()" [(page)]="page" /> }
+}

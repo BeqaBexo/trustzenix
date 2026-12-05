@@ -11,7 +11,15 @@ import pytest
 from sqlmodel import select
 
 from control_plane import db
-from control_plane.models import Approval, AuditLog, Notification, NotificationPrefs, PolicyDecision, Run
+from control_plane.models import (
+    Approval,
+    AuditLog,
+    Notification,
+    NotificationPrefs,
+    NotificationRule,
+    PolicyDecision,
+    Run,
+)
 from control_plane.notify import telegram_worker as worker
 from control_plane.notify.telegram import TelegramClient, sign_callback, verify_callback
 from control_plane.seed import DEMO_TENANT_ID as TENANT_ID
@@ -58,8 +66,8 @@ async def system(pg: None, migrated: str, tmp_path) -> System:
     async with db.session_scope() as s:
         prefs = await s.get(NotificationPrefs, TENANT_ID)
         assert prefs
-        prefs.events_json = prefs.events_json | {"approval_needed": ["web", "telegram"]}
         prefs.quiet_hours_json = {}
+        s.add(NotificationRule(tenant_id=TENANT_ID, event="approval_needed", channels=["telegram"]))
     return sys_
 
 

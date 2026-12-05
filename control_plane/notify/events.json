@@ -1,0 +1,254 @@
+{
+ "events": [
+  {
+   "code": "approval_needed",
+   "label_ka": "საჭიროა დასტური (110)",
+   "label_en": "Approval needed (110)",
+   "sort": 1,
+   "group_code": "approvals",
+   "desc_ka": "როცა შესყიდვა ინდუსტრიის 24-საათიან ლიმიტს აჭარბებს და შენს დასტურს ელოდება (110). დადასტურების ბმული 10 წუთი მოქმედებს.",
+   "desc_en": "When a purchase exceeds the industry's 24-hour limit and waits for your approval (110). The approval link works for 10 minutes.",
+   "channels": [
+    "sms",
+    "email",
+    "telegram"
+   ],
+   "default_channels": [
+    "sms"
+   ],
+   "urgent": true,
+   "amount_based": true
+  },
+  {
+   "code": "payment_captured",
+   "label_ka": "გადახდა შესრულდა",
+   "label_en": "Payment done",
+   "sort": 2,
+   "group_code": "payments",
+   "desc_ka": "როცა Guard-მა გადახდა შეასრულა (0): რა, რამდენი, რომელ მოთხოვნაზე.",
+   "desc_en": "When the Guard has paid (0): what, how much, for which request.",
+   "channels": [
+    "sms",
+    "email",
+    "telegram"
+   ],
+   "default_channels": [],
+   "urgent": false,
+   "amount_based": true
+  },
+  {
+   "code": "payment_failed",
+   "label_ka": "გადახდა ვერ შესრულდა",
+   "label_en": "Payment failed",
+   "sort": 3,
+   "group_code": "payments",
+   "desc_ka": "როცა შესყიდვა გაუქმდა (313) — შეთავაზება შეიცვალა, დასტური არ მოვიდა ან ბანკმა უარყო. ფული არ გადაადგილებულა.",
+   "desc_en": "When a purchase is cancelled (313) — the offer changed, no approval came or the bank declined. No money moved.",
+   "channels": [
+    "sms",
+    "email",
+    "telegram"
+   ],
+   "default_channels": [
+    "sms"
+   ],
+   "urgent": false,
+   "amount_based": true
+  },
+  {
+   "code": "candidates_ready",
+   "label_ka": "აგენტმა კანდიდატები იპოვა",
+   "label_en": "The agent found candidates",
+   "sort": 4,
+   "group_code": "agent",
+   "desc_ka": "როცა აგენტმა მოთხოვნისთვის შესაფერისი შეთავაზებები იპოვა და შენს არჩევანს ელოდება.",
+   "desc_en": "When the agent found matching offers for a request and waits for your pick.",
+   "channels": [
+    "sms",
+    "email"
+   ],
+   "default_channels": [],
+   "urgent": false,
+   "amount_based": false
+  },
+  {
+   "code": "watch_hit",
+   "label_ka": "ახალი შეთავაზება შესაბამისობაშია",
+   "label_en": "A new offer matches",
+   "sort": 5,
+   "group_code": "agent",
+   "desc_ka": "როცა მეთვალყურეობისას ახალი შეთავაზება ყველა პირობას დააკმაყოფილებს.",
+   "desc_en": "When, while watching, a new offer meets every condition.",
+   "channels": [
+    "sms",
+    "email"
+   ],
+   "default_channels": [],
+   "urgent": false,
+   "amount_based": false
+  },
+  {
+   "code": "request_expired",
+   "label_ka": "ძიების ვადა გავიდა",
+   "label_en": "A search period ended",
+   "sort": 6,
+   "group_code": "agent",
+   "desc_ka": "როცა მოთხოვნის ძიების ვადა ამოიწურა და ვერაფერი შეიძინა.",
+   "desc_en": "When a request's search period ends without a purchase.",
+   "channels": [
+    "sms",
+    "email"
+   ],
+   "default_channels": [],
+   "urgent": false,
+   "amount_based": false
+  },
+  {
+   "code": "budget_80_percent",
+   "label_ka": "ბიუჯეტის 80% დაიხარჯა",
+   "label_en": "80% of the budget is spent",
+   "sort": 7,
+   "group_code": "limits",
+   "desc_ka": "როცა ბიუჯეტის ან 24-საათიანი ლიმიტის 80% დაიხარჯა.",
+   "desc_en": "When 80% of the budget or of a 24-hour limit is spent.",
+   "channels": [
+    "sms",
+    "email",
+    "telegram"
+   ],
+   "default_channels": [
+    "sms"
+   ],
+   "urgent": false,
+   "amount_based": false
+  },
+  {
+   "code": "attack_blocked",
+   "label_ka": "თავდასხმა დაიბლოკა",
+   "label_en": "An attack was blocked",
+   "sort": 8,
+   "group_code": "security",
+   "desc_ka": "როცა დაცვამ თავდასხმა ან საეჭვო მოქმედება დაბლოკა. იგზავნება მშვიდ საათებშიც.",
+   "desc_en": "When protection blocked an attack or a suspicious action. Sent in quiet hours too.",
+   "channels": [
+    "sms",
+    "email",
+    "telegram"
+   ],
+   "default_channels": [
+    "sms"
+   ],
+   "urgent": true,
+   "amount_based": false
+  },
+  {
+   "code": "kill_switch",
+   "label_ka": "აგენტი გაჩერდა",
+   "label_en": "The agent was stopped",
+   "sort": 9,
+   "group_code": "security",
+   "desc_ka": "როცა აგენტი შეჩერდა (გამორთვის ღილაკი). იგზავნება მშვიდ საათებშიც.",
+   "desc_en": "When the agent was stopped (kill switch). Sent in quiet hours too.",
+   "channels": [
+    "sms",
+    "email",
+    "telegram"
+   ],
+   "default_channels": [
+    "sms"
+   ],
+   "urgent": true,
+   "amount_based": false
+  },
+  {
+   "code": "payment_released",
+   "label_ka": "დაბლოკილი თანხა გათავისუფლდა",
+   "label_en": "Held amount released",
+   "sort": 4,
+   "group_code": "payments",
+   "desc_ka": "როცა დასტურის მოლოდინში ბარათზე დაბლოკილი თანხა გათავისუფლდა: უარყავი ან ვადა ამოიწურა.",
+   "desc_en": "When an amount held on the card for an approval is released: rejected or timed out.",
+   "channels": [
+    "sms",
+    "email",
+    "telegram"
+   ],
+   "default_channels": [],
+   "urgent": false,
+   "amount_based": true
+  },
+  {
+   "code": "payment_refunded",
+   "label_ka": "თანხა დაბრუნდა",
+   "label_en": "Payment refunded",
+   "sort": 5,
+   "group_code": "payments",
+   "desc_ka": "როცა გადახდილი შესყიდვის თანხა ბარათზე დაბრუნდა.",
+   "desc_en": "When a paid purchase is refunded to the card.",
+   "channels": [
+    "sms",
+    "email",
+    "telegram"
+   ],
+   "default_channels": [
+    "sms"
+   ],
+   "urgent": false,
+   "amount_based": true
+  }
+ ],
+ "groups": [
+  {
+   "code": "approvals",
+   "name_ka": "დასტურები",
+   "name_en": "Approvals",
+   "sort": 1
+  },
+  {
+   "code": "payments",
+   "name_ka": "გადახდები",
+   "name_en": "Payments",
+   "sort": 2
+  },
+  {
+   "code": "agent",
+   "name_ka": "აგენტი",
+   "name_en": "Agent",
+   "sort": 3
+  },
+  {
+   "code": "limits",
+   "name_ka": "ლიმიტები",
+   "name_en": "Limits",
+   "sort": 4
+  },
+  {
+   "code": "security",
+   "name_ka": "უსაფრთხოება",
+   "name_en": "Security",
+   "sort": 5
+  }
+ ],
+ "settings": [
+  [
+   "notify.sms_per_hour",
+   "10",
+   "SMS a company can receive per hour (all numbers together)."
+  ],
+  [
+   "notify.sms_per_day",
+   "50",
+   "SMS a company can receive per day."
+  ],
+  [
+   "notify.log_page_size",
+   "10",
+   "Rows per page in the notification log."
+  ],
+  [
+   "notify.log_days",
+   "30",
+   "How many days of the notification log are shown."
+  ]
+ ]
+}

@@ -1,79 +1,67 @@
 import { describe, expect, it } from 'vitest';
 
-import { RunView } from './models';
-import { currentStage, pipelineOf } from './pipeline';
+import { StageDef, currentStage, pipelineOf } from './pipeline';
 
-const base: RunView = {
-  run_id: 'run_1',
-  status: 'running',
-  blocked_reason: null,
-  request: 'cups',
-  lang: 'en',
-  attack: null,
-  question: null,
-  unavailable_merchants: [],
-  created_at: '2026-12-03T10:00:00Z',
-  steps: [],
-  comparison: [],
-  cart: null,
-  policy: null,
-  approval: null,
-  payment: null,
-  budget: { spent: '0.00', cap: '900.00', remaining: '900.00', today_card: '0.00' },
-};
-const cart = { binding: { status: 'bound' } } as unknown as RunView['cart'];
-const firewallStep = [{ t: '', kind: 'firewall', name: 'quarantine', merchant: null, result: '0' }];
+const stage = (code: string, extra: Partial<StageDef> = {}): StageDef => ({
+  code,
+  icon: 'x',
+  actor: 'guard',
+  name: {},
+  desc: {},
+  active_on: [],
+  blocked_by: [],
+  optional: false,
+  ...extra,
+});
+// The shape seeded in the database (content/data/home.json); the test owns its own copy.
+const STAGES = [
+  stage('request'),
+  stage('agent'),
+  stage('checks', { blocked_by: ['lot_closed'] }),
+  stage('limits', { active_on: [120] }),
+  stage('approval', { active_on: [110], blocked_by: ['rejected_by_user'], optional: true }),
+  stage('pay', { active_on: [-1] }),
+];
 
-describe('trust pipeline (pure mapping run → stages)', () => {
-  it('a replayed token is stopped at the payment step', () => {
-    const p = pipelineOf({ ...base, status: 'blocked', blocked_reason: 'policy:token', cart, policy: { decision: 'allow', checks: [], risk_score: 5 } });
-    expect(p.hold).toBe('blocked');
-  });
-
-  it('is idle without a run', () => {
-    const p = pipelineOf(null);
+describe('trust pipeline (steps from the database, state from the latest Guard transaction)', () => {
+  it('is idle without a purchase', () => {
+    const p = pipelineOf(null, STAGES);
     expect(Object.values(p).every((s) => s === 'idle')).toBe(true);
-    expect(currentStage(p)).toBeNull();
+    expect(currentStage(p, STAGES)).toBeNull();
   });
 
-  it('waits for the owner after the policy asks for approval', () => {
-    const p = pipelineOf({
-      ...base,
-      status: 'awaiting_approval',
-      steps: firewallStep,
-      cart,
-      policy: { decision: 'needs_approval', checks: [], risk_score: 20 },
+  it('paid within the limits: every step done, the optional approval skipped', () => {
+    const p = pipelineOf({ status: 0, reason: null }, STAGES);
+    expect(p).toEqual({
+      request: 'done',
+      agent: 'done',
+      checks: 'done',
+      limits: 'done',
+      approval: 'skipped',
+      pay: 'done',
     });
-    expect([p.agent, p.checks]).toEqual(['done', 'done']);
-    expect(p.approval).toBe('active');
-    expect(p.hold).toBe('idle');
-    expect(currentStage(p)).toBe('approval');
+    expect(currentStage(p, STAGES)).toBe('pay');
   });
 
-  it('marks the safety step red and leaves everything after it untouched', () => {
-    const p = pipelineOf({
-      ...base,
-      status: 'blocked',
-      blocked_reason: 'policy:decision_binding',
-      steps: firewallStep,
-      cart,
-      policy: { decision: 'deny', checks: [], risk_score: 90 },
-    });
-    expect(p.checks).toBe('blocked');
-    expect([p.approval, p.hold, p.settle]).toEqual(['idle', 'idle', 'idle']);
-    expect(currentStage(p)).toBe('checks');
+  it('a waiting status lights the step that owns it', () => {
+    expect(pipelineOf({ status: 110, reason: null }, STAGES)['approval']).toBe('active');
+    const waiting = pipelineOf({ status: 120, reason: null }, STAGES);
+    expect([waiting['limits'], waiting['approval'], waiting['pay']]).toEqual(['active', 'idle', 'idle']);
   });
 
-  it('skips approval under the threshold and finishes at settle', () => {
-    const p = pipelineOf({
-      ...base,
-      status: 'completed',
-      steps: firewallStep,
-      cart,
-      policy: { decision: 'allow', checks: [], risk_score: 5 },
-      payment: { held: '8.50' } as RunView['payment'],
-    });
-    expect(p.approval).toBe('skipped');
-    expect([p.hold, p.settle]).toEqual(['done', 'done']);
+  it('313 turns the step named by its reason red; an unlisted reason stops at the last step', () => {
+    const sold = pipelineOf({ status: 313, reason: 'lot_closed' }, STAGES);
+    expect([sold['checks'], sold['limits'], sold['pay']]).toEqual(['blocked', 'idle', 'idle']);
+    expect(pipelineOf({ status: 313, reason: 'rejected_by_user' }, STAGES)['approval']).toBe(
+      'blocked',
+    );
+    const bank = pipelineOf({ status: 313, reason: 'payment_declined' }, STAGES);
+    expect([bank['approval'], bank['pay']]).toEqual(['skipped', 'blocked']);
+  });
+
+  it('an unknown status lights nothing (fail closed)', () => {
+    expect(
+      Object.values(pipelineOf({ status: 999, reason: null }, STAGES)).every((s) => s === 'idle'),
+    ).toBe(true);
   });
 });

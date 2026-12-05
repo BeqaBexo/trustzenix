@@ -26,6 +26,7 @@ import httpx
 from fastapi import Depends, FastAPI, Form, Header, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
+from mock_tbc.flitt import router as flitt_router
 from mock_tbc.google import router as google_router
 
 log = logging.getLogger("mock_tbc")
@@ -85,8 +86,11 @@ class State:
 
 
 state = State()
+# A built-in saved card every test merchant can charge (like a sandbox's test token): never cleared.
+TEST_REC_ID, TEST_CARD_MASK = "rec_test_4417", "441712******4417"
 app = FastAPI(title="MockTBC (TPay contract)", version="1.0")
 app.include_router(google_router)  # simulated Google sign-in for the demo (ADR-0018)
+app.include_router(flitt_router)  # the Flitt contract double (ADR-0028)
 
 
 def problem(status: int, title: str, detail: str, result_code: str | None = None) -> JSONResponse:
@@ -284,7 +288,7 @@ async def execute_recurring(
 ) -> dict[str, Any]:
     body = await request.json()
     rec_id, money_obj = body.get("recId"), body.get("money") or {}
-    if rec_id not in state.cards:
+    if rec_id != TEST_REC_ID and rec_id not in state.cards:
         raise ProblemError(400, "Bad Request", "unknown or deleted recId", "InvalidRecId")
     p = _new_payment(
         body,
@@ -294,7 +298,7 @@ async def execute_recurring(
         initiator=body.get("initiator", "client"),
     )
     p.rec_id = rec_id
-    settle(p, state.cards[rec_id])
+    settle(p, state.cards.get(rec_id, TEST_CARD_MASK))
     fire_callback(p)
     await _maybe_timeout(x_mock_scenario)
     v = view(p)

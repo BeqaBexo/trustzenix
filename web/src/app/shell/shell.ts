@@ -14,7 +14,6 @@ import { StepUpDialog } from '../ui/step-up-dialog';
 import { Wordmark } from '../ui/wordmark';
 import { ZenixBot } from '../ui/zenix-bot';
 import { CompanyPath } from '../core/company';
-import { CompanySwitcher } from '../ui/company-switcher';
 
 interface NavItem {
   path: string;
@@ -26,7 +25,7 @@ interface NavItem {
 
 @Component({
   selector: 'tt-shell',
-  imports: [CompanySwitcher, CompanyPath, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, TPipe, GelPipe, Icon, Wordmark, ZenixBot, ConfirmDialog, StepUpDialog],
+  imports: [CompanyPath, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, TPipe, GelPipe, Icon, Wordmark, ZenixBot, ConfirmDialog, StepUpDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './shell.html',
 })
@@ -38,21 +37,22 @@ export class Shell {
   protected readonly notice = signal<string | null>(null);
   protected readonly busy = signal(false);
 
-  /** Information architecture (ADR-0010): overview first, then the work, then evidence and protection. */
+  /** Journal spec §5.1: one item = one task. Rules live in Industry, delivery in Purchases; merchants, receipts
+   *  and payment methods left the menu (their pages stay reachable from where they belong). */
   protected readonly nav: NavItem[] = [
     { path: '/', icon: 'home', label: 'nav.overview', short: 'nav.overview.short' },
-    { path: '/organization', icon: 'building', label: 'nav.organization', short: 'nav.organization', desktopOnly: true },
+    { path: '/journal', icon: 'file', label: 'nav.journal', short: 'nav.journal' },
+    { path: '/transactions', icon: 'card', label: 'nav.transactions', short: 'nav.transactions.short' },
+    { path: '/industry', icon: 'building', label: 'nav.industry', short: 'nav.industry' },
     { path: '/purchase', icon: 'cart', label: 'nav.purchase', short: 'nav.purchase.short' },
-    { path: '/mandate', icon: 'rules', label: 'nav.mandate', short: 'nav.mandate.short' },
-    { path: '/merchants', icon: 'store', label: 'nav.merchants', short: 'nav.merchants', desktopOnly: true },
-    { path: '/payments', icon: 'wallet', label: 'nav.payments', short: 'nav.payments', desktopOnly: true },
-    { path: '/receipts', icon: 'receipt', label: 'nav.receipt', short: 'nav.receipt.short' },
-    { path: '/delivery', icon: 'truck', label: 'nav.delivery', short: 'nav.delivery.short', desktopOnly: true },
   ];
-  protected readonly settingsItem: NavItem = { path: '/settings', icon: 'bell', label: 'nav.settings', short: 'nav.settings' };
-  /** The Attack Lab is for demos: kept apart at the bottom of the sidebar, still a phone tab. */
+  protected readonly settingsItem: NavItem = { path: '/settings', icon: 'sliders', label: 'nav.settings', short: 'nav.settings' };
+  /** Demo tools, kept apart at the bottom of the sidebar: the demo story (ADR-0028 §E) and the protection
+   *  check (ADR-0029, still a phone tab; the story is linked from it on a phone). */
+  protected readonly storyItem: NavItem = { path: '/story', icon: 'play', label: 'nav.story', short: 'nav.story' };
   protected readonly demoItem: NavItem = { path: '/security', icon: 'lock', label: 'nav.security', short: 'nav.security.short' };
-  protected readonly tabs = [...this.nav.filter((i) => !i.desktopOnly), this.demoItem];
+  protected readonly demoItems: NavItem[] = [this.storyItem, this.demoItem];
+  protected readonly tabs = [...this.nav.filter((i) => !i.desktopOnly), this.settingsItem, this.demoItem];
   protected readonly businessName = computed(() => {
     const b = this.session.account()?.business;
     return b ? (this.i18n.lang() === 'ka' ? b.name_ka : b.name_en) : '';
@@ -72,7 +72,11 @@ export class Shell {
       this.session.killSwitch.set(r.engaged);
       if (engage) {
         this.notice.set(
-          this.i18n.t('kill.done', { holds: r.effects.holds_cancelled ?? 0, tokens: r.effects.tokens_revoked ?? 0 }),
+          this.i18n.t('kill.done', {
+            stopped: r.effects.agent_purchases_stopped ?? 0,
+            holds: r.effects.holds_cancelled ?? 0,
+            tokens: r.effects.tokens_revoked ?? 0,
+          }),
         );
       }
       await this.session.refresh();

@@ -61,14 +61,15 @@ def upgrade() -> None:
         sa.table(
             "industry_profiles", *(sa.column(c) for c in ("code", "lifecycle", "name_ka", "name_en"))
         ),
-        data["profiles"],
+        [{k: p[k] for k in ("code", "lifecycle", "name_ka", "name_en")} for p in data["profiles"]],
     )
     op.bulk_insert(
         sa.table(
             "demo_companies",
             *(sa.column(c) for c in ("key", "profile_code", "business", "business_ka", "website", "base_currency", "sort")),
         ),
-        data["demo_companies"],
+        [{k: c[k] for k in ("key", "profile_code", "business", "business_ka", "website", "base_currency", "sort")}
+         for c in data["demo_companies"]],
     )
     role = _app_role()
     op.execute(f"GRANT SELECT ON industry_profiles, demo_companies TO {role}")

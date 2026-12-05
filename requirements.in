@@ -20,3 +20,4 @@ pyotp
 segno
 solders
 fpdf2>=2.8
+openpyxl

@@ -57,11 +57,45 @@ class IndustryProfile(SQLModel, table=True):
     __tablename__ = "industry_profiles"
     code: str = Field(primary_key=True)
     version: int = 1
-    lifecycle: str  # HOLD_CAPTURE | INSTANT_WALLET_TRANSFER | BID_WIN_PAY
+    lifecycle: str  # INSTANT_PAY | INSTANT_WALLET_TRANSFER (migration 0019)
     name_ka: str
     name_en: str
     attribute_schema_json: dict = _json()
     rule_schema_json: dict = _json()
+    template_json: dict = _json()  # 24 h limit + source kind (parameters: industry_parameters)
+    default_settings_json: dict = _json()  # a new company of this type starts here (migration 0020)
+
+
+class IndustryParameter(SQLModel, table=True):
+    """The dictionary: one parameter an industry type needs (migration 0021). Platform table."""
+
+    __tablename__ = "industry_parameters"
+    id: int | None = Field(default=None, primary_key=True)
+    profile_code: str = Field(foreign_key="industry_profiles.code")
+    key: str
+    value_type: str  # money | percent | int | number | list | labels | label | bool
+    unit: str | None = None
+    options: list | None = Field(default=None, sa_column=Column(JSONB, nullable=True))
+    path: str  # where the industry plugin's settings keep it (industries/paths.py)
+    section: str = "more"  # main | more
+    is_editable: bool = True
+    is_locked: bool = False
+    sort: int = 0
+    default_value: Any = Field(default=None, sa_column=Column(JSONB, nullable=True))
+
+
+class IndustryParameterValue(SQLModel, table=True):
+    """A company's value for one parameter (key → value); a change is a new row with the next version."""
+
+    __tablename__ = "industry_parameter_values"
+    id: int | None = Field(default=None, primary_key=True)
+    tenant_id: str = _tenant()
+    profile_code: str
+    parameter_key: str
+    value: Any = Field(default=None, sa_column=Column(JSONB, nullable=False))
+    version: int
+    created_by: str | None = None
+    created_at: datetime = _created()
 
 
 class DemoCompany(SQLModel, table=True):
@@ -75,7 +109,7 @@ class DemoCompany(SQLModel, table=True):
     website: str | None = None
     base_currency: str = "GEL"
     sort: int = 0
-    active: bool = True
+    show_in_demo: bool = True  # the demo shows only flagged rows (migration 0018)
 
 
 class PlatformSetting(SQLModel, table=True):
@@ -181,6 +215,7 @@ class Mandate(SQLModel, table=True):
     rec_id_enc: str | None = None
     card_mask: str | None = None
     binding_pay_id: str | None = None
+    flitt_token_enc: str | None = None  # Flitt rectoken of the same card, when bound through Flitt (ADR-0028)
     created_at: datetime = _created()
     activated_at: datetime | None = _ts(nullable=True)
 
@@ -416,6 +451,84 @@ class NotificationPrefs(SQLModel, table=True):
     pending_otp_sha256: str | None = None
     pending_phone: str | None = None
     otp_expires_at: datetime | None = _ts(nullable=True)
+
+
+class NotificationEvent(SQLModel, table=True):
+    """What a company can be told about (migrations 0029, 0034): when it is sent, by which channels,
+    whether it ignores quiet hours, whether a minimum amount applies. Platform table (notify/events.json)."""
+
+    __tablename__ = "notification_events"
+    code: str = Field(primary_key=True)
+    label_ka: str
+    label_en: str
+    sort: int = 0
+    group_code: str = "agent"
+    desc_ka: str = ""
+    desc_en: str = ""
+    channels: list = Field(default_factory=list, sa_column=Column(JSONB, nullable=False, server_default="[]"))
+    default_channels: list = Field(
+        default_factory=list, sa_column=Column(JSONB, nullable=False, server_default="[]")
+    )
+    urgent: bool = False  # sent in quiet hours too
+    amount_based: bool = False  # a company may set a minimum amount
+
+
+class NotificationGroup(SQLModel, table=True):
+    """A heading for events in the settings screen (migration 0034). Platform table."""
+
+    __tablename__ = "notification_groups"
+    code: str = Field(primary_key=True)
+    name_ka: str
+    name_en: str
+    sort: int = 0
+
+
+class NotificationTemplate(SQLModel, table=True):
+    """A company's own wording of one message (ADR-0028 amendment): ka + en; no row = the platform default
+    (content_texts `nt.msg.<code>`). Checked before saving: only the default's placeholders, no links."""
+
+    __tablename__ = "notification_templates"
+    tenant_id: str = Field(
+        default_factory=tenancy.require,
+        sa_column=Column(String, ForeignKey("tenants.id"), primary_key=True),
+    )
+    code: str = Field(primary_key=True)
+    ka: str
+    en: str
+    updated_by: str | None = None
+    updated_at: datetime = _created()
+
+
+class NotificationRule(SQLModel, table=True):
+    """A company's rule for one event (migration 0034): on or off, which channels for the company's own number
+    and the listed recipients, and the minimum amount below which nothing but the web notice is sent."""
+
+    __tablename__ = "notification_rules"
+    tenant_id: str = Field(
+        default_factory=tenancy.require,
+        sa_column=Column(String, ForeignKey("tenants.id"), primary_key=True),
+    )
+    event: str = Field(primary_key=True, foreign_key="notification_events.code")
+    enabled: bool = True
+    channels: list = Field(default_factory=list, sa_column=Column(JSONB, nullable=False, server_default="[]"))
+    min_amount_minor: int | None = Field(default=None, sa_column=Column(BigInteger, nullable=True))
+    updated_by: str | None = None
+    updated_at: datetime = _created()
+
+
+class NotificationRecipient(SQLModel, table=True):
+    """A phone number or e-mail address that receives one event (migration 0029)."""
+
+    __tablename__ = "notification_recipients"
+    id: int | None = Field(default=None, primary_key=True)
+    tenant_id: str = _tenant()
+    event: str
+    channel: str  # sms | email
+    address: str
+    label: str | None = None
+    active: bool = True
+    created_by: str | None = None
+    created_at: datetime = _created()
 
 
 class Notification(SQLModel, table=True):

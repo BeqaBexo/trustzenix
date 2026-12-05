@@ -1,14 +1,802 @@
 {
   "profiles": [
-    {"code": "FASHION_DISCOUNT", "lifecycle": "HOLD_CAPTURE", "name_ka": "ბრენდული სამოსი ფასდაკლებით", "name_en": "Branded fashion on discount"},
-    {"code": "IMPORT_LANDED_COST", "lifecycle": "HOLD_CAPTURE", "name_ka": "იმპორტი EU / US / CN", "name_en": "Import from EU / US / CN"},
-    {"code": "CRYPTO_DIP_REVERSAL", "lifecycle": "INSTANT_WALLET_TRANSFER", "name_ka": "კრიპტო: ვარდნა და აღმავალი ტრენდი", "name_en": "Crypto: dip and reversal"},
-    {"code": "AUTO_AUCTION_AI", "lifecycle": "BID_WIN_PAY", "name_ka": "ავტოიმპორტი აუქციონიდან", "name_en": "Car import from auctions"}
+    {
+      "code": "FASHION_DISCOUNT",
+      "lifecycle": "INSTANT_PAY",
+      "name_ka": "ბრენდული სამოსი ფასდაკლებით",
+      "name_en": "Branded fashion on discount",
+      "template_json": {
+        "limit_24h_minor": 500000,
+        "source": "catalog"
+      },
+      "default_settings": {
+        "industry_24h_limit_minor": 500000,
+        "allowed_brands": [
+          "Nike",
+          "Adidas",
+          "Puma"
+        ],
+        "allowed_categories": [
+          "shoes",
+          "apparel"
+        ],
+        "min_discount_pct": "25",
+        "deep_discount_pct": "40",
+        "allowed_sizes": [
+          "40",
+          "41",
+          "42"
+        ],
+        "default_qty": 3,
+        "max_qty_per_sku": 6,
+        "max_qty_per_order": 10,
+        "max_qty_per_sku_24h": 12,
+        "max_order_amount_minor": 150000,
+        "recheck_price_before_pay": true
+      },
+      "parameters": [
+        {
+          "key": "min_discount_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "min_discount_pct",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 1
+        },
+        {
+          "key": "allowed_brands",
+          "value_type": "list",
+          "unit": null,
+          "options": null,
+          "path": "allowed_brands",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 2
+        },
+        {
+          "key": "allowed_sizes",
+          "value_type": "list",
+          "unit": null,
+          "options": null,
+          "path": "allowed_sizes",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 3
+        },
+        {
+          "key": "default_qty",
+          "value_type": "int",
+          "unit": null,
+          "options": null,
+          "path": "default_qty",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 4
+        },
+        {
+          "key": "max_order_amount",
+          "value_type": "money",
+          "unit": "GEL",
+          "options": null,
+          "path": "max_order_amount_minor",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 5
+        },
+        {
+          "key": "allowed_categories",
+          "value_type": "labels",
+          "unit": null,
+          "options": [
+            "shoes",
+            "apparel",
+            "accessories",
+            "outerwear"
+          ],
+          "path": "allowed_categories",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 6
+        },
+        {
+          "key": "deep_discount_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "deep_discount_pct",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 7
+        },
+        {
+          "key": "max_qty_per_sku",
+          "value_type": "int",
+          "unit": null,
+          "options": null,
+          "path": "max_qty_per_sku",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 8
+        },
+        {
+          "key": "max_qty_per_order",
+          "value_type": "int",
+          "unit": null,
+          "options": null,
+          "path": "max_qty_per_order",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 9
+        },
+        {
+          "key": "max_qty_per_sku_24h",
+          "value_type": "int",
+          "unit": null,
+          "options": null,
+          "path": "max_qty_per_sku_24h",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 10
+        },
+        {
+          "key": "recheck_price_before_pay",
+          "value_type": "bool",
+          "unit": null,
+          "options": null,
+          "path": "recheck_price_before_pay",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 11
+        },
+        {
+          "key": "industry_24h_limit",
+          "value_type": "money",
+          "unit": "GEL",
+          "options": null,
+          "path": "industry_24h_limit_minor",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 0
+        }
+      ]
+    },
+    {
+      "code": "IMPORT_LANDED_COST",
+      "lifecycle": "INSTANT_PAY",
+      "name_ka": "იმპორტი EU / US / CN",
+      "name_en": "Import from EU / US / CN",
+      "template_json": {
+        "limit_24h_minor": 2000000,
+        "source": "regions"
+      },
+      "default_settings": {
+        "industry_24h_limit_minor": 2000000,
+        "products": [
+          {
+            "sku": "IP16-128",
+            "product_name": "iPhone 16 128GB",
+            "target_landed_cost_minor": 300000,
+            "expected_sale_price_minor": 400000,
+            "weight_kg": "0.5",
+            "min_margin_pct": "20",
+            "moq": 2,
+            "max_qty": 20,
+            "max_qty_per_run": 10,
+            "max_budget_per_sku_minor": 2000000
+          },
+          {
+            "sku": "DY-V15",
+            "product_name": "Dyson V15",
+            "target_landed_cost_minor": 180000,
+            "expected_sale_price_minor": 260000,
+            "weight_kg": "3.1",
+            "min_margin_pct": "20",
+            "moq": 2,
+            "max_qty": 10,
+            "max_qty_per_run": 5,
+            "max_budget_per_sku_minor": 400000
+          },
+          {
+            "sku": "KPW-12",
+            "product_name": "Kindle Paperwhite",
+            "target_landed_cost_minor": 45000,
+            "expected_sale_price_minor": 65000,
+            "weight_kg": "0.3",
+            "min_margin_pct": "20",
+            "moq": 3,
+            "max_qty": 30,
+            "max_qty_per_run": 10,
+            "max_budget_per_sku_minor": 400000
+          }
+        ],
+        "regions": [
+          {
+            "region": "EU",
+            "enabled": true,
+            "shipping_cost_per_kg_minor": 2500,
+            "duty_tax_pct": "18",
+            "fx_rate_buffer_pct": "3",
+            "priority": 1
+          },
+          {
+            "region": "US",
+            "enabled": true,
+            "shipping_cost_per_kg_minor": 3000,
+            "duty_tax_pct": "18",
+            "fx_rate_buffer_pct": "3",
+            "priority": 2
+          },
+          {
+            "region": "CN",
+            "enabled": true,
+            "shipping_cost_per_kg_minor": 2000,
+            "duty_tax_pct": "18",
+            "fx_rate_buffer_pct": "3",
+            "priority": 3
+          }
+        ],
+        "recheck_landed_cost_on_retry": true
+      },
+      "parameters": [
+        {
+          "key": "skus",
+          "value_type": "list",
+          "unit": null,
+          "options": null,
+          "path": "products[].product_name",
+          "section": "main",
+          "is_editable": false,
+          "is_locked": false,
+          "sort": 1
+        },
+        {
+          "key": "regions",
+          "value_type": "labels",
+          "unit": null,
+          "options": [
+            "EU",
+            "US",
+            "CN"
+          ],
+          "path": "regions[?enabled].region",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 2
+        },
+        {
+          "key": "min_margin_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "products[*].min_margin_pct",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 3
+        },
+        {
+          "key": "max_budget_per_sku",
+          "value_type": "money",
+          "unit": "GEL",
+          "options": null,
+          "path": "products[*].max_budget_per_sku_minor",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 4
+        },
+        {
+          "key": "fx_rate_buffer_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "regions[*].fx_rate_buffer_pct",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 5
+        },
+        {
+          "key": "duty_tax_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "regions[*].duty_tax_pct",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 6
+        },
+        {
+          "key": "moq",
+          "value_type": "int",
+          "unit": null,
+          "options": null,
+          "path": "products[*].moq",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 7
+        },
+        {
+          "key": "max_qty",
+          "value_type": "int",
+          "unit": null,
+          "options": null,
+          "path": "products[*].max_qty",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 8
+        },
+        {
+          "key": "max_qty_per_run",
+          "value_type": "int",
+          "unit": null,
+          "options": null,
+          "path": "products[*].max_qty_per_run",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 9
+        },
+        {
+          "key": "recheck_landed_cost_on_retry",
+          "value_type": "bool",
+          "unit": null,
+          "options": null,
+          "path": "recheck_landed_cost_on_retry",
+          "section": "more",
+          "is_editable": false,
+          "is_locked": true,
+          "sort": 10
+        },
+        {
+          "key": "industry_24h_limit",
+          "value_type": "money",
+          "unit": "GEL",
+          "options": null,
+          "path": "industry_24h_limit_minor",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 0
+        }
+      ]
+    },
+    {
+      "code": "CRYPTO_DIP_REVERSAL",
+      "lifecycle": "INSTANT_WALLET_TRANSFER",
+      "name_ka": "კრიპტო: ვარდნა და აღმავალი ტრენდი",
+      "name_en": "Crypto: dip and reversal",
+      "template_json": {
+        "limit_24h_minor": 300000,
+        "source": "exchange"
+      },
+      "default_settings": {
+        "industry_24h_limit_minor": 300000,
+        "allowed_assets": [
+          {
+            "symbol": "SOL",
+            "mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "symbol": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ],
+        "min_drop_pct": "5",
+        "lookback_window_minutes": 60,
+        "min_rebound_pct": "1.5",
+        "uptrend": {
+          "rule": "SMA_CROSS",
+          "short": 5,
+          "long": 20
+        },
+        "max_slippage_pct": "1",
+        "max_price_drift_pct": "2",
+        "min_liquidity_usd_minor": 100000000,
+        "min_volume_24h_usd_minor": 500000000,
+        "order_amount_usd_minor": 20000,
+        "min_order_usd_minor": 5000,
+        "max_order_usd_minor": 50000,
+        "destination_wallet_address": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "max_network_fee_usd_minor": 5,
+        "auto_transfer_to_wallet": true
+      },
+      "parameters": [
+        {
+          "key": "allowed_assets",
+          "value_type": "list",
+          "unit": null,
+          "options": null,
+          "path": "allowed_assets[].symbol",
+          "section": "main",
+          "is_editable": false,
+          "is_locked": false,
+          "sort": 1
+        },
+        {
+          "key": "min_drop_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "min_drop_pct",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 2
+        },
+        {
+          "key": "lookback_window_minutes",
+          "value_type": "int",
+          "unit": "min",
+          "options": null,
+          "path": "lookback_window_minutes",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 3
+        },
+        {
+          "key": "min_rebound_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "min_rebound_pct",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 4
+        },
+        {
+          "key": "order_amount_usd",
+          "value_type": "money",
+          "unit": "USD",
+          "options": null,
+          "path": "order_amount_usd_minor",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 5
+        },
+        {
+          "key": "uptrend_confirmation_rule",
+          "value_type": "label",
+          "unit": null,
+          "options": [
+            "SMA_CROSS",
+            "N_GREEN_CANDLES",
+            "HIGHER_LOWS"
+          ],
+          "path": "uptrend.rule",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 6
+        },
+        {
+          "key": "max_slippage_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "max_slippage_pct",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 7
+        },
+        {
+          "key": "max_price_drift_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "max_price_drift_pct",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 8
+        },
+        {
+          "key": "min_liquidity_usd",
+          "value_type": "money",
+          "unit": "USD",
+          "options": null,
+          "path": "min_liquidity_usd_minor",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 9
+        },
+        {
+          "key": "max_network_fee_usd",
+          "value_type": "money",
+          "unit": "USD",
+          "options": null,
+          "path": "max_network_fee_usd_minor",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 10
+        },
+        {
+          "key": "auto_transfer_to_wallet",
+          "value_type": "bool",
+          "unit": null,
+          "options": null,
+          "path": "auto_transfer_to_wallet",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 11
+        },
+        {
+          "key": "industry_24h_limit",
+          "value_type": "money",
+          "unit": "GEL",
+          "options": null,
+          "path": "industry_24h_limit_minor",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 0
+        }
+      ]
+    },
+    {
+      "code": "AUTO_AUCTION_AI",
+      "lifecycle": "INSTANT_PAY",
+      "name_ka": "ავტოიმპორტი აუქციონიდან",
+      "name_en": "Car import from auctions",
+      "template_json": {
+        "limit_24h_minor": 6000000,
+        "source": "auctions"
+      },
+      "default_settings": {
+        "industry_24h_limit_minor": 6000000,
+        "enabled_markets": [
+          "CHINA_MARKET",
+          "US_COPART"
+        ],
+        "allowed_makes": [
+          "Toyota",
+          "Hyundai",
+          "Honda"
+        ],
+        "min_year": 2018,
+        "blocked_damage_types": [
+          "FLOOD",
+          "FRAME_CRITICAL",
+          "FIRE"
+        ],
+        "allowed_title_types": [
+          "CLEAN",
+          "SALVAGE"
+        ],
+        "min_expected_profit_usd_minor": 150000,
+        "max_ai_risk_score": 40,
+        "min_ai_confidence": "0.7",
+        "valuation_ttl_minutes": 30,
+        "max_bid_per_vehicle_usd_minor": 1200000,
+        "import_cost_buffer_pct": "10",
+        "recheck_lot_and_price_on_retry": true
+      },
+      "parameters": [
+        {
+          "key": "enabled_markets",
+          "value_type": "labels",
+          "unit": null,
+          "options": [
+            "CHINA_MARKET",
+            "US_COPART"
+          ],
+          "path": "enabled_markets",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 1
+        },
+        {
+          "key": "allowed_makes",
+          "value_type": "list",
+          "unit": null,
+          "options": null,
+          "path": "allowed_makes",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 2
+        },
+        {
+          "key": "min_year",
+          "value_type": "int",
+          "unit": null,
+          "options": null,
+          "path": "min_year",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 3
+        },
+        {
+          "key": "max_bid_per_vehicle_usd",
+          "value_type": "money",
+          "unit": "USD",
+          "options": null,
+          "path": "max_bid_per_vehicle_usd_minor",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 4
+        },
+        {
+          "key": "min_expected_profit_usd",
+          "value_type": "money",
+          "unit": "USD",
+          "options": null,
+          "path": "min_expected_profit_usd_minor",
+          "section": "main",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 5
+        },
+        {
+          "key": "blocked_damage_types",
+          "value_type": "labels",
+          "unit": null,
+          "options": [
+            "FLOOD",
+            "FRAME_CRITICAL",
+            "FIRE",
+            "HAIL",
+            "MECHANICAL"
+          ],
+          "path": "blocked_damage_types",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 6
+        },
+        {
+          "key": "allowed_title_types",
+          "value_type": "labels",
+          "unit": null,
+          "options": [
+            "CLEAN",
+            "SALVAGE",
+            "REBUILT",
+            "PARTS_ONLY"
+          ],
+          "path": "allowed_title_types",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 7
+        },
+        {
+          "key": "max_ai_risk_score",
+          "value_type": "int",
+          "unit": null,
+          "options": null,
+          "path": "max_ai_risk_score",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 8
+        },
+        {
+          "key": "min_ai_confidence",
+          "value_type": "number",
+          "unit": null,
+          "options": null,
+          "path": "min_ai_confidence",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 9
+        },
+        {
+          "key": "valuation_ttl_minutes",
+          "value_type": "int",
+          "unit": "min",
+          "options": null,
+          "path": "valuation_ttl_minutes",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 10
+        },
+        {
+          "key": "import_cost_buffer_pct",
+          "value_type": "percent",
+          "unit": null,
+          "options": null,
+          "path": "import_cost_buffer_pct",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 11
+        },
+        {
+          "key": "recheck_lot_and_price_on_retry",
+          "value_type": "bool",
+          "unit": null,
+          "options": null,
+          "path": "recheck_lot_and_price_on_retry",
+          "section": "more",
+          "is_editable": false,
+          "is_locked": true,
+          "sort": 12
+        },
+        {
+          "key": "industry_24h_limit",
+          "value_type": "money",
+          "unit": "GEL",
+          "options": null,
+          "path": "industry_24h_limit_minor",
+          "section": "more",
+          "is_editable": true,
+          "is_locked": false,
+          "sort": 0
+        }
+      ]
+    }
   ],
   "demo_companies": [
-    {"key": "DRESSUP", "profile_code": "FASHION_DISCOUNT", "business": "Dressup", "business_ka": "Dressup", "website": "https://dressup.ge", "base_currency": "GEL", "sort": 1},
-    {"key": "EXTRA_GE", "profile_code": "IMPORT_LANDED_COST", "business": "Extra.ge", "business_ka": "Extra.ge", "website": "https://extra.ge", "base_currency": "GEL", "sort": 2},
-    {"key": "SOLANA_CRYPTO", "profile_code": "CRYPTO_DIP_REVERSAL", "business": "Solana Crypto", "business_ka": "Solana კრიპტო", "website": "https://solana.com", "base_currency": "GEL", "sort": 3},
-    {"key": "AUTO_IMPORT", "profile_code": "AUTO_AUCTION_AI", "business": "Auto Import", "business_ka": "ავტოიმპორტიორი", "website": null, "base_currency": "GEL", "sort": 4}
+    {
+      "key": "DRESSUP",
+      "profile_code": "FASHION_DISCOUNT",
+      "business": "Dressup",
+      "business_ka": "Dressup",
+      "website": "https://dressup.ge",
+      "base_currency": "GEL",
+      "sort": 1,
+      "show_in_demo": true
+    },
+    {
+      "key": "EXTRA_GE",
+      "profile_code": "IMPORT_LANDED_COST",
+      "business": "Extra.ge",
+      "business_ka": "Extra.ge",
+      "website": "https://extra.ge",
+      "base_currency": "GEL",
+      "sort": 2,
+      "show_in_demo": true
+    },
+    {
+      "key": "SOLANA_CRYPTO",
+      "profile_code": "CRYPTO_DIP_REVERSAL",
+      "business": "Solana Crypto",
+      "business_ka": "Solana Crypto",
+      "website": "https://solana.com",
+      "base_currency": "GEL",
+      "sort": 3,
+      "show_in_demo": true
+    },
+    {
+      "key": "AUTO_IMPORT",
+      "profile_code": "AUTO_AUCTION_AI",
+      "business": "Auto Import",
+      "business_ka": "Auto Import",
+      "website": null,
+      "base_currency": "GEL",
+      "sort": 4,
+      "show_in_demo": true
+    }
   ]
 }

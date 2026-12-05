@@ -48,5 +48,15 @@
       "TrustZenix — reset your password",
       "Open this link to choose a new password (valid for 20 minutes):\n{url}\n\nIf you didn't ask for this, no action is needed."
     ]
+  },
+  "notice": {
+    "ka": [
+      "TrustZenix — შეტყობინება",
+      "{text}"
+    ],
+    "en": [
+      "TrustZenix — notification",
+      "{text}"
+    ]
   }
 }

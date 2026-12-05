@@ -21,13 +21,16 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from control_plane import clock, db, tenancy
 from control_plane.auth import passwords
 from control_plane.auth.service import normalise_email
+from control_plane.content import seed as content_seed
 from control_plane.context import AppContext
 from control_plane.ids import new_id
-from control_plane.industries import catalog
+from control_plane.industries import catalog, paths
+from control_plane.journal import seed as journal_seed
 from control_plane.mandates import service as mandates
 from control_plane.mandates.schema import Constraints, Limits, MandateTerms
 from control_plane.models import (
     DemoCompany,
+    IndustryParameter,
     IndustryProfile,
     KillSwitch,
     Mandate,
@@ -134,6 +137,8 @@ async def _platform(ctx: AppContext) -> None:
                 plan.limits_json = limits
         await s.flush()
         await _industries(s)
+        await journal_seed.shared(s)
+        await content_seed.shared(s)
         if not await s.get(Tenant, DEMO_TENANT_ID):
             s.add(
                 Tenant(
@@ -156,11 +161,28 @@ async def _platform(ctx: AppContext) -> None:
 async def _industries(s: AsyncSession) -> None:
     """Industry profiles and the demo-company list from industries/catalog.json (data, kept in step)."""
     data = catalog.load()
-    for row in data["profiles"]:
+    columns = ("code", "lifecycle", "name_ka", "name_en", "template_json")
+    for full in data["profiles"]:
+        row = {k: full[k] for k in columns} | {"default_settings_json": full["default_settings"]}
         profile = await s.get(IndustryProfile, row["code"]) or IndustryProfile(**row)
         for k, v in row.items():
             setattr(profile, k, v)
         s.add(profile)
+    await s.flush()
+    for full in data["profiles"]:  # the parameter dictionary of each industry type
+        for p in full["parameters"]:
+            existing = (
+                await s.exec(
+                    select(IndustryParameter).where(
+                        IndustryParameter.profile_code == full["code"], IndustryParameter.key == p["key"]
+                    )
+                )
+            ).first()
+            param = existing or IndustryParameter(profile_code=full["code"], **p)
+            for k, v in p.items():
+                setattr(param, k, v)
+            param.default_value = paths.read(full["default_settings"], p["path"])
+            s.add(param)
     await s.flush()
     for row in data["demo_companies"]:
         company = await s.get(DemoCompany, row["key"]) or DemoCompany(**row)

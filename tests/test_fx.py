@@ -7,12 +7,14 @@ from dataclasses import replace
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
+import httpx
 import pytest
 from sqlmodel import select
 
 from control_plane import clock, db
 from control_plane.agent.tools import ToolGateway
 from control_plane.canonical import content_hash
+from control_plane.config import Settings
 from control_plane.fx import rates
 from control_plane.fx.convert import quote_in_gel, to_gel_minor
 from control_plane.mandates import service as mandates
@@ -26,6 +28,11 @@ from control_plane.seed import seed
 from tests import factories as f
 from tests.harness import System, build_system
 from tests.test_merchant_import import PAYEE
+
+
+def replace_settings(**changes: object) -> Settings:
+    return Settings(_env_file=None).model_copy(update=changes)  # type: ignore[call-arg]
+
 
 TODAY = date(2026, 12, 4)
 USD = Decimal("2.7012")
@@ -112,6 +119,54 @@ async def test_rates_are_fetched_once_a_day_and_stored(
         state = await s.get(FxSync, TODAY)
         assert state
         assert (state.status, state.rates, state.attempts) == ("ok", 1, 1)
+
+
+async def test_nbg_is_asked_once_per_currency_and_a_missing_one_does_not_hide_the_rest(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """NBG sometimes answers a multi-currency query with [] (seen 2026-12-05): one query per currency."""
+    seen: list[str] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        code = request.url.params["currencies"]
+        seen.append(code)
+        if code == "GBP":
+            return httpx.Response(200, json=[])  # NBG's empty answer for one of them
+        rate = {
+            "code": code,
+            "quantity": 1,
+            "rateFormated": "1.8131",
+            "validFromDate": "2026-12-05T00:00:00.000Z",
+        }
+        return httpx.Response(200, json=[{"currencies": [rate]}])
+
+    real = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: real(transport=httpx.MockTransport(answer), **kw))
+    got = await rates._fetch(replace_settings(fx_currencies=["USD", "GBP", "CAD"]), TODAY)
+    assert seen == ["USD", "GBP", "CAD"]
+    assert [(r.code, r.rate) for r in got] == [("USD", Decimal("1.8131")), ("CAD", Decimal("1.8131"))]
+
+
+@pytest.mark.db
+async def test_a_currency_added_later_is_fetched_without_hammering_nbg(
+    system: System, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[date] = []
+
+    async def fetch(_settings: object, day: date) -> list[FxRate]:
+        calls.append(day)
+        return _nbg(day)  # USD only, while USD, EUR, GBP and CAD are configured
+
+    monkeypatch.setattr(rates, "_fetch", fetch)
+    settings = system.ctx.settings
+    assert await rates.sync_day(settings, TODAY) == "ok"
+    assert await rates.sync_day(settings, TODAY) == "skipped"  # not again within 10 minutes
+    async with db.session_scope() as s:
+        state = await s.get(FxSync, TODAY)
+        assert state
+        state.finished_at = clock.now() - timedelta(minutes=11)
+    assert await rates.sync_day(settings, TODAY) == "ok"  # a day short of currencies is asked again
+    assert calls == [TODAY, TODAY]
 
 
 @pytest.mark.db

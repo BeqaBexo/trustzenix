@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     # Receipts (ADR-0011): informational equivalents at the National Bank of Georgia official rate
     fx_provider: Literal["nbg", "off"] = "nbg"
     nbg_rates_url: str = "https://nbg.gov.ge/gw/api/ct/monetarypolicy/currencies/en/json/"
-    fx_currencies: list[str] = ["USD", "EUR"]
+    fx_currencies: list[str] = ["USD", "EUR", "GBP", "CAD"]  # what sources may quote (ADR-0025)
     fx_timeout_s: float = 5.0
     fx_max_age_days: int = 3  # weekends/holidays; older → foreign-currency offers are not shown (fail closed)
     fx_sync_check_s: int = 3600  # the daily job checks hourly whether today's rates are stored
@@ -57,6 +57,13 @@ class Settings(BaseSettings):
         default_factory=lambda: ["193.104.20.44", "193.104.20.45", "185.52.80.44", "185.52.80.45"]
     )
     mock_tbc_url: str = "http://localhost:8100"
+    # Flitt (ADR-0028 §D): "mock" = the contract double on the mock service with Flitt's public test merchant;
+    # "live" = FLITT_BASE_URL with the merchant's own id and payment key from .env. "off" = not offered.
+    flitt_mode: Literal["off", "mock", "live"] = "mock"
+    flitt_base_url: str = "https://pay.flitt.com"
+    flitt_merchant_id: SecretStr = SecretStr("")
+    flitt_payment_key: SecretStr = SecretStr("")
+    flitt_callback_url: str = ""  # optional: the Guard asks the status itself
     # TBC ID CIBA (US-17): only the mock is wired; the real one needs TBC's client certificate (ADR-0017)
     ciba_enabled: bool = True
     ciba_login_hint: str = ""  # PNOGE-<personal number> or +995…; empty = the owner's verified phone

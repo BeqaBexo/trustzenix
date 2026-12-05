@@ -241,10 +241,9 @@ async def start_demo(request: Request, body: DemoIn, response: Response) -> dict
     if not check_access_code(app_settings(), body.access_code):
         raise AppError(401, "bad_access_code", "wrong access code")
     out = await run(lambda d: demo.StartDemo(d)(body.lang, _ip(request), _ua(request)))
-    from control_plane.seed import company_defaults, populate_demo_company
+    from control_plane.seed import company_defaults
 
-    await populate_demo_company(get_context(), out.data["tenant_id"])  # its own transactions, after commit
-    for tenant_id in out.data["industry_tenants"]:
+    for tenant_id in out.data["tenant_ids"]:  # default settings, in their own transactions after commit
         await company_defaults(get_context(), tenant_id)
     return _reply(out, response)
 

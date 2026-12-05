@@ -31,6 +31,7 @@ from control_plane.models import (
     Run,
 )
 from control_plane.money import fmt_gel, to_major
+from control_plane.notify import templates
 from control_plane.notify.notifier import tg_text
 from control_plane.policy.risk import MANDATORY_APPROVAL_RISK
 from control_plane.policy.types import PolicyResult
@@ -205,15 +206,17 @@ async def card(s: AsyncSession, approval: Approval) -> dict[str, Any]:
 
 # ── SMS approval links (§13.3, ADR-0006): open the card only; 3 failures on one approval block it ──────
 async def _sms_text(ctx: AppContext, s: AsyncSession, cart: Cart, code: str) -> str:
-    """≤ 2 segments, no personal data; categories instead of merchant-written titles (no phishing text)."""
+    """The `approval_needed` template (data, the company may reword it); no personal data, categories
+    instead of merchant-written titles (no phishing text)."""
     merchant = await s.get(Merchant, cart.merchant_id)
-    name = merchant.name_en if merchant else cart.merchant_id
-    items = ", ".join(f"{line['category']} x{line['qty']}" for line in cart.body_json["lines"][:3])
-    minutes = max(1, ctx.settings.approval_window_s // 60)
-    url = f"{ctx.settings.public_base_url.rstrip('/')}/a/{code}"
-    return f"[TrustZenix] {fmt_gel(cart.total_minor)} - {name} ({items})"[:200] + (
-        f". Approve: {url} · expires in {minutes} min"
-    )
+    name = merchant.name_ka if merchant else cart.merchant_id
+    items = ", ".join(f"{line['category']} ×{line['qty']}" for line in cart.body_json["lines"][:3])
+    template = await templates.message(s, "approval_needed", "{number}: {amount} {link}")
+    return template.format(
+        number=name, title=items[:80], amount=fmt_gel(cart.total_minor),
+        minutes=max(1, ctx.settings.approval_window_s // 60),
+        link=f"{ctx.settings.public_base_url.rstrip('/')}/a/{code}",
+    )  # fmt: skip
 
 
 async def _telegram_card(
@@ -332,7 +335,10 @@ async def _alert_on_unknown_codes(ctx: AppContext, s: AsyncSession) -> None:
         return
     await chain.append(s, "firewall", "approval_link.probing", {"window_s": ctx.settings.approval_window_s})
     if ctx.notifier and tenancy.current() is not None:  # an unknown code belongs to no company to alert
-        await ctx.notifier.notify(s, "attack_blocked", "[TrustZenix] repeated invalid approval-link codes")
+        text = (await templates.message(s, "attack_blocked", "{what}")).format(
+            what=await templates.reason(s, "link_probing")
+        )
+        await ctx.notifier.notify(s, "attack_blocked", text)
 
 
 async def block(s: AsyncSession, approval_id: str) -> None:

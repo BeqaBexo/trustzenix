@@ -65,7 +65,7 @@ class PgStore:
         return int((await self.s.exec(query)).one())
 
     async def demo_companies(self) -> list[DemoCompany]:
-        query = select(DemoCompany).where(DemoCompany.active).order_by(col(DemoCompany.sort))
+        query = select(DemoCompany).where(DemoCompany.show_in_demo).order_by(col(DemoCompany.sort))
         return list((await self.s.exec(query)).all())
 
     async def settings(self, prefix: str) -> dict[str, str]:

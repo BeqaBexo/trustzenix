@@ -80,6 +80,14 @@ def build_system(tmp: Path, database_url: str, **settings: object) -> System:
     from control_plane.rails.solana.runtime import build_rail
 
     ctx.solana = build_rail(cfg)  # localnet in tests (ADR-0016), None unless solana_enabled
+    from control_plane.payments.flitt import FlittClient
+    from mock_tbc import flitt as flitt_double
+
+    flitt_double.state.orders.clear()
+    ctx.flitt = FlittClient(  # Flitt's public test merchant against the contract double (ADR-0028 §D)
+        base_url="http://mock/flitt", merchant_id="1549901", key="test", callback_url="",
+        timeout_s=3, name="flitt_mock", transport=transport,
+    )  # fmt: skip
     ctx.ciba = CibaClient(base_url="http://mock", client_id=mock.CLIENT_ID, timeout_s=3, transport=transport)
     set_context(ctx)
     return System(ctx, states, httpx.AsyncClient(transport=transport, base_url="http://mock"))

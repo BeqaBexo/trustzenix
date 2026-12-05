@@ -17,30 +17,41 @@ from slowapi.errors import RateLimitExceeded
 from control_plane import db
 from control_plane.api import (
     account,
+    activity,
     approvals,
     assistant,
     attacks,
     audit,
     auth,
     documents,
+    industry,
+    journal,
     mandates,
     merchants,
     overview,
     payments,
+    protection,
+    recipients,
     repeat,
     runs,
+    story,
     system,
     tbc_callback,
     wallet,
 )
+from control_plane.api import guard as guard_api
+from control_plane.api import home as home_api
+from control_plane.api import notifications as notifications_api
 from control_plane.config import get_settings
 from control_plane.context import AppContext, build_context, set_context
 from control_plane.errors import AppError, app_error_handler, problem
 from control_plane.fx import rates as fx_rates
+from control_plane.guard import worker as guard_worker
 from control_plane.identity import cleanup as demo_cleanup
 from control_plane.identity.infrastructure import web as identity_web
+from control_plane.journal import agent as journal_agent
 from control_plane.merchant_import import service as hosted
-from control_plane.notify import telegram_worker
+from control_plane.notify import email_worker, telegram_worker
 from control_plane.payments.reconciler import run_forever
 from control_plane.ratelimit import limiter
 from control_plane.security import secure_cookies
@@ -85,6 +96,13 @@ def create_app(ctx: AppContext | None = None, *, reconciler: bool = True) -> Fas
                 asyncio.create_task(run_forever(context)),
                 asyncio.create_task(fx_rates.run_daily(context.settings)),  # NBG rates once a day (ADR-0014)
                 asyncio.create_task(demo_cleanup.run_forever()),  # visitors' demo companies (ADR-0021 §3)
+                asyncio.create_task(
+                    journal_agent.run_forever(context)
+                ),  # the journal agent (ADR-0023 item 4)
+                asyncio.create_task(guard_worker.run_forever(context)),  # 110/120 (ADR-0024)
+                asyncio.create_task(
+                    email_worker.run_forever(context.settings)
+                ),  # recipients' e-mail (item 7)
                 *telegram_worker.start(context),
             ]
         log.info(
@@ -144,6 +162,13 @@ def create_app(ctx: AppContext | None = None, *, reconciler: bool = True) -> Fas
         account.router,
         assistant.router,
         overview.router,
+        industry.router,
+        journal.router,
+        guard_api.router,
+        home_api.router,
+        notifications_api.router,
+        recipients.router,
+        activity.router,
         mandates.router,
         merchants.router,
         runs.router,
@@ -153,6 +178,8 @@ def create_app(ctx: AppContext | None = None, *, reconciler: bool = True) -> Fas
         audit.router,
         documents.router,
         attacks.router,
+        protection.router,
+        story.router,
         system.router,
         wallet.router,
         repeat.router,

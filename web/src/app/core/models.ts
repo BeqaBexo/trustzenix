@@ -371,6 +371,17 @@ export interface NotificationSettings {
 
 export interface Account {
   business: { name_ka: string; name_en: string; person: string; role: string };
+  /** The person signed in (null for an operator token); a demo visitor has no real name or e-mail. */
+  user: {
+    name: string | null;
+    first_name: string | null;
+    last_name: string | null;
+    lang: string;
+    since: string;
+    email: string | null;
+    job_title: string | null;
+    demo: boolean;
+  } | null;
   plan: { id: string; name: string; limits: Record<string, number | string[] | boolean | null> } | null;
   card: { mask: string; provider: string; bound_until: string; mandate_id: string; mandate_version: number } | null;
   session: { access_code_required: boolean };
@@ -662,4 +673,27 @@ export interface CompanyChoices {
   job_titles: string[];
   industries: string[];
   size_bands: string[];
+}
+
+/** GET /industry (spec v2.1 §4): the current company's industry profile and its template, all data. */
+export interface IndustryField {
+  key: string;
+  type: 'money' | 'percent' | 'int' | 'number' | 'list' | 'labels' | 'label' | 'bool' | 'text';
+  value: string | number | boolean | string[];
+  primary: boolean;
+  unit?: string;
+  locked?: boolean;
+  editable?: boolean;
+  options?: string[];
+  label?: Record<string, string>; // names from the database (agent settings); otherwise the locale files
+  hint?: Record<string, string>;
+  section?: string;
+}
+
+export interface IndustryView {
+  company: { slug: string; name: string; name_ka: string };
+  profile: { code: string; name_ka: string; name_en: string; lifecycle: string; version: number };
+  base_currency: string;
+  active: boolean;
+  template: { limit_24h_minor: number; source: string; fields: IndustryField[] };
 }

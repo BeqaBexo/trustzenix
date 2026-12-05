@@ -17,11 +17,13 @@ from control_plane.api.views import kill_switch_view
 from control_plane.audit import chain
 from control_plane.context import get_context
 from control_plane.errors import AppError
+from control_plane.guard import service as guard
 from control_plane.mandates import service as mandates
 from control_plane.models import KillSwitch, NotificationPrefs, Plan, Tenant
+from control_plane.notify import rules, templates
 from control_plane.notify.notifier import mask_chat, mask_phone
 from control_plane.payments.service import revoke_everything
-from control_plane.security import CurrentPrincipal, Operator, Principal, ensure_step_up
+from control_plane.security import CurrentPrincipal, Operator, Principal
 
 log = logging.getLogger("notify")
 router = APIRouter(tags=["system"])
@@ -53,12 +55,17 @@ async def set_kill_switch(body: KillSwitchIn) -> dict:
             effects = await revoke_everything(
                 ctx, s, actor="human", reason="kill_switch", delete_card_of=await mandates.active(s)
             )
+            effects["agent_purchases_stopped"] = await guard.stop_agent(s)
             if ctx.notifier:
-                await ctx.notifier.notify(s, "kill_switch", "TrustZenix: agent stopped, all holds released")
+                text = await templates.message(s, "kill_switch", "TrustZenix: agent stopped")
+                await ctx.notifier.notify(s, "kill_switch", text)
         elif not body.engaged and ks.engaged:
             ks.engaged, ks.reason = False, body.reason or "released"
         await chain.append(s, "human", "kill_switch.set", {"engaged": ks.engaged, "reason": ks.reason})
-        return await kill_switch_view(s) | {"effects": effects}
+        view = await kill_switch_view(s) | {"effects": effects}
+    if effects.get("agent_purchases_stopped"):
+        await guard.release_holds(ctx)  # the bank is called only after the transaction has committed
+    return view
 
 
 @router.get("/settings/notifications", dependencies=[Operator])
@@ -71,7 +78,7 @@ async def get_notifications() -> dict:
             "phone": mask_phone(prefs.phone) if prefs and prefs.phone else None,
             "phone_verified": bool(prefs and prefs.phone_verified),
             "quiet_hours": prefs.quiet_hours_json if prefs else {},
-            "events": prefs.events_json if prefs else {},
+            "events": rules.legacy_events(await rules.effective(s)),
             "plan": {"id": plan.id, "limits": plan.limits_json} if plan else None,
             "sms_enabled": get_context().settings.sms_enabled,
             "telegram": _telegram_status(),
@@ -89,19 +96,24 @@ def _telegram_status() -> dict:
 
 @router.put("/settings/notifications")
 async def put_notifications(body: NotificationSettings, who: Principal = CurrentPrincipal) -> dict:
+    """The older screen's shape (event → channels); each listed event becomes a rule (notify/rules.py)."""
     async with db.session_scope() as s:
         prefs = await s.get(NotificationPrefs, tenancy.require())
         if prefs is None:
             raise AppError(409, "not_seeded", "run make seed first")
-        removed = any(
-            set(prefs.events_json.get(event, []))
-            - set(body.events.get(event, prefs.events_json.get(event, [])))
-            for event in prefs.events_json
-        )
-        if removed:  # turning a channel off can hide an attack from the owner (ADR-0015 §6)
-            ensure_step_up(who)
+        current = await rules.effective(s)
+        for event, chosen in body.events.items():
+            if event in current:
+                outside = [c for c in chosen if c != "web"]
+                await rules.save(
+                    s,
+                    event,
+                    who,
+                    enabled=bool(chosen),
+                    channels=outside,
+                    min_amount_minor=current[event]["min_amount_minor"],
+                )
         prefs.quiet_hours_json = body.quiet_hours or prefs.quiet_hours_json
-        prefs.events_json = body.events or prefs.events_json
     return await get_notifications()
 
 

@@ -1,5 +1,7 @@
-"""Notifier (spec §13.3): web is always on; SMS and Telegram only when system config, plan and user prefs
-all allow it. Telegram messages are queued in the outbox (ADR-0012) and sent by a worker, never inline.
+"""Notifier (spec §13.3): web is always on; SMS, e-mail and Telegram only when system config, plan and the
+company's rule for the event all allow it (migration 0034: on/off, channels, minimum amount; the event's
+`urgent` flag lets it through quiet hours). The decision is the pure `channels_for`; limits are data.
+Telegram and e-mail are queued in the outbox (ADR-0012) and sent by a worker, never inline.
 
 SMS never carries card numbers, IBANs or personal data. Providers: console (dev) — smsoffice/smsto are
 interface-ready and fall back to console until keys are configured.
@@ -9,6 +11,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import timedelta
 from functools import cache
 from pathlib import Path
@@ -19,12 +22,20 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 from control_plane import clock, tenancy
 from control_plane.config import Settings
-from control_plane.models import Notification, NotificationPrefs, Plan, Tenant
+from control_plane.models import (
+    Notification,
+    NotificationEvent,
+    NotificationPrefs,
+    NotificationRecipient,
+    NotificationRule,
+    Plan,
+    PlatformSetting,
+    Tenant,
+)
 
 log = logging.getLogger("notify")
-ALWAYS_IN_QUIET_HOURS = {"attack_blocked", "kill_switch"}
-SMS_PER_HOUR, SMS_PER_DAY = 10, 50
-DEFAULT_EVENTS = {
+LINK = re.compile(r"https?://\S+")
+DEFAULT_EVENTS = {  # the first notification_prefs of a seeded company; the rules (migration 0034) decide
     "approval_needed": ["web", "sms"],
     "payment_captured": ["web"],
     "payment_failed": ["web", "sms"],
@@ -33,6 +44,39 @@ DEFAULT_EVENTS = {
     "budget_80_percent": ["web", "sms"],
     "kill_switch": ["web", "sms"],
 }
+
+
+def channels_for(
+    event: NotificationEvent | None, rule: NotificationRule | None, amount_minor: int | None, quiet: bool
+) -> set[str]:
+    """Which outside channels an event may use now. Unknown event or a rule turned off → none (web only);
+    no rule yet → the event's defaults; below the company's minimum amount → none; in quiet hours SMS waits
+    unless the event is urgent (e-mail and a silent Telegram still go)."""
+    if event is None:
+        return set()
+    enabled = rule.enabled if rule else True
+    chosen = set(rule.channels if rule else event.default_channels) & set(event.channels)
+    if not enabled:
+        return set()
+    minimum = rule.min_amount_minor if rule else None
+    if event.amount_based and minimum and amount_minor is not None and amount_minor < minimum:
+        return set()
+    if quiet and not event.urgent:
+        chosen.discard("sms")
+    return chosen
+
+
+def preview(text: str) -> str:
+    """What the log shows of a message: links hidden (an approval link must not be reusable from the log)."""
+    return LINK.sub("[link]", text)[:300]
+
+
+async def _number(s: AsyncSession, key: str, default: int) -> int:
+    row = await s.get(PlatformSetting, key)
+    try:
+        return int(row.value) if row and row.value.strip() else default
+    except ValueError:
+        return default
 
 
 def mask_phone(phone: str) -> str:
@@ -49,22 +93,25 @@ class Notifier:
             return False
         if not await self._plan_allows(s, "sms"):
             return False
-        since = clock.now() - timedelta(hours=1)
-        sent = (
-            await s.exec(
-                select(func.count())
-                .select_from(Notification)
-                .where(Notification.channel == "sms", col(Notification.created_at) >= since)
-            )
-        ).one()
-        return sent < SMS_PER_HOUR
+        return await self._sms_budget_left(s)
 
-    async def _sms_allowed(self, s: AsyncSession, event: str, prefs: NotificationPrefs | None) -> bool:
-        if not prefs or "sms" not in prefs.events_json.get(event, []):
-            return False
-        if event not in ALWAYS_IN_QUIET_HOURS and _in_quiet_hours(prefs.quiet_hours_json):
-            return False
-        return await self._sms_channel_ok(s, prefs)
+    async def _sms_budget_left(self, s: AsyncSession) -> bool:
+        """The company's SMS per hour and per day (platform_settings notify.sms_per_hour / sms_per_day)."""
+        now = clock.now()
+        for key, hours in (("notify.sms_per_hour", 1), ("notify.sms_per_day", 24)):
+            sent = (
+                await s.exec(
+                    select(func.count())
+                    .select_from(Notification)
+                    .where(
+                        Notification.channel == "sms",
+                        col(Notification.created_at) >= now - timedelta(hours=hours),
+                    )
+                )
+            ).one()
+            if sent >= await _number(s, key, 0):  # a missing limit sends nothing (fail closed)
+                return False
+        return True
 
     def _send_sms(self, s: AsyncSession, event: str, phone: str, text: str) -> None:
         log.info("[SMS console → %s] %s", mask_phone(phone), text[:300])
@@ -75,6 +122,7 @@ class Notifier:
                 status="sent",
                 destination_masked=mask_phone(phone),
                 provider_msg_id=f"console-{clock.now().timestamp():.0f}",
+                payload_json={"preview": preview(text)},
             )
         )
 
@@ -88,10 +136,8 @@ class Notifier:
         plan = await s.get(Plan, tenant.plan_id) if tenant else None
         return bool(plan and channel in plan.limits_json.get("approval_channels", []))
 
-    async def _telegram_allowed(self, s: AsyncSession, event: str, prefs: NotificationPrefs | None) -> bool:
-        if not (self.telegram_configured() and prefs and "telegram" in prefs.events_json.get(event, [])):
-            return False
-        return await self._plan_allows(s, "telegram")
+    async def _telegram_allowed(self, s: AsyncSession) -> bool:
+        return self.telegram_configured() and await self._plan_allows(s, "telegram")
 
     def _queue_telegram(self, s: AsyncSession, event: str, payload: dict[str, Any]) -> None:
         s.add(
@@ -107,27 +153,82 @@ class Notifier:
         )
 
     async def notify(
-        self, s: AsyncSession, event: str, text: str, *, telegram: dict[str, Any] | None = None
+        self,
+        s: AsyncSession,
+        event: str,
+        text: str,
+        *,
+        telegram: dict[str, Any] | None = None,
+        amount_minor: int | None = None,
     ) -> list[str]:
-        """Record a web notification and, if allowed, an SMS and a queued Telegram message.
-
-        `telegram` overrides the Telegram payload (an approval card with buttons); default = the same text.
-        Returns the channels used.
-        """
-        s.add(Notification(event=event, channel="web", status="delivered"))
-        channels = ["web"]
-        prefs = await s.get(NotificationPrefs, tenancy.require())
-        if await self._sms_allowed(s, event, prefs):
+        """Record the web notification and send what the company's rule for the event allows: the company's
+        own verified number, the listed recipients (SMS and e-mail; e-mail is queued and sent after the
+        transaction) and Telegram (queued). `telegram` overrides the Telegram payload (an approval card with
+        buttons). `amount_minor` lets a minimum-amount rule apply. Returns the channels used."""
+        s.add(
+            Notification(
+                event=event, channel="web", status="delivered", payload_json={"preview": preview(text)}
+            )
+        )
+        tenant_id = tenancy.require()
+        prefs = await s.get(NotificationPrefs, tenant_id)
+        quiet = bool(prefs and _in_quiet_hours(prefs.quiet_hours_json))
+        definition = await s.get(NotificationEvent, event)
+        allowed = channels_for(
+            definition, await s.get(NotificationRule, (tenant_id, event)), amount_minor, quiet
+        )
+        used = ["web"]
+        if "sms" in allowed and await self._sms_channel_ok(s, prefs):
             assert prefs is not None
             assert prefs.phone
             self._send_sms(s, event, prefs.phone, text)
-            channels.append("sms")
-        if await self._telegram_allowed(s, event, prefs):
-            assert prefs is not None
-            quiet = event not in ALWAYS_IN_QUIET_HOURS and _in_quiet_hours(prefs.quiet_hours_json)
+            used.append("sms")
+        used += await self._recipients(s, event, text, allowed)
+        if "telegram" in allowed and await self._telegram_allowed(s):
             self._queue_telegram(s, event, (telegram or {"text": text}) | {"silent": quiet})
-            channels.append("telegram")
-        return channels
+            used.append("telegram")
+        return sorted(set(used), key=used.index)
+
+    async def _recipients(self, s: AsyncSession, event: str, text: str, allowed: set[str]) -> list[str]:
+        """The company's own recipients of this event (ADR-0023 item 7), on the channels the rule allows: SMS
+        within the same plan and rate limits as the main number, e-mail queued for the worker."""
+        rows = (
+            await s.exec(
+                select(NotificationRecipient).where(
+                    NotificationRecipient.event == event, NotificationRecipient.active
+                )
+            )
+        ).all()
+        used: list[str] = []
+        for r in rows:
+            if r.channel not in allowed:
+                continue
+            if r.channel == "sms":
+                if (
+                    self.settings.sms_enabled
+                    and await self._plan_allows(s, "sms")
+                    and await self._sms_budget_left(s)
+                ):
+                    self._send_sms(s, event, r.address, text)
+                    used.append("sms")
+            elif r.channel == "email":
+                s.add(
+                    Notification(
+                        event=event,
+                        channel="email",
+                        status="queued",
+                        destination_masked=r.address,
+                        payload_json={"to": r.address, "text": text, "preview": preview(text)},
+                        next_attempt_at=clock.now(),
+                    )
+                )
+                used.append("email")
+        return sorted(set(used))
+
+    async def _recipient_sms_ok(self, s: AsyncSession) -> bool:
+        return (
+            self.settings.sms_enabled and await self._plan_allows(s, "sms") and await self._sms_budget_left(s)
+        )
 
     async def send_otp(self, s: AsyncSession, code: str) -> bool:
         """Step-up OTP (§13.3): a separate SMS to the verified number, outside event prefs and quiet hours.

@@ -295,17 +295,27 @@ async def test_a_demo_visitor_gets_the_four_industry_companies(system: System) -
     async with _client(system, auth=False) as c:
         await demo_sign_in(c)
         listed = (await c.get("/companies")).json()["companies"]
-    assert [x["profile"] for x in listed] == [
-        None,  # the café first, then the list's order (industries/catalog.json)
+    assert [x["profile"] for x in listed] == [  # only the demo companies, in the list's order (catalog.json)
         "FASHION_DISCOUNT",
         "IMPORT_LANDED_COST",
         "CRYPTO_DIP_REVERSAL",
         "AUTO_AUCTION_AI",
     ]
     assert all(x["is_demo"] for x in listed)
-    assert listed[1]["website"] == "https://dressup.ge"
+    assert listed[0]["website"] == "https://dressup.ge"
+    assert listed[0]["current"]  # the demo opens in the first company
     clock.freeze(clock.now() + timedelta(hours=25))
     await cleanup.purge_once()
     with tenancy.use(None):
         async with db.session_scope() as s:
             assert (await s.exec(select(Tenant).where(Tenant.is_demo))).all() == []
+
+
+async def test_the_demo_shows_only_flagged_industries(system: System) -> None:
+    with tenancy.use(None):
+        async with db.session_scope() as s:
+            await s.exec(text("UPDATE demo_companies SET show_in_demo = false WHERE key = 'AUTO_IMPORT'"))  # type: ignore[call-overload]
+    async with _client(system, auth=False) as c:
+        await demo_sign_in(c)
+        listed = (await c.get("/companies")).json()["companies"]
+    assert [x["profile"] for x in listed] == ["FASHION_DISCOUNT", "IMPORT_LANDED_COST", "CRYPTO_DIP_REVERSAL"]
