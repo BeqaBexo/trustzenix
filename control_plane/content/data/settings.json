@@ -1,0 +1,565 @@
+{
+ "_doc": "Settings hub content (ADR-0027): the side menu's sections and the texts of the new settings screens. Seeded by migration 0035; edit in the database.",
+ "screen": "settings",
+ "settings": [
+  [
+   "settings.plan_limits",
+   "active_mandates,approval_channels,sms_per_month,merchants,human_not_present,dispute_pack",
+   "The plan entitlements listed under Settings → Company & plan, in order."
+  ],
+  [
+   "settings.log_channels",
+   "web,sms,email,telegram",
+   "Channels offered as filters in the delivery log; a filter outside this list is refused."
+  ],
+  [
+   "settings.log_statuses",
+   "sent,delivered,queued,failed",
+   "Statuses offered as filters in the delivery log; a filter outside this list is refused."
+  ],
+  [
+   "settings.log_ok_statuses",
+   "sent,delivered",
+   "Delivery-log statuses shown as success (green)."
+  ],
+  [
+   "settings.log_bad_statuses",
+   "failed",
+   "Delivery-log statuses shown as failure (red); any other status is shown as pending."
+  ]
+ ],
+ "sections": [
+  {
+   "code": "overview",
+   "sort": 10,
+   "part": "company",
+   "icon": "home",
+   "path": "",
+   "name_ka": "მიმოხილვა",
+   "name_en": "Overview",
+   "desc_ka": "ყველა პარამეტრის მდგომარეობა ერთ ეკრანზე.",
+   "desc_en": "Every setting's state on one screen."
+  },
+  {
+   "code": "limits",
+   "sort": 20,
+   "part": "company",
+   "icon": "rules",
+   "path": "limits",
+   "name_ka": "ლიმიტები და მანდატი",
+   "name_en": "Limits & mandate",
+   "desc_ka": "რამდენი, სად და რაზე შეიძლება დაიხარჯოს — ამას კოდი ამოწმებს ყოველ გადახდაზე.",
+   "desc_en": "How much, where and on what may be spent — code checks it on every payment."
+  },
+  {
+   "code": "automation",
+   "sort": 30,
+   "part": "company",
+   "icon": "bot",
+   "path": "automation",
+   "name_ka": "აგენტი და ავტომატიზაცია",
+   "name_en": "Agent & automation",
+   "desc_ka": "რამდენად ხშირად ეძებს აგენტი, როგორ ალაგებს და როდის შეუძლია თავად იყიდოს.",
+   "desc_en": "How often the agent searches, how it ranks and when it may buy on its own."
+  },
+  {
+   "code": "sources",
+   "sort": 40,
+   "part": "company",
+   "icon": "server",
+   "path": "sources",
+   "name_ka": "წყაროები და API გასაღებები",
+   "name_en": "Sources & API keys",
+   "desc_ka": "eBay, auto.dev და სხვა წყაროების ჩართვა. გასაღები მხოლოდ იწერება — აღარასდროს ჩანს.",
+   "desc_en": "Connect eBay, auto.dev and other sources. A key is write-only — never shown again."
+  },
+  {
+   "code": "payments",
+   "sort": 50,
+   "part": "company",
+   "icon": "card",
+   "path": "payments",
+   "name_ka": "გადახდის მეთოდები",
+   "name_en": "Payment methods",
+   "desc_ka": "ბარათი ბანკის გვერდზე მიიბმება (ბარათის მონაცემებს ვერ ვხედავთ) და Solana · USDC საფულე.",
+   "desc_en": "A card is bound on the bank's page (we never see card data) and a Solana · USDC wallet."
+  },
+  {
+   "code": "company",
+   "sort": 60,
+   "part": "company",
+   "icon": "building",
+   "path": "company",
+   "name_ka": "კომპანია და გეგმა",
+   "name_en": "Company & plan",
+   "desc_ka": "რეკვიზიტები, გუნდი და სატარიფო გეგმა.",
+   "desc_en": "Details, team and plan."
+  },
+  {
+   "code": "notifications",
+   "sort": 70,
+   "part": "notify",
+   "icon": "bell",
+   "path": "notifications",
+   "name_ka": "შეტყობინების წესები",
+   "name_en": "Notification rules",
+   "desc_ka": "რა მოვლენაზე, რომელი არხით, რა თანხიდან და როდის მოგწეროთ.",
+   "desc_en": "Which event, which channel, from what amount and when to tell you."
+  },
+  {
+   "code": "recipients",
+   "sort": 80,
+   "part": "notify",
+   "icon": "user",
+   "path": "recipients",
+   "name_ka": "მიმღებები",
+   "name_en": "Recipients",
+   "desc_ka": "ვის მიუვიდეს თითოეული შეტყობინება: ნომრები და ელფოსტები.",
+   "desc_en": "Who gets each notice: numbers and e-mails."
+  },
+  {
+   "code": "log",
+   "sort": 90,
+   "part": "notify",
+   "icon": "clock",
+   "path": "log",
+   "name_ka": "გაგზავნების ჟურნალი",
+   "name_en": "Delivery log",
+   "desc_ka": "რა, ვის, რომელ ნომერზე, როდის გაიგზავნა და რა შედეგით.",
+   "desc_en": "What was sent, to whom, to which number, when and with what result."
+  },
+  {
+   "code": "templates",
+   "sort": 75,
+   "part": "notify",
+   "icon": "send",
+   "path": "templates",
+   "name_ka": "შეტყობინების ტექსტები",
+   "name_en": "Message templates",
+   "desc_ka": "რა ეწეროს SMS-სა და ელფოსტაში თითოეულ მოვლენაზე — ქართულად და ინგლისურად.",
+   "desc_en": "What each event's SMS and e-mail says — in Georgian and English."
+  }
+ ],
+ "texts": [
+  {
+   "key": "st.title",
+   "ka": "პარამეტრები",
+   "en": "Settings"
+  },
+  {
+   "key": "st.lead",
+   "ka": "ლიმიტები, აგენტი, წყაროები, გადახდა და შეტყობინებები — ერთ ადგილას.",
+   "en": "Limits, agent, sources, payments and notifications — in one place."
+  },
+  {
+   "key": "st.menu.company",
+   "ka": "კომპანია",
+   "en": "Company"
+  },
+  {
+   "key": "st.menu.notify",
+   "ka": "შეტყობინებები",
+   "en": "Notifications"
+  },
+  {
+   "key": "st.menu.label",
+   "ka": "პარამეტრების განყოფილებები",
+   "en": "Settings sections"
+  },
+  {
+   "key": "st.err.load",
+   "ka": "პარამეტრების ჩატვირთვა ვერ მოხერხდა. სცადე თავიდან.",
+   "en": "Could not load the settings. Try again."
+  },
+  {
+   "key": "st.err.save",
+   "ka": "ვერ შეინახა. სცადე თავიდან.",
+   "en": "Could not save. Try again."
+  },
+  {
+   "key": "st.err.channel_not_allowed",
+   "ka": "ეს მოვლენა ამ არხით ვერ გაიგზავნება.",
+   "en": "This event cannot use that channel."
+  },
+  {
+   "key": "st.err.min_amount_not_allowed",
+   "ka": "ამ მოვლენას თანხა არ აქვს.",
+   "en": "This event has no amount."
+  },
+  {
+   "key": "st.err.bad_amount",
+   "ka": "თანხა ციფრებით ჩაწერე, მაგ. 500 ან 499.90.",
+   "en": "Write the amount in digits, e.g. 500 or 499.90."
+  },
+  {
+   "key": "st.saved",
+   "ka": "შენახულია.",
+   "en": "Saved."
+  },
+  {
+   "key": "st.open",
+   "ka": "გახსნა",
+   "en": "Open"
+  },
+  {
+   "key": "st.ov.card.on",
+   "ka": "ბარათი მიბმულია · {until}-მდე",
+   "en": "Card bound · until {until}"
+  },
+  {
+   "key": "st.ov.card.off",
+   "ka": "ბარათი არ არის მიბმული",
+   "en": "No card bound"
+  },
+  {
+   "key": "st.ov.plan",
+   "ka": "გეგმა: {plan}",
+   "en": "Plan: {plan}"
+  },
+  {
+   "key": "st.ov.rules",
+   "ka": "ჩართულია {on} / {all} შეტყობინება",
+   "en": "{on} of {all} notices on"
+  },
+  {
+   "key": "st.ov.sent",
+   "ka": "{days} დღეში გაიგზავნა {n}",
+   "en": "{n} sent in {days} days"
+  },
+  {
+   "key": "st.ov.failed",
+   "ka": "{n} ვერ გაიგზავნა",
+   "en": "{n} failed"
+  },
+  {
+   "key": "st.ov.phone.on",
+   "ka": "SMS ნომერი: {phone}",
+   "en": "SMS number: {phone}"
+  },
+  {
+   "key": "st.ov.phone.off",
+   "ka": "SMS ნომერი არ არის დადასტურებული",
+   "en": "No verified SMS number"
+  },
+  {
+   "key": "st.ov.recipients",
+   "ka": "{n} დამატებითი მიმღები",
+   "en": "{n} extra recipients"
+  },
+  {
+   "key": "st.ov.sources",
+   "ka": "{on} წყარო ჩართულია · {live} ცოცხალი API",
+   "en": "{on} sources on · {live} live APIs"
+  },
+  {
+   "key": "st.ov.wallet.on",
+   "ka": "Solana საფულე მიბმულია",
+   "en": "Solana wallet linked"
+  },
+  {
+   "key": "st.ov.wallet.off",
+   "ka": "კრიპტო საფულე არ არის მიბმული",
+   "en": "No crypto wallet linked"
+  },
+  {
+   "key": "st.ov.agent",
+   "ka": "აგენტის პარამეტრები · ვერსია {v}",
+   "en": "Agent settings · version {v}"
+  },
+  {
+   "key": "st.ov.mandate.on",
+   "ka": "მოქმედი მანდატი · ვერსია {v}",
+   "en": "Active mandate · version {v}"
+  },
+  {
+   "key": "st.ov.mandate.off",
+   "ka": "მანდატი არ არის — აგენტი ვერ გადაიხდის",
+   "en": "No mandate — the agent cannot pay"
+  },
+  {
+   "key": "st.ov.company",
+   "ka": "{name}",
+   "en": "{name}"
+  },
+  {
+   "key": "st.ch.web",
+   "ka": "აპი",
+   "en": "App"
+  },
+  {
+   "key": "st.ch.sms",
+   "ka": "SMS",
+   "en": "SMS"
+  },
+  {
+   "key": "st.ch.email",
+   "ka": "ელფოსტა",
+   "en": "E-mail"
+  },
+  {
+   "key": "st.ch.telegram",
+   "ka": "Telegram",
+   "en": "Telegram"
+  },
+  {
+   "key": "st.nr.title",
+   "ka": "რა მოვლენაზე მოგწეროთ",
+   "en": "What to tell you about"
+  },
+  {
+   "key": "st.nr.webAlways",
+   "ka": "აპში ყოველთვის ჩანს",
+   "en": "Always shown in the app"
+  },
+  {
+   "key": "st.nr.urgent",
+   "ka": "ჩუმ საათებშიც",
+   "en": "Even in quiet hours"
+  },
+  {
+   "key": "st.nr.urgentHint",
+   "ka": "სასწრაფოა: SMS ჩუმ საათებშიც მოვა.",
+   "en": "Urgent: the SMS arrives in quiet hours too."
+  },
+  {
+   "key": "st.nr.min",
+   "ka": "მინიმალური თანხა, ₾",
+   "en": "Minimum amount, ₾"
+  },
+  {
+   "key": "st.nr.minHint",
+   "ka": "უფრო მცირე თანხაზე მხოლოდ აპში გამოჩნდება.",
+   "en": "Below it, only the app shows it."
+  },
+  {
+   "key": "st.nr.minNone",
+   "ka": "ნებისმიერი თანხა",
+   "en": "Any amount"
+  },
+  {
+   "key": "st.nr.recipients",
+   "ka": "+{n} მიმღები",
+   "en": "+{n} recipients"
+  },
+  {
+   "key": "st.nr.addRecipient",
+   "ka": "მიმღების დამატება",
+   "en": "Add a recipient"
+  },
+  {
+   "key": "st.nr.off",
+   "ka": "გამორთულია — მხოლოდ აპში",
+   "en": "Off — app only"
+  },
+  {
+   "key": "st.nr.toggle",
+   "ka": "შეტყობინება ჩართულია",
+   "en": "Notice on"
+  },
+  {
+   "key": "st.nr.stepUp",
+   "ka": "შესუსტება (გამორთვა, არხის მოხსნა, ზღვრის აწევა) მეორე ფაქტორს მოითხოვს.",
+   "en": "Weakening (turning off, removing a channel, raising the minimum) asks for the second factor."
+  },
+  {
+   "key": "st.ch.title",
+   "ka": "არხები და ჩუმი საათები",
+   "en": "Channels & quiet hours"
+  },
+  {
+   "key": "st.log.title",
+   "ka": "გაგზავნების ჟურნალი",
+   "en": "Delivery log"
+  },
+  {
+   "key": "st.log.lead",
+   "ka": "ბოლო {days} დღე. ნომრები და მისამართები ნაწილობრივ ჩანს, ბმულები დამალულია.",
+   "en": "The last {days} days. Numbers and addresses are partly hidden, links are removed."
+  },
+  {
+   "key": "st.log.at",
+   "ka": "დრო",
+   "en": "Time"
+  },
+  {
+   "key": "st.log.event",
+   "ka": "მოვლენა",
+   "en": "Event"
+  },
+  {
+   "key": "st.log.channel",
+   "ka": "არხი",
+   "en": "Channel"
+  },
+  {
+   "key": "st.log.to",
+   "ka": "ადრესატი",
+   "en": "Recipient"
+  },
+  {
+   "key": "st.log.text",
+   "ka": "ტექსტი",
+   "en": "Text"
+  },
+  {
+   "key": "st.log.status",
+   "ka": "სტატუსი",
+   "en": "Status"
+  },
+  {
+   "key": "st.log.allChannels",
+   "ka": "ყველა არხი",
+   "en": "All channels"
+  },
+  {
+   "key": "st.log.allStatuses",
+   "ka": "ყველა სტატუსი",
+   "en": "All statuses"
+  },
+  {
+   "key": "st.log.empty",
+   "ka": "ამ პერიოდში შეტყობინება არ გაგზავნილა.",
+   "en": "Nothing was sent in this period."
+  },
+  {
+   "key": "st.log.attempts",
+   "ka": "{n} მცდელობა",
+   "en": "{n} attempts"
+  },
+  {
+   "key": "st.log.st.sent",
+   "ka": "გაგზავნილი",
+   "en": "Sent"
+  },
+  {
+   "key": "st.log.st.delivered",
+   "ka": "მიწოდებული",
+   "en": "Delivered"
+  },
+  {
+   "key": "st.log.st.queued",
+   "ka": "რიგში",
+   "en": "Queued"
+  },
+  {
+   "key": "st.log.st.failed",
+   "ka": "ვერ გაიგზავნა",
+   "en": "Failed"
+  },
+  {
+   "key": "st.log.self",
+   "ka": "აპი",
+   "en": "App"
+  },
+  {
+   "key": "st.tpl.title",
+   "ka": "შეტყობინების ტექსტები",
+   "en": "Message templates"
+  },
+  {
+   "key": "st.tpl.lead",
+   "ka": "თითოეულ მოვლენას თავისი ტექსტი აქვს. შეცვალე სიტყვები — {ფიგურულ ფრჩხილებში} ჩასმული ველები ავტომატურად შეივსება.",
+   "en": "Each event has its own text. Change the words — the fields in {braces} are filled in automatically."
+  },
+  {
+   "key": "st.tpl.custom",
+   "ka": "შეცვლილი",
+   "en": "Customised"
+  },
+  {
+   "key": "st.tpl.default",
+   "ka": "სტანდარტული",
+   "en": "Default"
+  },
+  {
+   "key": "st.tpl.edit",
+   "ka": "რედაქტირება",
+   "en": "Edit"
+  },
+  {
+   "key": "st.tpl.save",
+   "ka": "შენახვა",
+   "en": "Save"
+  },
+  {
+   "key": "st.tpl.cancel",
+   "ka": "გაუქმება",
+   "en": "Cancel"
+  },
+  {
+   "key": "st.tpl.reset",
+   "ka": "სტანდარტულზე დაბრუნება",
+   "en": "Reset to default"
+  },
+  {
+   "key": "st.tpl.ka",
+   "ka": "ქართული",
+   "en": "Georgian"
+  },
+  {
+   "key": "st.tpl.en",
+   "ka": "ინგლისური",
+   "en": "English"
+  },
+  {
+   "key": "st.tpl.fields",
+   "ka": "ველები — დააჭირე ჩასასმელად:",
+   "en": "Fields — click to insert:"
+  },
+  {
+   "key": "st.tpl.required",
+   "ka": "აუცილებელი",
+   "en": "required"
+  },
+  {
+   "key": "st.tpl.count",
+   "ka": "{n} / {max} სიმბოლო",
+   "en": "{n} / {max} characters"
+  },
+  {
+   "key": "st.tpl.saved",
+   "ka": "ტექსტი შენახულია",
+   "en": "Text saved"
+  },
+  {
+   "key": "st.tpl.rules",
+   "ka": "უსაფრთხოებისთვის: ბმულს ვერ ჩაწერ (მხოლოდ {link}), დასტურის ბმული არ ამოიშლება, შენახვა მოითხოვს მეორე ფაქტორს და იწერება აუდიტში.",
+   "en": "For safety: you cannot type a link (only {link}), the approval link cannot be removed, saving needs the second factor and is audited."
+  },
+  {
+   "key": "st.err.template_empty",
+   "ka": "ტექსტი ცარიელია",
+   "en": "The text is empty"
+  },
+  {
+   "key": "st.err.template_too_long",
+   "ka": "ტექსტი ძალიან გრძელია",
+   "en": "The text is too long"
+  },
+  {
+   "key": "st.err.template_no_links",
+   "ka": "ბმულის ან ვებ-მისამართის ჩაწერა არ შეიძლება — გამოიყენე {link}",
+   "en": "You cannot type a link or web address — use {link}"
+  },
+  {
+   "key": "st.err.template_unknown_placeholder",
+   "ka": "ამ შეტყობინებას ასეთი ველი არ აქვს",
+   "en": "This message has no such field"
+  },
+  {
+   "key": "st.err.template_bad_placeholder",
+   "ka": "ველი არასწორად წერია — მაგ.: {amount}",
+   "en": "A field is written wrongly — e.g. {amount}"
+  },
+  {
+   "key": "st.err.template_link_required",
+   "ka": "ამ ტექსტს {link} სჭირდება — მისით პასუხობს ადამიანი",
+   "en": "This text needs {link} — it is how a person answers"
+  },
+  {
+   "key": "st.err.unknown_template",
+   "ka": "ასეთი შეტყობინება არ არსებობს",
+   "en": "No such message"
+  }
+ ]
+}

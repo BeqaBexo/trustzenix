@@ -1,0 +1,340 @@
+{
+  "_doc": "Journal list screen content (ADR-0026): texts, request statuses (name, tone, what happens now), filter groups and the screen's tunables. Seeded by migration 0033; edit in the database.",
+  "screen": "journal",
+  "settings": [
+    [
+      "journal.page_size",
+      "8",
+      "Requests per page on the journal list (4-50); one laptop screen."
+    ],
+    [
+      "journal.refresh_seconds",
+      "15",
+      "How often the journal list refreshes statuses, seconds (0 = off)."
+    ]
+  ],
+  "statuses": [
+    {
+      "code": "DRAFT",
+      "sort": 1,
+      "tone": "muted",
+      "live": false,
+      "name_ka": "მონახაზი",
+      "name_en": "Draft",
+      "hint_ka": "ჯერ არ გაგზავნილა — აგენტი არ ეძებს.",
+      "hint_en": "Not submitted yet — the agent is not searching."
+    },
+    {
+      "code": "SUBMITTED",
+      "sort": 2,
+      "tone": "gold",
+      "live": true,
+      "name_ka": "გაგზავნილი",
+      "name_en": "Submitted",
+      "hint_ka": "რიგშია — აგენტი მალე დაიწყებს ძიებას.",
+      "hint_en": "Queued — the agent starts searching shortly."
+    },
+    {
+      "code": "SEARCHING",
+      "sort": 3,
+      "tone": "gold",
+      "live": true,
+      "name_ka": "ძიება",
+      "name_en": "Searching",
+      "hint_ka": "აგენტი ეძებს დაკავშირებულ წყაროებში.",
+      "hint_en": "The agent is searching your sources."
+    },
+    {
+      "code": "CANDIDATES_READY",
+      "sort": 4,
+      "tone": "info",
+      "live": false,
+      "name_ka": "კანდიდატები მზადაა",
+      "name_en": "Candidates ready",
+      "hint_ka": "შესაფერისი შეთავაზებები ნაპოვნია — შენი არჩევანია.",
+      "hint_en": "Matching offers found — your pick."
+    },
+    {
+      "code": "WATCHING",
+      "sort": 5,
+      "tone": "gold",
+      "live": true,
+      "name_ka": "ველოდებით შესაფერისს",
+      "name_en": "Watching",
+      "hint_ka": "ჯერ არაფერი ერგება — აგენტი ბაზარს აკვირდება.",
+      "hint_en": "Nothing fits yet — the agent keeps watching."
+    },
+    {
+      "code": "PURCHASING",
+      "sort": 6,
+      "tone": "gold",
+      "live": true,
+      "name_ka": "ყიდვა",
+      "name_en": "Purchasing",
+      "hint_ka": "Guard ამოწმებს ლიმიტებს და იხდის.",
+      "hint_en": "The Guard checks the limits and pays."
+    },
+    {
+      "code": "PARTIALLY_FULFILLED",
+      "sort": 7,
+      "tone": "info",
+      "live": true,
+      "name_ka": "ნაწილობრივ შესრულდა",
+      "name_en": "Partly fulfilled",
+      "hint_ka": "ნაწილი ნაყიდია — დანარჩენს ეძებს.",
+      "hint_en": "Part bought — searching for the rest."
+    },
+    {
+      "code": "FULFILLED",
+      "sort": 8,
+      "tone": "ok",
+      "live": false,
+      "name_ka": "შესრულდა",
+      "name_en": "Fulfilled",
+      "hint_ka": "ყველაფერი ნაყიდია და გადახდილია.",
+      "hint_en": "Everything is bought and paid."
+    },
+    {
+      "code": "EXPIRED",
+      "sort": 9,
+      "tone": "closed",
+      "live": false,
+      "name_ka": "ვადა გავიდა",
+      "name_en": "Expired",
+      "hint_ka": "ვადა ამოიწურა — ფული არ გადაადგილებულა.",
+      "hint_en": "Deadline passed — no money moved."
+    },
+    {
+      "code": "CANCELLED",
+      "sort": 10,
+      "tone": "closed",
+      "live": false,
+      "name_ka": "გაუქმდა",
+      "name_en": "Cancelled",
+      "hint_ka": "გაუქმდა — ფული არ გადაადგილებულა.",
+      "hint_en": "Cancelled — no money moved."
+    }
+  ],
+  "groups": [
+    {
+      "code": "all",
+      "sort": 1,
+      "tone": null,
+      "name_ka": "ყველა",
+      "name_en": "All",
+      "statuses": []
+    },
+    {
+      "code": "attention",
+      "sort": 2,
+      "tone": "info",
+      "name_ka": "ყურადღებას ითხოვს",
+      "name_en": "Needs attention",
+      "statuses": [
+        "CANDIDATES_READY"
+      ]
+    },
+    {
+      "code": "active",
+      "sort": 3,
+      "tone": "gold",
+      "name_ka": "მიმდინარე",
+      "name_en": "In progress",
+      "statuses": [
+        "SUBMITTED",
+        "SEARCHING",
+        "WATCHING",
+        "PURCHASING",
+        "PARTIALLY_FULFILLED"
+      ]
+    },
+    {
+      "code": "draft",
+      "sort": 4,
+      "tone": null,
+      "name_ka": "მონახაზი",
+      "name_en": "Drafts",
+      "statuses": [
+        "DRAFT"
+      ]
+    },
+    {
+      "code": "done",
+      "sort": 5,
+      "tone": "ok",
+      "name_ka": "შესრულებული",
+      "name_en": "Fulfilled",
+      "statuses": [
+        "FULFILLED"
+      ]
+    },
+    {
+      "code": "closed",
+      "sort": 6,
+      "tone": null,
+      "name_ka": "დახურული",
+      "name_en": "Closed",
+      "statuses": [
+        "EXPIRED",
+        "CANCELLED"
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "key": "jl.eyebrow",
+      "ka": "ჟურნალი",
+      "en": "Journal"
+    },
+    {
+      "key": "jl.title",
+      "ka": "რა სჭირდება კომპანიას",
+      "en": "What the company needs"
+    },
+    {
+      "key": "jl.lead",
+      "ka": "ყოველი მოთხოვნა აქ იწყება: აგენტი ეძებს, კოდი ამოწმებს, Guard იხდის ლიმიტის ფარგლებში.",
+      "en": "Every request starts here: the agent searches, code verifies, the Guard pays within the limits."
+    },
+    {
+      "key": "jl.search",
+      "ka": "ძიება ნომრით ან სათაურით",
+      "en": "Search by number or title"
+    },
+    {
+      "key": "jl.groups",
+      "ka": "სტატუსი",
+      "en": "Status"
+    },
+    {
+      "key": "jl.new",
+      "ka": "ახალი მოთხოვნა",
+      "en": "New request"
+    },
+    {
+      "key": "jl.import",
+      "ka": "Excel-ის იმპორტი",
+      "en": "Import Excel"
+    },
+    {
+      "key": "jl.noMatch",
+      "ka": "ამ ფილტრით არაფერი მოიძებნა",
+      "en": "Nothing matches this filter"
+    },
+    {
+      "key": "jl.clearFilter",
+      "ka": "ფილტრის მოხსნა",
+      "en": "Clear the filter"
+    },
+    {
+      "key": "jl.emptyTitle",
+      "ka": "ჟურნალი ჯერ ცარიელია",
+      "en": "The journal is empty"
+    },
+    {
+      "key": "jl.emptyBody",
+      "ka": "დაწერე, რა გჭირდება, ან ატვირთე Excel — დანარჩენს აგენტი და Guard გააკეთებენ.",
+      "en": "Write what you need or upload Excel — the agent and the Guard do the rest."
+    },
+    {
+      "key": "jl.step1",
+      "ka": "აღწერ რა გჭირდება",
+      "en": "Describe the need"
+    },
+    {
+      "key": "jl.step2",
+      "ka": "აგენტი ეძებს და ამოწმებს",
+      "en": "The agent searches and checks"
+    },
+    {
+      "key": "jl.step3",
+      "ka": "Guard იხდის ლიმიტის ფარგლებში",
+      "en": "The Guard pays within limits"
+    },
+    {
+      "key": "jl.error",
+      "ka": "ჟურნალის ჩატვირთვა ვერ მოხერხდა. ცდა თავიდან რამდენიმე წამში.",
+      "en": "The journal could not load. Retrying in a few seconds."
+    },
+    {
+      "key": "jl.col.number",
+      "ka": "ნომერი",
+      "en": "Number"
+    },
+    {
+      "key": "jl.col.title",
+      "ka": "მოთხოვნა",
+      "en": "Request"
+    },
+    {
+      "key": "jl.col.priority",
+      "ka": "პრიორიტეტი",
+      "en": "Priority"
+    },
+    {
+      "key": "jl.col.budget",
+      "ka": "ბიუჯეტი",
+      "en": "Budget"
+    },
+    {
+      "key": "jl.col.status",
+      "ka": "სტატუსი · რა ხდება",
+      "en": "Status · what happens"
+    },
+    {
+      "key": "jl.col.updated",
+      "ka": "ცვლილება",
+      "en": "Updated"
+    },
+    {
+      "key": "jl.lines",
+      "ka": "{n} სტრიქონი",
+      "en": "{n} lines"
+    },
+    {
+      "key": "jl.noBudget",
+      "ka": "ბიუჯეტის გარეშე",
+      "en": "No budget"
+    },
+    {
+      "key": "jl.live",
+      "ka": "ავტომატურად ახლდება",
+      "en": "Updates live"
+    },
+    {
+      "key": "jl.ago.now",
+      "ka": "ახლახან",
+      "en": "just now"
+    },
+    {
+      "key": "jl.ago.min",
+      "ka": "{n} წთ წინ",
+      "en": "{n} min ago"
+    },
+    {
+      "key": "jl.ago.hour",
+      "ka": "{n} სთ წინ",
+      "en": "{n} h ago"
+    },
+    {
+      "key": "jl.prio.1",
+      "ka": "დაბალი",
+      "en": "Low"
+    },
+    {
+      "key": "jl.prio.2",
+      "ka": "ჩვეულებრივი",
+      "en": "Normal"
+    },
+    {
+      "key": "jl.prio.3",
+      "ka": "მაღალი",
+      "en": "High"
+    },
+    {
+      "key": "jl.prio.4",
+      "ka": "სასწრაფო",
+      "en": "Urgent"
+    }
+  ]
+}

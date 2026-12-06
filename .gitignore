@@ -11,7 +11,7 @@ __pycache__/
 .coverage
 htmlcov/
 # Data
-data/
+/data/
 # Web
 web/node_modules/
 web/dist/

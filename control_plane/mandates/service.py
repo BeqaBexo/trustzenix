@@ -167,6 +167,8 @@ async def _activate(
         await _cancel_open_runs(s, previous.id, previous.version, "mandate_superseded")
     m.rec_id_enc = ctx.encrypt(rec_id) if rec_id else None
     m.card_mask = f"•••• {card_mask[-4:]}" if card_mask else None
+    if previous and previous.pk != m.pk and not m.flitt_token_enc:  # the Flitt card is a separate card
+        m.flitt_token_enc, m.flitt_card_mask = previous.flitt_token_enc, previous.flitt_card_mask
     m.status, m.activated_at = "active", clock.now()
     await chain.append(
         s, "system", "mandate.activated", {"mandate_id": m.id, "version": m.version, "card": m.card_mask}

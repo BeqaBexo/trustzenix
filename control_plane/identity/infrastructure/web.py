@@ -245,6 +245,10 @@ async def start_demo(request: Request, body: DemoIn, response: Response) -> dict
 
     for tenant_id in out.data["tenant_ids"]:  # default settings, in their own transactions after commit
         await company_defaults(get_context(), tenant_id)
+    if app_settings().demo_sample_activity:  # sample activity, after the reply (ADR-0032)
+        from control_plane.demo_data.fill import fill_later
+
+        fill_later(get_context(), out.data["tenant_ids"])
     return _reply(out, response)
 
 

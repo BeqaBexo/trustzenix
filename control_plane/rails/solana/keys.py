@@ -11,7 +11,7 @@ from control_plane import clock
 from control_plane.models import WalletKey
 from control_plane.rails.solana.vault import Sealed, WalletVault
 
-SYSTEM_KINDS = ("fee_payer", "escrow", "faucet")
+SYSTEM_KINDS = ("fee_payer", "escrow", "faucet", "payee")  # payee: the demo payee of Guard purchases
 USER_KINDS = ("agent", "managed")
 
 

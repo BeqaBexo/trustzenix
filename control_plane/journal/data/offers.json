@@ -1,0 +1,411 @@
+[
+ {
+  "profile_code": "AUTO_AUCTION_AI",
+  "source": "copart",
+  "external_ref": "COPART-48151",
+  "title": "Toyota Camry 2018",
+  "price_minor": 980000,
+  "currency": "USD",
+  "attrs": {
+   "make": "Toyota",
+   "models": "Camry",
+   "year": 2018,
+   "odometer_max_km": 98400,
+   "budget": 9800,
+   "run_condition": "RUN_AND_DRIVE",
+   "primary_damage": "FRONT_END",
+   "title_types": "SALVAGE",
+   "colors": "SILVER",
+   "body_types": "Sedan",
+   "fuel": "Petrol",
+   "keys_required": "YES",
+   "market": "US_COPART"
+  }
+ },
+ {
+  "profile_code": "AUTO_AUCTION_AI",
+  "source": "copart",
+  "external_ref": "COPART-48152",
+  "title": "Toyota Camry 2019",
+  "price_minor": 1120000,
+  "currency": "USD",
+  "attrs": {
+   "make": "Toyota",
+   "models": "Camry",
+   "year": 2019,
+   "odometer_max_km": 76000,
+   "budget": 11200,
+   "run_condition": "RUN_AND_DRIVE",
+   "primary_damage": "REAR_END",
+   "title_types": "CLEAN",
+   "colors": "WHITE",
+   "body_types": "Sedan",
+   "fuel": "Petrol",
+   "keys_required": "YES",
+   "market": "US_COPART"
+  }
+ },
+ {
+  "profile_code": "AUTO_AUCTION_AI",
+  "source": "copart",
+  "external_ref": "COPART-48153",
+  "title": "Toyota Camry 2018",
+  "price_minor": 840000,
+  "currency": "USD",
+  "attrs": {
+   "make": "Toyota",
+   "models": "Camry",
+   "year": 2018,
+   "odometer_max_km": 112000,
+   "budget": 8400,
+   "run_condition": "RUN_AND_DRIVE",
+   "primary_damage": "FLOOD",
+   "title_types": "SALVAGE",
+   "colors": "WHITE",
+   "body_types": "Sedan",
+   "fuel": "Petrol",
+   "keys_required": "YES",
+   "market": "US_COPART"
+  }
+ },
+ {
+  "profile_code": "AUTO_AUCTION_AI",
+  "source": "copart",
+  "external_ref": "COPART-48154",
+  "title": "Toyota Camry 2020",
+  "price_minor": 1190000,
+  "currency": "USD",
+  "attrs": {
+   "make": "Toyota",
+   "models": "Camry",
+   "year": 2020,
+   "odometer_max_km": 54000,
+   "budget": 11900,
+   "run_condition": "ENGINE_STARTS",
+   "primary_damage": "SIDE",
+   "title_types": "SALVAGE",
+   "colors": "BLACK",
+   "body_types": "Sedan",
+   "fuel": "Petrol",
+   "keys_required": "YES",
+   "market": "US_COPART"
+  }
+ },
+ {
+  "profile_code": "AUTO_AUCTION_AI",
+  "source": "china_market",
+  "external_ref": "CN-77012",
+  "title": "Toyota Camry 2020",
+  "price_minor": 1160000,
+  "currency": "USD",
+  "attrs": {
+   "make": "Toyota",
+   "models": "Camry",
+   "year": 2020,
+   "odometer_max_km": 31000,
+   "budget": 11600,
+   "run_condition": "RUN_AND_DRIVE",
+   "primary_damage": "MINOR_DENTS",
+   "title_types": "CLEAN",
+   "colors": "RED",
+   "body_types": "Sedan",
+   "fuel": "Petrol",
+   "keys_required": "YES",
+   "market": "CHINA_MARKET"
+  }
+ },
+ {
+  "profile_code": "AUTO_AUCTION_AI",
+  "source": "china_market",
+  "external_ref": "CN-77013",
+  "title": "Toyota Camry 2017",
+  "price_minor": 740000,
+  "currency": "USD",
+  "attrs": {
+   "make": "Toyota",
+   "models": "Camry",
+   "year": 2017,
+   "odometer_max_km": 140000,
+   "budget": 7400,
+   "run_condition": "RUN_AND_DRIVE",
+   "primary_damage": "NORMAL_WEAR",
+   "title_types": "CLEAN",
+   "colors": "WHITE",
+   "body_types": "Sedan",
+   "fuel": "Petrol",
+   "keys_required": "YES",
+   "market": "CHINA_MARKET"
+  }
+ },
+ {
+  "profile_code": "AUTO_AUCTION_AI",
+  "source": "copart",
+  "external_ref": "COPART-50210",
+  "title": "BMW X5 2022",
+  "price_minor": 2450000,
+  "currency": "USD",
+  "attrs": {
+   "make": "BMW",
+   "models": "X5",
+   "year": 2022,
+   "odometer_max_km": 41000,
+   "budget": 24500,
+   "run_condition": "RUN_AND_DRIVE",
+   "primary_damage": "FRONT_END",
+   "title_types": "SALVAGE",
+   "colors": "BLACK",
+   "body_types": "SUV",
+   "fuel": "Petrol",
+   "keys_required": "YES",
+   "market": "US_COPART"
+  }
+ },
+ {
+  "profile_code": "AUTO_AUCTION_AI",
+  "source": "copart",
+  "external_ref": "COPART-50211",
+  "title": "Hyundai Elantra 2019",
+  "price_minor": 620000,
+  "currency": "USD",
+  "attrs": {
+   "make": "Hyundai",
+   "models": "Elantra",
+   "year": 2019,
+   "odometer_max_km": 88000,
+   "budget": 6200,
+   "run_condition": "RUN_AND_DRIVE",
+   "primary_damage": "HAIL",
+   "title_types": "SALVAGE",
+   "colors": "WHITE",
+   "body_types": "Sedan",
+   "fuel": "Petrol",
+   "keys_required": "YES",
+   "market": "US_COPART"
+  }
+ },
+ {
+  "profile_code": "FASHION_DISCOUNT",
+  "source": "supplier_a",
+  "external_ref": "SUP-A-901",
+  "title": "Nike Air Max 90",
+  "price_minor": 22900,
+  "currency": "GEL",
+  "attrs": {
+   "name": "Nike Air Max 90",
+   "brand": "Nike",
+   "category": "FOOTWEAR",
+   "size_run": [
+    "40",
+    "41",
+    "42",
+    "43"
+   ],
+   "max_unit_price": 229,
+   "colors": [
+    "WHITE",
+    "BLACK"
+   ],
+   "gender": "MEN",
+   "condition": "NEW_ORIGINAL"
+  }
+ },
+ {
+  "profile_code": "FASHION_DISCOUNT",
+  "source": "supplier_b",
+  "external_ref": "SUP-B-114",
+  "title": "Nike Air Max 90 Essential",
+  "price_minor": 19900,
+  "currency": "GEL",
+  "attrs": {
+   "name": "Nike Air Max 90 Essential",
+   "brand": "Nike",
+   "category": "FOOTWEAR",
+   "size_run": [
+    "41",
+    "42"
+   ],
+   "max_unit_price": 199,
+   "colors": [
+    "RED"
+   ],
+   "gender": "MEN",
+   "condition": "NEW_ORIGINAL"
+  }
+ },
+ {
+  "profile_code": "FASHION_DISCOUNT",
+  "source": "supplier_a",
+  "external_ref": "SUP-A-322",
+  "title": "Adidas Samba OG",
+  "price_minor": 20900,
+  "currency": "GEL",
+  "attrs": {
+   "name": "Adidas Samba OG",
+   "brand": "Adidas",
+   "category": "FOOTWEAR",
+   "size_run": [
+    "40",
+    "41",
+    "42"
+   ],
+   "max_unit_price": 209,
+   "colors": [
+    "WHITE"
+   ],
+   "gender": "MEN",
+   "condition": "NEW_ORIGINAL"
+  }
+ },
+ {
+  "profile_code": "FASHION_DISCOUNT",
+  "source": "supplier_b",
+  "external_ref": "SUP-B-551",
+  "title": "Puma Suede Classic",
+  "price_minor": 15900,
+  "currency": "GEL",
+  "attrs": {
+   "name": "Puma Suede Classic",
+   "brand": "Puma",
+   "category": "FOOTWEAR",
+   "size_run": [
+    "42",
+    "43"
+   ],
+   "max_unit_price": 159,
+   "colors": [
+    "BLUE"
+   ],
+   "gender": "MEN",
+   "condition": "NEW_ORIGINAL"
+  }
+ },
+ {
+  "profile_code": "FASHION_DISCOUNT",
+  "source": "supplier_a",
+  "external_ref": "SUP-A-777",
+  "title": "Men's down jacket",
+  "price_minor": 18900,
+  "currency": "GEL",
+  "attrs": {
+   "name": "Men's down jacket",
+   "brand": "Zara",
+   "category": "OUTERWEAR",
+   "size_run": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "max_unit_price": 189,
+   "colors": [
+    "BLACK",
+    "BLUE"
+   ],
+   "gender": "MEN",
+   "condition": "NEW_ORIGINAL"
+  }
+ },
+ {
+  "profile_code": "IMPORT_LANDED_COST",
+  "source": "region_eu",
+  "external_ref": "EU-CC2L",
+  "title": "Coca-Cola 2L",
+  "price_minor": 390,
+  "currency": "GEL",
+  "attrs": {
+   "name": "Coca-Cola 2L",
+   "sku": "4860000000013",
+   "brand": "Coca-Cola",
+   "max_unit_price": 3.9,
+   "quality_grade": "NEW",
+   "regions": "EU"
+  }
+ },
+ {
+  "profile_code": "IMPORT_LANDED_COST",
+  "source": "region_us",
+  "external_ref": "US-CC2L",
+  "title": "Coca-Cola 2L",
+  "price_minor": 459,
+  "currency": "GEL",
+  "attrs": {
+   "name": "Coca-Cola 2L",
+   "sku": "4860000000013",
+   "brand": "Coca-Cola",
+   "max_unit_price": 4.6,
+   "quality_grade": "NEW",
+   "regions": "US"
+  }
+ },
+ {
+  "profile_code": "IMPORT_LANDED_COST",
+  "source": "region_cn",
+  "external_ref": "CN-CC2L",
+  "title": "Coca-Cola 2L",
+  "price_minor": 360,
+  "currency": "GEL",
+  "attrs": {
+   "name": "Coca-Cola 2L",
+   "sku": "4860000000013",
+   "brand": "Coca-Cola",
+   "max_unit_price": 3.6,
+   "quality_grade": "GRADE_B",
+   "regions": "CN"
+  }
+ },
+ {
+  "profile_code": "IMPORT_LANDED_COST",
+  "source": "region_eu",
+  "external_ref": "EU-SONY5",
+  "title": "Sony WH-1000XM5",
+  "price_minor": 82000,
+  "currency": "GEL",
+  "attrs": {
+   "name": "Sony WH-1000XM5",
+   "sku": "4548736132610",
+   "brand": "Sony",
+   "max_unit_price": 820,
+   "quality_grade": "NEW",
+   "regions": "EU"
+  }
+ },
+ {
+  "profile_code": "IMPORT_LANDED_COST",
+  "source": "region_cn",
+  "external_ref": "CN-USBC1",
+  "title": "USB-C cable 1m",
+  "price_minor": 420,
+  "currency": "GEL",
+  "attrs": {
+   "name": "USB-C cable 1m",
+   "sku": "6941059648574",
+   "brand": "Anker",
+   "max_unit_price": 4.2,
+   "quality_grade": "NEW",
+   "regions": "CN"
+  }
+ },
+ {
+  "profile_code": "CRYPTO_DIP_REVERSAL",
+  "source": "exchange",
+  "external_ref": "EX-SOL",
+  "title": "SOL",
+  "price_minor": 14250,
+  "currency": "USD",
+  "attrs": {
+   "asset": "SOL",
+   "limit_price": 142.5
+  }
+ },
+ {
+  "profile_code": "CRYPTO_DIP_REVERSAL",
+  "source": "exchange",
+  "external_ref": "EX-USDC",
+  "title": "USDC",
+  "price_minor": 100,
+  "currency": "USD",
+  "attrs": {
+   "asset": "USDC",
+   "limit_price": 1.0
+  }
+ }
+]

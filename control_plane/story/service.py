@@ -58,6 +58,12 @@ async def overview(s: AsyncSession) -> dict[str, Any]:
     }
 
 
+def _dates(plot: dict[str, Any]) -> dict[str, Any]:
+    """Request date fields as days from today: `dates` {field: days}, or the older `need_by_days`."""
+    dates = plot.get("dates")
+    return dict(dates) if isinstance(dates, dict) else {"need_by": plot.get("need_by_days", 30)}
+
+
 async def start(s: AsyncSession, user_id: str | None) -> int:
     """Settings for the story, then the sample journal request, submitted. Returns the request id."""
     tenant = await s.get(Tenant, tenancy.require())
@@ -68,14 +74,17 @@ async def start(s: AsyncSession, user_id: str | None) -> int:
     if plot is None or profile is None:
         raise StoryError(404, "no_story")
     today = clock.local(clock.now()).date()
-    need_by = today + timedelta(days=int(plot.get("need_by_days", 30)))
+    try:
+        dates = {k: (today + timedelta(days=int(d))).isoformat() for k, d in _dates(plot).items()}
+    except (TypeError, ValueError) as exc:
+        raise StoryError(422, "story_invalid") from exc
     try:
         if plot.get("industry"):
             await industry.save(s, tenant, profile, plot["industry"], user_id)
         if plot.get("agent"):
             await agent_settings.save(s, tenant, plot["agent"], user_id)
         req = await journal.create_draft(
-            s, tenant, dict(plot["request"]) | {"need_by": need_by.isoformat()}, plot["lines"], user_id
+            s, tenant, dict(plot["request"]) | dates, plot.get("lines") or [], user_id
         )
         await journal.submit(s, req, user_id, today)
     except (industry.SettingsError, agent_settings.AgentSettingsError, journal.JournalError) as exc:

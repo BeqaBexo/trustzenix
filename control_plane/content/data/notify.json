@@ -1,0 +1,127 @@
+{
+ "screen": "notify",
+ "texts": [
+  {
+   "key": "nt.msg.candidates_ready",
+   "ka": "[TrustZenix] {number}: ნაპოვნია {count} კანდიდატი — „{title}“",
+   "en": "[TrustZenix] {number}: {count} candidates found — “{title}”"
+  },
+  {
+   "key": "nt.msg.watch_hit",
+   "ka": "[TrustZenix] {number}: ახალი შეთავაზება — „{title}“",
+   "en": "[TrustZenix] {number}: a new offer matches — “{title}”"
+  },
+  {
+   "key": "nt.msg.request_expired",
+   "ka": "[TrustZenix] {number}: ძიების ვადა გავიდა — „{title}“",
+   "en": "[TrustZenix] {number}: the search period ended — “{title}”"
+  },
+  {
+   "key": "nt.msg.approval_needed",
+   "ka": "[TrustZenix] {number}: „{title}“ — {amount}. საჭიროა თქვენი დასტური {minutes} წუთში; მანამდე თანხა დაბლოკილია და არ ჩამოიჭრება. დადასტურება ან უარყოფა: {link}",
+   "en": "[TrustZenix] {number}: “{title}” — {amount}. Your approval is needed within {minutes} minutes; until then the amount is held, not charged. Approve or reject: {link}"
+  },
+  {
+   "key": "nt.msg.payment_captured",
+   "ka": "[TrustZenix] {number}: გადახდილია — „{title}“, {amount}",
+   "en": "[TrustZenix] {number}: paid — “{title}”, {amount}"
+  },
+  {
+   "key": "nt.msg.payment_failed",
+   "ka": "[TrustZenix] {number}: შესყიდვა გაუქმდა (313) — „{title}“, {amount}. მიზეზი: {reason}",
+   "en": "[TrustZenix] {number}: purchase cancelled (313) — “{title}”, {amount}. Reason: {reason}"
+  },
+  {
+   "key": "nt.msg.payment_released",
+   "ka": "[TrustZenix] {number}: დაბლოკილი {amount} გათავისუფლდა — „{title}“. მიზეზი: {reason}",
+   "en": "[TrustZenix] {number}: the held {amount} is released — “{title}”. Reason: {reason}"
+  },
+  {
+   "key": "nt.msg.payment_refunded",
+   "ka": "[TrustZenix] {number}: {amount} დაბრუნდა ბარათზე — „{title}“",
+   "en": "[TrustZenix] {number}: {amount} refunded to the card — “{title}”"
+  },
+  {
+   "key": "nt.reason.rejected_by_user",
+   "ka": "უარყოფილია",
+   "en": "rejected"
+  },
+  {
+   "key": "nt.reason.approval_expired",
+   "ka": "დასტურის ვადა გავიდა",
+   "en": "the approval window passed"
+  },
+  {
+   "key": "nt.reason.revalidation_failed",
+   "ka": "ფასი ან პირობები შეიცვალა",
+   "en": "the price or conditions changed"
+  },
+  {
+   "key": "nt.reason.signal_lost",
+   "ka": "სიგნალი აღარ არის",
+   "en": "the signal is gone"
+  },
+  {
+   "key": "nt.reason.lot_closed",
+   "ka": "შეთავაზება აღარ არის აქტიური",
+   "en": "the offer is no longer active"
+  },
+  {
+   "key": "nt.reason.max_wait_exceeded",
+   "ka": "ლოდინის დრო ამოიწურა",
+   "en": "waited too long"
+  },
+  {
+   "key": "nt.reason.payment_declined",
+   "ka": "ბანკმა გადახდა არ მიიღო",
+   "en": "the bank declined the payment"
+  },
+  {
+   "key": "nt.reason.kill_switch",
+   "ka": "აგენტი გაჩერებულია",
+   "en": "the agent is stopped"
+  },
+  {
+   "key": "nt.reason.limit_denied",
+   "ka": "ლიმიტი არ იძლევა",
+   "en": "a limit does not allow it"
+  },
+  {
+   "key": "nt.msg.budget_80_percent",
+   "ka": "[TrustZenix] {scope}: 24-საათიანი ლიმიტის {percent}% დაიხარჯა — {used} / {limit}.",
+   "en": "[TrustZenix] {scope}: {percent}% of the 24-hour limit is spent — {used} / {limit}."
+  },
+  {
+   "key": "nt.msg.attack_blocked",
+   "ka": "[TrustZenix] დაცვამ საეჭვო მოქმედება დაბლოკა: {what}. ფული არ გადაადგილებულა.",
+   "en": "[TrustZenix] Protection blocked a suspicious action: {what}. No money moved."
+  },
+  {
+   "key": "nt.msg.kill_switch",
+   "ka": "[TrustZenix] აგენტი გაჩერდა: ძიება, ანალიზი და ავტომატური შესყიდვები შეჩერდა, დაბლოკილი თანხები გათავისუფლდა.",
+   "en": "[TrustZenix] The agent is stopped: search, analysis and automatic purchases are paused, held amounts are released."
+  },
+  {
+   "key": "nt.reason.link_probing",
+   "ka": "დასტურის ბმულის არასწორი კოდები ზედიზედ",
+   "en": "repeated invalid approval-link codes"
+  },
+  {
+   "key": "nt.scope.global",
+   "ka": "ყველა ინდუსტრია",
+   "en": "All industries"
+  }
+ ],
+ "settings": [
+  [
+   "notify.template_max_len",
+   "480",
+   "Longest text a company may write for one message (characters)."
+  ],
+  [
+   "notify.budget_alert_pct",
+   "80",
+   "Share of a 24-hour limit at which the budget alert goes out (percent)."
+  ]
+ ]
+}

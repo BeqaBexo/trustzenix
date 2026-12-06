@@ -1,0 +1,2357 @@
+{
+  "dictionaries": {
+    "make": [
+      {
+        "code": "Toyota",
+        "label_ka": "Toyota",
+        "label_en": "Toyota"
+      },
+      {
+        "code": "Lexus",
+        "label_ka": "Lexus",
+        "label_en": "Lexus"
+      },
+      {
+        "code": "Honda",
+        "label_ka": "Honda",
+        "label_en": "Honda"
+      },
+      {
+        "code": "Hyundai",
+        "label_ka": "Hyundai",
+        "label_en": "Hyundai"
+      },
+      {
+        "code": "Kia",
+        "label_ka": "Kia",
+        "label_en": "Kia"
+      },
+      {
+        "code": "Mercedes-Benz",
+        "label_ka": "Mercedes-Benz",
+        "label_en": "Mercedes-Benz"
+      },
+      {
+        "code": "BMW",
+        "label_ka": "BMW",
+        "label_en": "BMW"
+      },
+      {
+        "code": "Volkswagen",
+        "label_ka": "Volkswagen",
+        "label_en": "Volkswagen"
+      },
+      {
+        "code": "Ford",
+        "label_ka": "Ford",
+        "label_en": "Ford"
+      },
+      {
+        "code": "Chevrolet",
+        "label_ka": "Chevrolet",
+        "label_en": "Chevrolet"
+      },
+      {
+        "code": "Nissan",
+        "label_ka": "Nissan",
+        "label_en": "Nissan"
+      },
+      {
+        "code": "Subaru",
+        "label_ka": "Subaru",
+        "label_en": "Subaru"
+      },
+      {
+        "code": "BYD",
+        "label_ka": "BYD",
+        "label_en": "BYD"
+      },
+      {
+        "code": "Geely",
+        "label_ka": "Geely",
+        "label_en": "Geely"
+      },
+      {
+        "code": "Chery",
+        "label_ka": "Chery",
+        "label_en": "Chery"
+      },
+      {
+        "code": "Dodge",
+        "label_ka": "Dodge",
+        "label_en": "Dodge"
+      },
+      {
+        "code": "Chrysler",
+        "label_ka": "Chrysler",
+        "label_en": "Chrysler"
+      }
+    ],
+    "model": [
+      {
+        "code": "Camry",
+        "label_ka": "Camry",
+        "label_en": "Camry",
+        "parent_code": "Toyota"
+      },
+      {
+        "code": "Corolla",
+        "label_ka": "Corolla",
+        "label_en": "Corolla",
+        "parent_code": "Toyota"
+      },
+      {
+        "code": "RAV4",
+        "label_ka": "RAV4",
+        "label_en": "RAV4",
+        "parent_code": "Toyota"
+      },
+      {
+        "code": "Prius",
+        "label_ka": "Prius",
+        "label_en": "Prius",
+        "parent_code": "Toyota"
+      },
+      {
+        "code": "RX",
+        "label_ka": "RX",
+        "label_en": "RX",
+        "parent_code": "Lexus"
+      },
+      {
+        "code": "NX",
+        "label_ka": "NX",
+        "label_en": "NX",
+        "parent_code": "Lexus"
+      },
+      {
+        "code": "Civic",
+        "label_ka": "Civic",
+        "label_en": "Civic",
+        "parent_code": "Honda"
+      },
+      {
+        "code": "CR-V",
+        "label_ka": "CR-V",
+        "label_en": "CR-V",
+        "parent_code": "Honda"
+      },
+      {
+        "code": "Accord",
+        "label_ka": "Accord",
+        "label_en": "Accord",
+        "parent_code": "Honda"
+      },
+      {
+        "code": "Elantra",
+        "label_ka": "Elantra",
+        "label_en": "Elantra",
+        "parent_code": "Hyundai"
+      },
+      {
+        "code": "Tucson",
+        "label_ka": "Tucson",
+        "label_en": "Tucson",
+        "parent_code": "Hyundai"
+      },
+      {
+        "code": "Sonata",
+        "label_ka": "Sonata",
+        "label_en": "Sonata",
+        "parent_code": "Hyundai"
+      },
+      {
+        "code": "Sportage",
+        "label_ka": "Sportage",
+        "label_en": "Sportage",
+        "parent_code": "Kia"
+      },
+      {
+        "code": "Optima",
+        "label_ka": "Optima",
+        "label_en": "Optima",
+        "parent_code": "Kia"
+      },
+      {
+        "code": "E-Class",
+        "label_ka": "E-Class",
+        "label_en": "E-Class",
+        "parent_code": "Mercedes-Benz"
+      },
+      {
+        "code": "C-Class",
+        "label_ka": "C-Class",
+        "label_en": "C-Class",
+        "parent_code": "Mercedes-Benz"
+      },
+      {
+        "code": "X5",
+        "label_ka": "X5",
+        "label_en": "X5",
+        "parent_code": "BMW"
+      },
+      {
+        "code": "3 Series",
+        "label_ka": "3 Series",
+        "label_en": "3 Series",
+        "parent_code": "BMW"
+      },
+      {
+        "code": "Jetta",
+        "label_ka": "Jetta",
+        "label_en": "Jetta",
+        "parent_code": "Volkswagen"
+      },
+      {
+        "code": "Passat",
+        "label_ka": "Passat",
+        "label_en": "Passat",
+        "parent_code": "Volkswagen"
+      },
+      {
+        "code": "Fusion",
+        "label_ka": "Fusion",
+        "label_en": "Fusion",
+        "parent_code": "Ford"
+      },
+      {
+        "code": "Escape",
+        "label_ka": "Escape",
+        "label_en": "Escape",
+        "parent_code": "Ford"
+      },
+      {
+        "code": "Malibu",
+        "label_ka": "Malibu",
+        "label_en": "Malibu",
+        "parent_code": "Chevrolet"
+      },
+      {
+        "code": "Altima",
+        "label_ka": "Altima",
+        "label_en": "Altima",
+        "parent_code": "Nissan"
+      },
+      {
+        "code": "Rogue",
+        "label_ka": "Rogue",
+        "label_en": "Rogue",
+        "parent_code": "Nissan"
+      },
+      {
+        "code": "Outback",
+        "label_ka": "Outback",
+        "label_en": "Outback",
+        "parent_code": "Subaru"
+      },
+      {
+        "code": "Forester",
+        "label_ka": "Forester",
+        "label_en": "Forester",
+        "parent_code": "Subaru"
+      },
+      {
+        "code": "Song Plus",
+        "label_ka": "Song Plus",
+        "label_en": "Song Plus",
+        "parent_code": "BYD"
+      },
+      {
+        "code": "Atlas",
+        "label_ka": "Atlas",
+        "label_en": "Atlas",
+        "parent_code": "Geely"
+      },
+      {
+        "code": "Tiggo 7",
+        "label_ka": "Tiggo 7",
+        "label_en": "Tiggo 7",
+        "parent_code": "Chery"
+      }
+    ],
+    "body": [
+      {
+        "code": "Sedan",
+        "label_ka": "სედანი",
+        "label_en": "Sedan"
+      },
+      {
+        "code": "SUV",
+        "label_ka": "ჯიპი / SUV",
+        "label_en": "SUV"
+      },
+      {
+        "code": "Hatchback",
+        "label_ka": "ჰეჩბეკი",
+        "label_en": "Hatchback"
+      },
+      {
+        "code": "Wagon",
+        "label_ka": "უნივერსალი",
+        "label_en": "Wagon"
+      },
+      {
+        "code": "Minivan",
+        "label_ka": "მინივენი",
+        "label_en": "Minivan"
+      },
+      {
+        "code": "Pickup",
+        "label_ka": "პიკაპი",
+        "label_en": "Pickup"
+      }
+    ],
+    "fuel": [
+      {
+        "code": "Petrol",
+        "label_ka": "ბენზინი",
+        "label_en": "Petrol"
+      },
+      {
+        "code": "Diesel",
+        "label_ka": "დიზელი",
+        "label_en": "Diesel"
+      },
+      {
+        "code": "Hybrid",
+        "label_ka": "ჰიბრიდი",
+        "label_en": "Hybrid"
+      },
+      {
+        "code": "Electric",
+        "label_ka": "ელექტრო",
+        "label_en": "Electric"
+      }
+    ],
+    "transmission": [
+      {
+        "code": "AUTOMATIC",
+        "label_ka": "ავტომატიკა",
+        "label_en": "Automatic"
+      },
+      {
+        "code": "MANUAL",
+        "label_ka": "მექანიკა",
+        "label_en": "Manual"
+      }
+    ],
+    "drive": [
+      {
+        "code": "FWD",
+        "label_ka": "წინა",
+        "label_en": "Front"
+      },
+      {
+        "code": "RWD",
+        "label_ka": "უკანა",
+        "label_en": "Rear"
+      },
+      {
+        "code": "AWD",
+        "label_ka": "4x4",
+        "label_en": "4x4"
+      }
+    ],
+    "market": [
+      {
+        "code": "US_COPART",
+        "label_ka": "US (Copart)",
+        "label_en": "US (Copart)"
+      },
+      {
+        "code": "CHINA_MARKET",
+        "label_ka": "ჩინეთი",
+        "label_en": "China"
+      },
+      {
+        "code": "US_DEALER",
+        "label_ka": "აშშ (დილერები)",
+        "label_en": "US (dealers)"
+      }
+    ],
+    "budget_basis": [
+      {
+        "code": "BID",
+        "label_ka": "ბიდის ფასი",
+        "label_en": "Bid price"
+      },
+      {
+        "code": "LANDED_TOTAL",
+        "label_ka": "სრული ღირებულება საქართველომდე",
+        "label_en": "Full cost to Georgia"
+      }
+    ],
+    "run": [
+      {
+        "code": "RUN_AND_DRIVE",
+        "label_ka": "Run & Drive (იქოქება და დადის)",
+        "label_en": "Run & Drive"
+      },
+      {
+        "code": "ENGINE_STARTS",
+        "label_ka": "იქოქება",
+        "label_en": "Engine starts"
+      },
+      {
+        "code": "DOES_NOT_START",
+        "label_ka": "არ იქოქება",
+        "label_en": "Does not start"
+      },
+      {
+        "code": "UNKNOWN",
+        "label_ka": "უცნობი",
+        "label_en": "Unknown"
+      }
+    ],
+    "damage": [
+      {
+        "code": "FRONT_END",
+        "label_ka": "წინა",
+        "label_en": "Front end"
+      },
+      {
+        "code": "REAR_END",
+        "label_ka": "უკანა",
+        "label_en": "Rear end"
+      },
+      {
+        "code": "SIDE",
+        "label_ka": "გვერდითი",
+        "label_en": "Side"
+      },
+      {
+        "code": "HAIL",
+        "label_ka": "სეტყვა",
+        "label_en": "Hail"
+      },
+      {
+        "code": "FLOOD",
+        "label_ka": "წყალდიდობა",
+        "label_en": "Flood"
+      },
+      {
+        "code": "FIRE",
+        "label_ka": "ხანძარი",
+        "label_en": "Fire"
+      },
+      {
+        "code": "MECHANICAL",
+        "label_ka": "მექანიკური",
+        "label_en": "Mechanical"
+      },
+      {
+        "code": "UNDERCARRIAGE",
+        "label_ka": "ძირი",
+        "label_en": "Undercarriage"
+      },
+      {
+        "code": "MINOR_DENTS",
+        "label_ka": "მცირე ჩაჭყლეტა",
+        "label_en": "Minor dents"
+      },
+      {
+        "code": "NORMAL_WEAR",
+        "label_ka": "ნორმალური ცვეთა",
+        "label_en": "Normal wear"
+      }
+    ],
+    "title": [
+      {
+        "code": "CLEAN",
+        "label_ka": "Clean",
+        "label_en": "Clean"
+      },
+      {
+        "code": "SALVAGE",
+        "label_ka": "Salvage",
+        "label_en": "Salvage"
+      },
+      {
+        "code": "REBUILT",
+        "label_ka": "Rebuilt",
+        "label_en": "Rebuilt"
+      },
+      {
+        "code": "PARTS_ONLY",
+        "label_ka": "Parts only",
+        "label_en": "Parts only"
+      }
+    ],
+    "color": [
+      {
+        "code": "WHITE",
+        "label_ka": "თეთრი",
+        "label_en": "White"
+      },
+      {
+        "code": "BLACK",
+        "label_ka": "შავი",
+        "label_en": "Black"
+      },
+      {
+        "code": "SILVER",
+        "label_ka": "ვერცხლისფერი",
+        "label_en": "Silver"
+      },
+      {
+        "code": "GRAY",
+        "label_ka": "ნაცრისფერი",
+        "label_en": "Gray"
+      },
+      {
+        "code": "BLUE",
+        "label_ka": "ლურჯი",
+        "label_en": "Blue"
+      },
+      {
+        "code": "RED",
+        "label_ka": "წითელი",
+        "label_en": "Red"
+      },
+      {
+        "code": "GREEN",
+        "label_ka": "მწვანე",
+        "label_en": "Green"
+      },
+      {
+        "code": "BEIGE",
+        "label_ka": "ჩალისფერი",
+        "label_en": "Beige"
+      },
+      {
+        "code": "OTHER",
+        "label_ka": "სხვა",
+        "label_en": "Other"
+      }
+    ],
+    "purchase_mode": [
+      {
+        "code": "SHOW_ME",
+        "label_ka": "მაჩვენე და მე ავირჩევ",
+        "label_en": "Show me, I choose"
+      },
+      {
+        "code": "AUTO_BUY",
+        "label_ka": "იყიდე ავტომატურად, თუ ყველა პირობა სრულდება",
+        "label_en": "Buy automatically when every condition holds"
+      }
+    ],
+    "yesno": [
+      {
+        "code": "YES",
+        "label_ka": "კი",
+        "label_en": "Yes"
+      },
+      {
+        "code": "NO",
+        "label_ka": "არა",
+        "label_en": "No"
+      },
+      {
+        "code": "ANY",
+        "label_ka": "არ აქვს მნიშვნელობა",
+        "label_en": "Doesn't matter"
+      }
+    ],
+    "category_fashion": [
+      {
+        "code": "FOOTWEAR",
+        "label_ka": "ფეხსაცმელი",
+        "label_en": "Footwear"
+      },
+      {
+        "code": "OUTERWEAR",
+        "label_ka": "ზედა ტანსაცმელი",
+        "label_en": "Outerwear"
+      },
+      {
+        "code": "APPAREL",
+        "label_ka": "სამოსი",
+        "label_en": "Apparel"
+      },
+      {
+        "code": "ACCESSORY",
+        "label_ka": "აქსესუარი",
+        "label_en": "Accessory"
+      }
+    ],
+    "gender": [
+      {
+        "code": "WOMEN",
+        "label_ka": "ქალი",
+        "label_en": "Women"
+      },
+      {
+        "code": "MEN",
+        "label_ka": "მამაკაცი",
+        "label_en": "Men"
+      },
+      {
+        "code": "UNISEX",
+        "label_ka": "უნისექსი",
+        "label_en": "Unisex"
+      },
+      {
+        "code": "KIDS",
+        "label_ka": "ბავშვი",
+        "label_en": "Kids"
+      }
+    ],
+    "condition": [
+      {
+        "code": "NEW_ORIGINAL",
+        "label_ka": "ახალი, ორიგინალი, დეფექტის გარეშე",
+        "label_en": "New, original, no defects"
+      }
+    ],
+    "season": [
+      {
+        "code": "SS",
+        "label_ka": "გაზაფხული–ზაფხული",
+        "label_en": "Spring–Summer"
+      },
+      {
+        "code": "AW",
+        "label_ka": "შემოდგომა–ზამთარი",
+        "label_en": "Autumn–Winter"
+      },
+      {
+        "code": "ALL",
+        "label_ka": "ყველა სეზონი",
+        "label_en": "All seasons"
+      }
+    ],
+    "material": [
+      {
+        "code": "LEATHER",
+        "label_ka": "ტყავი",
+        "label_en": "Leather"
+      },
+      {
+        "code": "TEXTILE",
+        "label_ka": "ტექსტილი",
+        "label_en": "Textile"
+      },
+      {
+        "code": "SYNTHETIC",
+        "label_ka": "სინთეტიკა",
+        "label_en": "Synthetic"
+      },
+      {
+        "code": "WOOL",
+        "label_ka": "მატყლი",
+        "label_en": "Wool"
+      },
+      {
+        "code": "COTTON",
+        "label_ka": "ბამბა",
+        "label_en": "Cotton"
+      }
+    ],
+    "size_system": [
+      {
+        "code": "EU",
+        "label_ka": "EU 35–47",
+        "label_en": "EU 35–47"
+      },
+      {
+        "code": "LETTER",
+        "label_ka": "S–XXL",
+        "label_en": "S–XXL"
+      }
+    ],
+    "unit": [
+      {
+        "code": "PCS",
+        "label_ka": "ცალი",
+        "label_en": "Pieces"
+      },
+      {
+        "code": "BOX",
+        "label_ka": "ყუთი",
+        "label_en": "Box"
+      },
+      {
+        "code": "PACK",
+        "label_ka": "შეკვრა",
+        "label_en": "Pack"
+      },
+      {
+        "code": "PALLET",
+        "label_ka": "პალეტი",
+        "label_en": "Pallet"
+      },
+      {
+        "code": "KG",
+        "label_ka": "კგ",
+        "label_en": "kg"
+      },
+      {
+        "code": "L",
+        "label_ka": "ლ",
+        "label_en": "L"
+      }
+    ],
+    "quality": [
+      {
+        "code": "NEW",
+        "label_ka": "ახალი",
+        "label_en": "New"
+      },
+      {
+        "code": "REFURBISHED",
+        "label_ka": "აღდგენილი",
+        "label_en": "Refurbished"
+      },
+      {
+        "code": "GRADE_B",
+        "label_ka": "B კლასი",
+        "label_en": "Grade B"
+      },
+      {
+        "code": "ANY",
+        "label_ka": "ნებისმიერი",
+        "label_en": "Any"
+      }
+    ],
+    "price_indicator": [
+      {
+        "code": "CHEAPEST",
+        "label_ka": "ყველაზე იაფი",
+        "label_en": "Cheapest"
+      },
+      {
+        "code": "BALANCED",
+        "label_ka": "ბალანსი (ფასი + ვადა)",
+        "label_en": "Balanced (price + time)"
+      },
+      {
+        "code": "FASTEST",
+        "label_ka": "ყველაზე სწრაფი",
+        "label_en": "Fastest"
+      }
+    ],
+    "region": [
+      {
+        "code": "EU",
+        "label_ka": "ევროპა",
+        "label_en": "Europe"
+      },
+      {
+        "code": "US",
+        "label_ka": "ამერიკა",
+        "label_en": "United States"
+      },
+      {
+        "code": "CN",
+        "label_ka": "ჩინეთი",
+        "label_en": "China"
+      }
+    ],
+    "currency": [
+      {
+        "code": "GEL",
+        "label_ka": "GEL ₾",
+        "label_en": "GEL ₾"
+      },
+      {
+        "code": "USD",
+        "label_ka": "USD $",
+        "label_en": "USD $"
+      },
+      {
+        "code": "EUR",
+        "label_ka": "EUR €",
+        "label_en": "EUR €"
+      }
+    ],
+    "crypto_trigger": [
+      {
+        "code": "NOW",
+        "label_ka": "ახლავე",
+        "label_en": "Now"
+      },
+      {
+        "code": "SIGNAL",
+        "label_ka": "ვარდნისა და აღმავალი ტრენდის სიგნალზე",
+        "label_en": "On the dip-and-rebound signal"
+      },
+      {
+        "code": "LIMIT_PRICE",
+        "label_ka": "როცა ფასი ≤ X",
+        "label_en": "When the price is ≤ X"
+      }
+    ],
+    "amount_unit": [
+      {
+        "code": "USD",
+        "label_ka": "USD",
+        "label_en": "USD"
+      },
+      {
+        "code": "ASSET",
+        "label_ka": "აქტივის ერთეული",
+        "label_en": "Asset units"
+      }
+    ],
+    "priority": [
+      {
+        "code": "1",
+        "label_ka": "დაბალი",
+        "label_en": "Low"
+      },
+      {
+        "code": "2",
+        "label_ka": "ჩვეულებრივი",
+        "label_en": "Normal"
+      },
+      {
+        "code": "3",
+        "label_ka": "მაღალი",
+        "label_en": "High"
+      },
+      {
+        "code": "4",
+        "label_ka": "სასწრაფო",
+        "label_en": "Urgent"
+      }
+    ],
+    "brand": [
+      {
+        "code": "Nike",
+        "label_ka": "Nike",
+        "label_en": "Nike"
+      },
+      {
+        "code": "Adidas",
+        "label_ka": "Adidas",
+        "label_en": "Adidas"
+      },
+      {
+        "code": "Puma",
+        "label_ka": "Puma",
+        "label_en": "Puma"
+      },
+      {
+        "code": "New Balance",
+        "label_ka": "New Balance",
+        "label_en": "New Balance"
+      },
+      {
+        "code": "Reebok",
+        "label_ka": "Reebok",
+        "label_en": "Reebok"
+      },
+      {
+        "code": "Converse",
+        "label_ka": "Converse",
+        "label_en": "Converse"
+      },
+      {
+        "code": "Vans",
+        "label_ka": "Vans",
+        "label_en": "Vans"
+      },
+      {
+        "code": "Zara",
+        "label_ka": "Zara",
+        "label_en": "Zara"
+      },
+      {
+        "code": "Mango",
+        "label_ka": "Mango",
+        "label_en": "Mango"
+      },
+      {
+        "code": "Coca-Cola",
+        "label_ka": "Coca-Cola",
+        "label_en": "Coca-Cola"
+      },
+      {
+        "code": "Sony",
+        "label_ka": "Sony",
+        "label_en": "Sony"
+      },
+      {
+        "code": "Apple",
+        "label_ka": "Apple",
+        "label_en": "Apple"
+      },
+      {
+        "code": "Samsung",
+        "label_ka": "Samsung",
+        "label_en": "Samsung"
+      },
+      {
+        "code": "Dyson",
+        "label_ka": "Dyson",
+        "label_en": "Dyson"
+      },
+      {
+        "code": "Off White",
+        "label_ka": "Off White",
+        "label_en": "Off White"
+      }
+    ],
+    "asset": [
+      {
+        "code": "SOL",
+        "label_ka": "SOL (Solana)",
+        "label_en": "SOL (Solana)"
+      },
+      {
+        "code": "USDC",
+        "label_ka": "USDC",
+        "label_en": "USDC"
+      }
+    ],
+    "wallet": [
+      {
+        "code": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "label_ka": "მთავარი საფულე · 7xKX…gAsU",
+        "label_en": "Main wallet · 7xKX…gAsU"
+      }
+    ]
+  },
+  "field_definitions": [
+    {
+      "key": "title",
+      "value_type": "text",
+      "tri_mode": false,
+      "label_ka": "სათაური",
+      "label_en": "Title",
+      "hint_ka": "მოკლედ: რა გვჭირდება და ვისთვის",
+      "hint_en": "Short: what we need and for whom",
+      "placeholder_ka": "მაგ.: გაზაფხულის შესყიდვა — ფეხსაცმელი",
+      "placeholder_en": "e.g. Spring order — footwear",
+      "import_aliases": [
+        "Title",
+        "title",
+        "სათაური"
+      ]
+    },
+    {
+      "key": "make",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "make",
+      "label_ka": "მწარმოებელი",
+      "label_en": "Make",
+      "hint_ka": "ცნობარიდან",
+      "hint_en": "From the list",
+      "placeholder_ka": "მაგ.: Toyota",
+      "placeholder_en": "e.g. Toyota",
+      "import_aliases": [
+        "მწარმოებელი",
+        "make",
+        "Make",
+        "მარკა"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "models",
+      "value_type": "multi",
+      "tri_mode": false,
+      "dictionary_kind": "model",
+      "label_ka": "მოდელი",
+      "label_en": "Model",
+      "hint_ka": "ცარიელი = ნებისმიერი; სია მწარმოებლით იფილტრება",
+      "hint_en": "Empty = any; filtered by make",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "მოდელი(ები)",
+        "models",
+        "Model",
+        "მოდელი"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "body_types",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "body",
+      "label_ka": "ძარა",
+      "label_en": "Body",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ძარა"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "fuel",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "fuel",
+      "label_ka": "საწვავი",
+      "label_en": "Fuel",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "საწვავი"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "transmission",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "transmission",
+      "label_ka": "გადაცემათა კოლოფი",
+      "label_en": "Transmission",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [],
+      "match_mode": "set"
+    },
+    {
+      "key": "drive",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "drive",
+      "label_ka": "წამყვანი",
+      "label_en": "Drive",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [],
+      "match_mode": "set"
+    },
+    {
+      "key": "engine_volume",
+      "value_type": "range_decimal",
+      "tri_mode": false,
+      "label_ka": "ძრავის მოცულობა (ლ)",
+      "label_en": "Engine volume (L)",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "მაგ.: 2.0 – 2.5",
+      "placeholder_en": "e.g. 2.0 – 2.5",
+      "import_aliases": [],
+      "match_mode": "range"
+    },
+    {
+      "key": "market",
+      "value_type": "multi",
+      "tri_mode": false,
+      "dictionary_kind": "market",
+      "label_ka": "ბაზარი",
+      "label_en": "Market",
+      "hint_ka": "ნაგულისხმევად ორივე",
+      "hint_en": "Both by default",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ბაზარი",
+        "market"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "year",
+      "value_type": "range_int",
+      "tri_mode": false,
+      "label_ka": "წელი",
+      "label_en": "Year",
+      "hint_ka": "დან – მდე",
+      "hint_en": "From – to",
+      "placeholder_ka": "მაგ.: 2017 – 2020",
+      "placeholder_en": "e.g. 2017 – 2020",
+      "import_aliases": [
+        "წელი"
+      ],
+      "match_mode": "range"
+    },
+    {
+      "key": "odometer_max_km",
+      "value_type": "int",
+      "tri_mode": false,
+      "label_ka": "გარბენი მაქს. (კმ)",
+      "label_en": "Max mileage (km)",
+      "hint_ka": "მილები ავტომატურად გადაიყვანება კმ-ად",
+      "hint_en": "Miles are converted to km",
+      "placeholder_ka": "მაგ.: 120 000",
+      "placeholder_en": "e.g. 120 000",
+      "import_aliases": [
+        "გარბენი მაქს. (კმ)",
+        "odometer_max_km",
+        "mileage"
+      ],
+      "match_mode": "max"
+    },
+    {
+      "key": "budget_basis",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "budget_basis",
+      "label_ka": "ბიუჯეტის საფუძველი",
+      "label_en": "Budget basis",
+      "hint_ka": "ბიდის ფასი ან სრული ღირებულება საქართველომდე (ბიდი + საკომისიო + ტრანსპორტი + განბაჟება)",
+      "hint_en": "The bid, or the full cost to Georgia (bid + fees + transport + customs)",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ბიუჯეტის საფუძველი"
+      ]
+    },
+    {
+      "key": "budget",
+      "value_type": "range_money",
+      "tri_mode": false,
+      "label_ka": "ბიუჯეტი",
+      "label_en": "Budget",
+      "hint_ka": "მაქსიმუმი სავალდებულოა; ქვემოთ ჩანს ლარში",
+      "hint_en": "The maximum is required; shown in GEL below",
+      "placeholder_ka": "მაგ.: 12 000 $",
+      "placeholder_en": "e.g. $12,000",
+      "import_aliases": [],
+      "match_mode": "range"
+    },
+    {
+      "key": "currency",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "currency",
+      "label_ka": "ვალუტა",
+      "label_en": "Currency",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ვალუტა"
+      ]
+    },
+    {
+      "key": "run_condition",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "run",
+      "label_ka": "ძრავი / სვლა",
+      "label_en": "Engine / drives",
+      "hint_ka": "მინიმუმ ერთი სავალდებულო ან გამორიცხული",
+      "hint_en": "At least one required or excluded",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ძრავი/სვლა"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "primary_damage",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "damage",
+      "label_ka": "ძირითადი დაზიანება",
+      "label_en": "Primary damage",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "დაზიანება"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "secondary_damage",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "damage",
+      "label_ka": "მეორადი დაზიანება",
+      "label_en": "Secondary damage",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [],
+      "match_mode": "set"
+    },
+    {
+      "key": "airbags_deployed",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "yesno",
+      "label_ka": "გაშლილი აირბალიშები",
+      "label_en": "Airbags deployed",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": []
+    },
+    {
+      "key": "keys_required",
+      "value_type": "bool",
+      "tri_mode": false,
+      "label_ka": "გასაღები უნდა იყოს",
+      "label_en": "Keys required",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "გასაღები სავალდ."
+      ],
+      "match_mode": "require_true"
+    },
+    {
+      "key": "title_types",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "title",
+      "label_ka": "Title (დოკუმენტი)",
+      "label_en": "Title",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "Title"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "colors",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "color",
+      "label_ka": "ფერი",
+      "label_en": "Color",
+      "hint_ka": "მაგ.: თეთრი = სასურველი, წითელი = გამორიცხული",
+      "hint_en": "e.g. white = preferred, red = excluded",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ფერი"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "quantity",
+      "value_type": "int",
+      "tri_mode": false,
+      "label_ka": "რაოდენობა",
+      "label_en": "Quantity",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "Quantity",
+        "qty",
+        "რაოდ.",
+        "რაოდენობა"
+      ]
+    },
+    {
+      "key": "watch_until",
+      "value_type": "date",
+      "tri_mode": false,
+      "label_ka": "რამდენ ხანს ვეძებოთ?",
+      "label_en": "Search until",
+      "hint_ka": "7 / 14 / 30 დღე; მაქსიმუმ 90",
+      "hint_en": "7 / 14 / 30 days; at most 90",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ვეძებოთ მდე"
+      ]
+    },
+    {
+      "key": "purchase_mode",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "purchase_mode",
+      "label_ka": "ყიდვის რეჟიმი",
+      "label_en": "Purchase mode",
+      "hint_ka": "ავტომატური მხოლოდ მაშინ, თუ წესი ამის უფლებას იძლევა",
+      "hint_en": "Automatic only if the rules allow it",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ყიდვის რეჟიმი"
+      ]
+    },
+    {
+      "key": "client_ref",
+      "value_type": "text",
+      "tri_mode": false,
+      "label_ka": "კლიენტის შიდა ნომერი",
+      "label_en": "Client reference",
+      "hint_ka": "პირადი მონაცემები (სახელი, ტელეფონი) აქ არ ჩაწეროთ",
+      "hint_en": "No personal data (name, phone) here",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "კლიენტის შიდა ნომ."
+      ]
+    },
+    {
+      "key": "notes",
+      "value_type": "longtext",
+      "tri_mode": false,
+      "label_ka": "შენიშვნა",
+      "label_en": "Notes",
+      "hint_ka": "რაც ველებში ვერ ჩაეტია; აგენტისთვის მინიშნებაა და არა ბრძანება",
+      "hint_en": "What didn't fit the fields; a hint for the agent, not an order",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "შენიშვნა"
+      ]
+    },
+    {
+      "key": "need_by",
+      "value_type": "date",
+      "tri_mode": false,
+      "label_ka": "საჭიროა მდე",
+      "label_en": "Needed by",
+      "hint_ka": "როდემდე უნდა ჩამოვიდეს",
+      "hint_en": "When it must arrive",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": []
+    },
+    {
+      "key": "budget_total",
+      "value_type": "money",
+      "tri_mode": false,
+      "label_ka": "ბიუჯეტი (₾)",
+      "label_en": "Budget (GEL)",
+      "hint_ka": "არასავალდებულო; ჯამი სტრიქონებიდან ითვლება",
+      "hint_en": "Optional; the total is computed from the lines",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": []
+    },
+    {
+      "key": "name",
+      "value_type": "text",
+      "tri_mode": false,
+      "label_ka": "დასახელება",
+      "label_en": "Name",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "მაგ.: Nike Air Max 90",
+      "placeholder_en": "e.g. Nike Air Max 90",
+      "import_aliases": [
+        "Name",
+        "name",
+        "დასახელება"
+      ],
+      "match_mode": "text"
+    },
+    {
+      "key": "brand",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "brand",
+      "label_ka": "ბრენდი",
+      "label_en": "Brand",
+      "hint_ka": "კომპანიის დაშვებული ბრენდებიდან",
+      "hint_en": "From the company's allowed brands",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "brand",
+        "ბრენდი",
+        "ბრენდი — სავალდ."
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "category",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "category_fashion",
+      "label_ka": "კატეგორია",
+      "label_en": "Category",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "კატეგორია"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "gender",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "gender",
+      "label_ka": "სქესი",
+      "label_en": "Gender",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "სქესი"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "size_run",
+      "value_type": "size_run",
+      "tri_mode": false,
+      "label_ka": "ზომები × რაოდენობა",
+      "label_en": "Sizes × quantity",
+      "hint_ka": "მაგ.: 40:3, 41:3, 42:3",
+      "hint_en": "e.g. 40:3, 41:3, 42:3",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ზომები × რაოდენობა",
+        "size_run"
+      ],
+      "match_mode": "sizes"
+    },
+    {
+      "key": "material",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "material",
+      "label_ka": "მასალა",
+      "label_en": "Material",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "მასალა"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "season",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "season",
+      "label_ka": "სეზონი",
+      "label_en": "Season",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "სეზონი"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "condition",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "condition",
+      "label_ka": "მდგომარეობა",
+      "label_en": "Condition",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "მდგომარეობა"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "max_unit_price",
+      "value_type": "money",
+      "tri_mode": false,
+      "label_ka": "მაქს. ფასი ერთეულზე (₾)",
+      "label_en": "Max unit price (GEL)",
+      "hint_ka": "ფასის ზედა ზღვარი ერთ წყვილზე",
+      "hint_en": "The most for one pair",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "max_unit_price",
+        "მაქს. ფასი ერთეულზე",
+        "მაქს. ფასი ერთეულზე (₾)"
+      ],
+      "match_mode": "max"
+    },
+    {
+      "key": "target_unit_price",
+      "value_type": "money",
+      "tri_mode": false,
+      "label_ka": "სასურველი ფასი (₾)",
+      "label_en": "Target price (GEL)",
+      "hint_ka": "ქულისთვის; მაქსიმუმზე ნაკლები",
+      "hint_en": "For the score; below the maximum",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "სასურველი ფასი (₾)"
+      ]
+    },
+    {
+      "key": "min_discount_pct",
+      "value_type": "percent",
+      "tri_mode": false,
+      "label_ka": "მინ. ფასდაკლება %",
+      "label_en": "Min discount %",
+      "hint_ka": "ცარიელი = კომპანიის წესიდან",
+      "hint_en": "Empty = the company rule",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "მინ. ფასდაკლება %"
+      ]
+    },
+    {
+      "key": "reference",
+      "value_type": "text",
+      "tri_mode": false,
+      "label_ka": "ბმული / არტიკული",
+      "label_en": "Link / SKU",
+      "hint_ka": "ზუსტი მატჩისთვის",
+      "hint_en": "For an exact match",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ბმული / არტიკული"
+      ]
+    },
+    {
+      "key": "substitutes_allowed",
+      "value_type": "bool",
+      "tri_mode": false,
+      "label_ka": "მსგავსი მისაღებია",
+      "label_en": "Substitutes OK",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "მსგავსი მისაღებია"
+      ]
+    },
+    {
+      "key": "line_need_by",
+      "value_type": "date",
+      "tri_mode": false,
+      "label_ka": "საჭიროა მდე",
+      "label_en": "Needed by",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "საჭიროა მდე"
+      ]
+    },
+    {
+      "key": "sku",
+      "value_type": "barcode",
+      "tri_mode": false,
+      "label_ka": "SKU / შტრიხკოდი",
+      "label_en": "SKU / barcode",
+      "hint_ka": "EAN/UPC — ყველაზე ზუსტი მატჩი",
+      "hint_en": "EAN/UPC — the most exact match",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "SKU / შტრიხკოდი",
+        "sku",
+        "barcode"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "spec",
+      "value_type": "text",
+      "tri_mode": false,
+      "label_ka": "მახასიათებელი",
+      "label_en": "Spec",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "მაგ.: 2ლ ან 128GB, შავი",
+      "placeholder_en": "e.g. 2L or 128GB, black",
+      "import_aliases": [
+        "მახასიათებელი"
+      ]
+    },
+    {
+      "key": "unit",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "unit",
+      "label_ka": "ერთეული",
+      "label_en": "Unit",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ერთეული",
+        "unit"
+      ]
+    },
+    {
+      "key": "pack_size",
+      "value_type": "int",
+      "tri_mode": false,
+      "label_ka": "ყუთში ცალი",
+      "label_en": "Pieces per box",
+      "hint_ka": "ქვემოთ ჩანს სულ რამდენი ცალია",
+      "hint_en": "The total pieces are shown below",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ყუთში ცალი"
+      ]
+    },
+    {
+      "key": "quality_grade",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "quality",
+      "label_ka": "ხარისხი",
+      "label_en": "Quality",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ხარისხი"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "price_indicator",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "price_indicator",
+      "label_ka": "ფასის ინდიკატორი",
+      "label_en": "Price indicator",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ფასის ინდიკატორი"
+      ]
+    },
+    {
+      "key": "regions",
+      "value_type": "multi",
+      "tri_mode": true,
+      "dictionary_kind": "region",
+      "label_ka": "რეგიონი",
+      "label_en": "Region",
+      "hint_ka": "ერთი მაინც არ უნდა იყოს გამორიცხული",
+      "hint_en": "At least one must stay allowed",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "რეგიონი"
+      ],
+      "match_mode": "set"
+    },
+    {
+      "key": "expiry_min_days",
+      "value_type": "int",
+      "tri_mode": false,
+      "label_ka": "ვარგისიანობა მინ. დღე",
+      "label_en": "Min shelf life (days)",
+      "hint_ka": "მხოლოდ საკვებზე",
+      "hint_en": "Food only",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "ვარგისიანობა მინ. დღე"
+      ]
+    },
+    {
+      "key": "asset",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "asset",
+      "label_ka": "აქტივი",
+      "label_en": "Asset",
+      "hint_ka": "მხოლოდ კომპანიის დაშვებული სიიდან (სიმბოლო + მისამართი)",
+      "hint_en": "Only from the company's whitelist (symbol + mint)",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [],
+      "match_mode": "set"
+    },
+    {
+      "key": "amount",
+      "value_type": "decimal",
+      "tri_mode": false,
+      "label_ka": "რაოდენობა / თანხა",
+      "label_en": "Amount",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "მაგ.: 500",
+      "placeholder_en": "e.g. 500",
+      "import_aliases": []
+    },
+    {
+      "key": "amount_unit",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "amount_unit",
+      "label_ka": "ერთეული",
+      "label_en": "Unit",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": []
+    },
+    {
+      "key": "trigger",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "crypto_trigger",
+      "label_ka": "როდის ვიყიდოთ",
+      "label_en": "When to buy",
+      "hint_ka": "",
+      "hint_en": "",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": []
+    },
+    {
+      "key": "limit_price",
+      "value_type": "money",
+      "tri_mode": false,
+      "label_ka": "ფასის ზღვარი ($)",
+      "label_en": "Limit price ($)",
+      "hint_ka": "მხოლოდ „ფასი ≤ X“ რეჟიმში",
+      "hint_en": "Only for “price ≤ X”",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [],
+      "match_mode": "max"
+    },
+    {
+      "key": "max_slippage_pct",
+      "value_type": "percent",
+      "tri_mode": false,
+      "label_ka": "ფასის მაქს. გადახრა %",
+      "label_en": "Max price move %",
+      "hint_ka": "ცარიელი = წესიდან",
+      "hint_en": "Empty = the rule",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": []
+    },
+    {
+      "key": "destination_wallet",
+      "value_type": "choice",
+      "tri_mode": false,
+      "dictionary_kind": "wallet",
+      "label_ka": "საფულე",
+      "label_en": "Wallet",
+      "hint_ka": "მხოლოდ შენახული საფულეებიდან",
+      "hint_en": "Saved wallets only",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": []
+    },
+    {
+      "key": "valid_until",
+      "value_type": "datetime",
+      "tri_mode": false,
+      "label_ka": "მოქმედებს მდე",
+      "label_en": "Valid until",
+      "hint_ka": "მაქსიმუმ 30 დღე",
+      "hint_en": "At most 30 days",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": []
+    },
+    {
+      "key": "priority",
+      "value_type": "choice",
+      "dictionary_kind": "priority",
+      "tri_mode": false,
+      "label_ka": "პრიორიტეტი",
+      "label_en": "Priority",
+      "hint_ka": "რომელი უფრო სასწრაფოა; ერთნაირზე აგენტი დამატების რიგით მიდის",
+      "hint_en": "How urgent; on a tie the agent goes by the order they were added",
+      "placeholder_ka": "",
+      "placeholder_en": "",
+      "import_aliases": [
+        "პრიორიტეტი",
+        "priority",
+        "Priority"
+      ]
+    }
+  ],
+  "industry_fields": {
+    "AUTO_AUCTION_AI": [
+      {
+        "field_key": "title",
+        "scope": "request",
+        "step": 1,
+        "required": true,
+        "max_length": 120,
+        "sort": 1
+      },
+      {
+        "field_key": "priority",
+        "scope": "request",
+        "step": 1,
+        "required": true,
+        "default_json": "2",
+        "sort": 1
+      },
+      {
+        "field_key": "make",
+        "scope": "request",
+        "step": 1,
+        "required": true,
+        "sort": 2
+      },
+      {
+        "field_key": "models",
+        "scope": "request",
+        "step": 1,
+        "required": false,
+        "sort": 3
+      },
+      {
+        "field_key": "body_types",
+        "scope": "request",
+        "step": 2,
+        "required": false,
+        "sort": 4
+      },
+      {
+        "field_key": "fuel",
+        "scope": "request",
+        "step": 2,
+        "required": false,
+        "sort": 5
+      },
+      {
+        "field_key": "transmission",
+        "scope": "request",
+        "step": 2,
+        "required": false,
+        "sort": 6
+      },
+      {
+        "field_key": "drive",
+        "scope": "request",
+        "step": 2,
+        "required": false,
+        "sort": 7
+      },
+      {
+        "field_key": "engine_volume",
+        "scope": "request",
+        "step": 2,
+        "required": false,
+        "min_value": "0.6",
+        "max_value": "8.0",
+        "sort": 8
+      },
+      {
+        "field_key": "market",
+        "scope": "request",
+        "step": 1,
+        "required": true,
+        "default_json": [
+          "US_COPART",
+          "CHINA_MARKET"
+        ],
+        "sort": 9
+      },
+      {
+        "field_key": "year",
+        "scope": "request",
+        "step": 3,
+        "required": true,
+        "min_value": "1990",
+        "sort": 10
+      },
+      {
+        "field_key": "odometer_max_km",
+        "scope": "request",
+        "step": 3,
+        "required": false,
+        "min_value": "0",
+        "max_value": "1000000",
+        "sort": 11
+      },
+      {
+        "field_key": "budget_basis",
+        "scope": "request",
+        "step": 3,
+        "required": true,
+        "default_json": "BID",
+        "sort": 12
+      },
+      {
+        "field_key": "budget",
+        "scope": "request",
+        "step": 3,
+        "required": true,
+        "sort": 13
+      },
+      {
+        "field_key": "currency",
+        "scope": "request",
+        "step": 3,
+        "required": true,
+        "default_json": "USD",
+        "sort": 14
+      },
+      {
+        "field_key": "run_condition",
+        "scope": "request",
+        "step": 4,
+        "required": true,
+        "sort": 15
+      },
+      {
+        "field_key": "primary_damage",
+        "scope": "request",
+        "step": 4,
+        "required": false,
+        "default_json": {
+          "FLOOD": "exclude",
+          "FIRE": "exclude"
+        },
+        "sort": 16
+      },
+      {
+        "field_key": "secondary_damage",
+        "scope": "request",
+        "step": 4,
+        "required": false,
+        "sort": 17
+      },
+      {
+        "field_key": "airbags_deployed",
+        "scope": "request",
+        "step": 4,
+        "required": false,
+        "default_json": "NO",
+        "sort": 18
+      },
+      {
+        "field_key": "keys_required",
+        "scope": "request",
+        "step": 4,
+        "required": false,
+        "sort": 19
+      },
+      {
+        "field_key": "title_types",
+        "scope": "request",
+        "step": 4,
+        "required": false,
+        "default_json": {
+          "PARTS_ONLY": "exclude"
+        },
+        "sort": 20
+      },
+      {
+        "field_key": "colors",
+        "scope": "request",
+        "step": 5,
+        "required": false,
+        "sort": 21
+      },
+      {
+        "field_key": "quantity",
+        "scope": "request",
+        "step": 5,
+        "required": true,
+        "min_value": "1",
+        "max_value": "20",
+        "default_json": 1,
+        "sort": 22
+      },
+      {
+        "field_key": "watch_until",
+        "scope": "request",
+        "step": 5,
+        "required": true,
+        "sort": 23
+      },
+      {
+        "field_key": "purchase_mode",
+        "scope": "request",
+        "step": 5,
+        "required": true,
+        "default_json": "SHOW_ME",
+        "sort": 24
+      },
+      {
+        "field_key": "client_ref",
+        "scope": "request",
+        "step": 5,
+        "required": false,
+        "max_length": 40,
+        "sort": 25
+      },
+      {
+        "field_key": "notes",
+        "scope": "request",
+        "step": 5,
+        "required": false,
+        "max_length": 1000,
+        "sort": 26
+      }
+    ],
+    "FASHION_DISCOUNT": [
+      {
+        "field_key": "title",
+        "scope": "request",
+        "required": true,
+        "max_length": 120,
+        "sort": 1
+      },
+      {
+        "field_key": "priority",
+        "scope": "request",
+        "step": null,
+        "required": true,
+        "default_json": "2",
+        "sort": 1
+      },
+      {
+        "field_key": "need_by",
+        "scope": "request",
+        "required": true,
+        "sort": 2
+      },
+      {
+        "field_key": "budget_total",
+        "scope": "request",
+        "required": false,
+        "sort": 3
+      },
+      {
+        "field_key": "purchase_mode",
+        "scope": "request",
+        "required": true,
+        "default_json": "SHOW_ME",
+        "sort": 4
+      },
+      {
+        "field_key": "name",
+        "scope": "line",
+        "required": true,
+        "max_length": 120,
+        "sort": 5
+      },
+      {
+        "field_key": "brand",
+        "scope": "line",
+        "required": false,
+        "sort": 6
+      },
+      {
+        "field_key": "category",
+        "scope": "line",
+        "required": true,
+        "sort": 7
+      },
+      {
+        "field_key": "gender",
+        "scope": "line",
+        "required": false,
+        "sort": 8
+      },
+      {
+        "field_key": "size_run",
+        "scope": "line",
+        "required": true,
+        "sort": 9
+      },
+      {
+        "field_key": "colors",
+        "scope": "line",
+        "required": false,
+        "sort": 10
+      },
+      {
+        "field_key": "material",
+        "scope": "line",
+        "required": false,
+        "sort": 11
+      },
+      {
+        "field_key": "season",
+        "scope": "line",
+        "required": false,
+        "sort": 12
+      },
+      {
+        "field_key": "condition",
+        "scope": "line",
+        "required": true,
+        "default_json": "NEW_ORIGINAL",
+        "sort": 13
+      },
+      {
+        "field_key": "max_unit_price",
+        "scope": "line",
+        "required": true,
+        "min_value": "0.01",
+        "sort": 14
+      },
+      {
+        "field_key": "target_unit_price",
+        "scope": "line",
+        "required": false,
+        "sort": 15
+      },
+      {
+        "field_key": "min_discount_pct",
+        "scope": "line",
+        "required": false,
+        "min_value": "0",
+        "max_value": "90",
+        "sort": 16
+      },
+      {
+        "field_key": "reference",
+        "scope": "line",
+        "required": false,
+        "max_length": 300,
+        "sort": 17
+      },
+      {
+        "field_key": "substitutes_allowed",
+        "scope": "line",
+        "required": false,
+        "default_json": false,
+        "sort": 18
+      },
+      {
+        "field_key": "line_need_by",
+        "scope": "line",
+        "required": false,
+        "sort": 19
+      }
+    ],
+    "IMPORT_LANDED_COST": [
+      {
+        "field_key": "title",
+        "scope": "request",
+        "required": true,
+        "max_length": 120,
+        "sort": 1
+      },
+      {
+        "field_key": "priority",
+        "scope": "request",
+        "step": null,
+        "required": true,
+        "default_json": "2",
+        "sort": 1
+      },
+      {
+        "field_key": "need_by",
+        "scope": "request",
+        "required": true,
+        "sort": 2
+      },
+      {
+        "field_key": "purchase_mode",
+        "scope": "request",
+        "required": true,
+        "default_json": "SHOW_ME",
+        "sort": 3
+      },
+      {
+        "field_key": "name",
+        "scope": "line",
+        "required": true,
+        "max_length": 120,
+        "sort": 4
+      },
+      {
+        "field_key": "sku",
+        "scope": "line",
+        "required": false,
+        "sort": 5
+      },
+      {
+        "field_key": "brand",
+        "scope": "line",
+        "required": false,
+        "sort": 6
+      },
+      {
+        "field_key": "spec",
+        "scope": "line",
+        "required": false,
+        "max_length": 80,
+        "sort": 7
+      },
+      {
+        "field_key": "quantity",
+        "scope": "line",
+        "required": true,
+        "min_value": "1",
+        "sort": 8
+      },
+      {
+        "field_key": "unit",
+        "scope": "line",
+        "required": true,
+        "default_json": "PCS",
+        "sort": 9
+      },
+      {
+        "field_key": "pack_size",
+        "scope": "line",
+        "required": false,
+        "min_value": "1",
+        "sort": 10
+      },
+      {
+        "field_key": "quality_grade",
+        "scope": "line",
+        "required": true,
+        "default_json": {
+          "NEW": "must"
+        },
+        "sort": 11
+      },
+      {
+        "field_key": "max_unit_price",
+        "scope": "line",
+        "required": true,
+        "min_value": "0.01",
+        "sort": 12
+      },
+      {
+        "field_key": "currency",
+        "scope": "line",
+        "required": true,
+        "default_json": "GEL",
+        "sort": 13
+      },
+      {
+        "field_key": "price_indicator",
+        "scope": "line",
+        "required": false,
+        "default_json": "BALANCED",
+        "sort": 14
+      },
+      {
+        "field_key": "regions",
+        "scope": "line",
+        "required": false,
+        "sort": 15
+      },
+      {
+        "field_key": "expiry_min_days",
+        "scope": "line",
+        "required": false,
+        "min_value": "0",
+        "sort": 16
+      },
+      {
+        "field_key": "substitutes_allowed",
+        "scope": "line",
+        "required": false,
+        "default_json": false,
+        "sort": 17
+      },
+      {
+        "field_key": "line_need_by",
+        "scope": "line",
+        "required": false,
+        "sort": 18
+      }
+    ],
+    "CRYPTO_DIP_REVERSAL": [
+      {
+        "field_key": "title",
+        "scope": "request",
+        "required": true,
+        "max_length": 120,
+        "sort": 1
+      },
+      {
+        "field_key": "priority",
+        "scope": "request",
+        "step": null,
+        "required": true,
+        "default_json": "2",
+        "sort": 1
+      },
+      {
+        "field_key": "asset",
+        "scope": "request",
+        "required": true,
+        "sort": 2
+      },
+      {
+        "field_key": "amount",
+        "scope": "request",
+        "required": true,
+        "min_value": "0.0001",
+        "sort": 3
+      },
+      {
+        "field_key": "amount_unit",
+        "scope": "request",
+        "required": true,
+        "default_json": "USD",
+        "sort": 4
+      },
+      {
+        "field_key": "trigger",
+        "scope": "request",
+        "required": true,
+        "default_json": "SIGNAL",
+        "sort": 5
+      },
+      {
+        "field_key": "limit_price",
+        "scope": "request",
+        "required": false,
+        "min_value": "0.01",
+        "sort": 6
+      },
+      {
+        "field_key": "max_slippage_pct",
+        "scope": "request",
+        "required": false,
+        "min_value": "0",
+        "max_value": "100",
+        "sort": 7
+      },
+      {
+        "field_key": "destination_wallet",
+        "scope": "request",
+        "required": true,
+        "sort": 8
+      },
+      {
+        "field_key": "valid_until",
+        "scope": "request",
+        "required": true,
+        "sort": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "_doc": "Account screen content (ADR-0027 amendment): texts and tunables of the personal account screen. Seeded by migration 0036; edit in the database.",
+  "screen": "account",
+  "settings": [
+    [
+      "account.recent_items",
+      "5",
+      "How many of the person's latest actions the account overview shows."
+    ],
+    [
+      "account.password_max_age_days",
+      "180",
+      "A password older than this many days is flagged on the account overview."
+    ],
+    [
+      "account.tabs",
+      "overview:user,security:lock,activity:clock",
+      "The account screen's tabs in order, as code:icon (names are texts ac.tab.<code>)."
+    ],
+    [
+      "account.checks",
+      "totp,password,fresh,devices",
+      "The protection checks shown on the account overview, in order (texts ac.health.<code>)."
+    ]
+  ],
+  "texts": [
+    {
+      "key": "ac.tab.overview",
+      "ka": "მიმოხილვა",
+      "en": "Overview"
+    },
+    {
+      "key": "ac.tab.security",
+      "ka": "შესვლა და უსაფრთხოება",
+      "en": "Sign-in & security"
+    },
+    {
+      "key": "ac.tab.activity",
+      "ka": "აქტივობა",
+      "en": "Activity"
+    },
+    {
+      "key": "ac.lead",
+      "ka": "შენი პროფილი, შესვლის დაცვა და რა გააკეთე. კომპანიის პარამეტრები — „პარამეტრებში“.",
+      "en": "Your profile, sign-in protection and what you did. Company settings live in Settings."
+    },
+    {
+      "key": "ac.demo",
+      "ka": "დემო სტუმარი",
+      "en": "Demo guest"
+    },
+    {
+      "key": "ac.since",
+      "ka": "TrustZenix-ში {date}-დან",
+      "en": "On TrustZenix since {date}"
+    },
+    {
+      "key": "ac.profile.title",
+      "ka": "პროფილი",
+      "en": "Profile"
+    },
+    {
+      "key": "ac.profile.first",
+      "ka": "სახელი",
+      "en": "First name"
+    },
+    {
+      "key": "ac.profile.last",
+      "ka": "გვარი",
+      "en": "Last name"
+    },
+    {
+      "key": "ac.profile.job",
+      "ka": "თანამდებობა",
+      "en": "Position"
+    },
+    {
+      "key": "ac.profile.email",
+      "ka": "ელფოსტა",
+      "en": "E-mail"
+    },
+    {
+      "key": "ac.profile.lang",
+      "ka": "ენა",
+      "en": "Language"
+    },
+    {
+      "key": "ac.profile.edit",
+      "ka": "რედაქტირება",
+      "en": "Edit"
+    },
+    {
+      "key": "ac.profile.save",
+      "ka": "შენახვა",
+      "en": "Save"
+    },
+    {
+      "key": "ac.profile.cancel",
+      "ka": "გაუქმება",
+      "en": "Cancel"
+    },
+    {
+      "key": "ac.profile.saved",
+      "ka": "პროფილი შენახულია.",
+      "en": "Profile saved."
+    },
+    {
+      "key": "ac.profile.none",
+      "ka": "—",
+      "en": "—"
+    },
+    {
+      "key": "ac.profile.emailHint",
+      "ka": "ელფოსტა შესვლისთვისაა და აქ არ იცვლება.",
+      "en": "The e-mail is your sign-in and cannot be changed here."
+    },
+    {
+      "key": "ac.err.first_name_invalid",
+      "ka": "სახელი 1–80 სიმბოლო უნდა იყოს.",
+      "en": "The first name must be 1–80 characters."
+    },
+    {
+      "key": "ac.err.last_name_invalid",
+      "ka": "გვარი 1–80 სიმბოლო უნდა იყოს.",
+      "en": "The last name must be 1–80 characters."
+    },
+    {
+      "key": "ac.err.job_title_invalid",
+      "ka": "აირჩიე თანამდებობა სიიდან.",
+      "en": "Pick a position from the list."
+    },
+    {
+      "key": "ac.err.load",
+      "ka": "ანგარიშის ჩატვირთვა ვერ მოხერხდა. სცადე თავიდან.",
+      "en": "Could not load your account. Try again."
+    },
+    {
+      "key": "ac.err.save",
+      "ka": "ვერ შეინახა. სცადე თავიდან.",
+      "en": "Could not save. Try again."
+    },
+    {
+      "key": "ac.health.title",
+      "ka": "ანგარიშის დაცვა",
+      "en": "Account protection"
+    },
+    {
+      "key": "ac.health.score",
+      "ka": "{ok} / {all} შესრულებულია",
+      "en": "{ok} of {all} done"
+    },
+    {
+      "key": "ac.health.totp",
+      "ka": "ავთენტიფიკატორი ჩართულია",
+      "en": "Authenticator app on"
+    },
+    {
+      "key": "ac.health.password",
+      "ka": "პაროლი დაყენებულია",
+      "en": "Password set"
+    },
+    {
+      "key": "ac.health.fresh",
+      "ka": "პაროლი ბოლო {days} დღეში შეიცვალა",
+      "en": "Password changed in the last {days} days"
+    },
+    {
+      "key": "ac.health.devices",
+      "ka": "მხოლოდ ეს მოწყობილობაა შესული",
+      "en": "Only this device is signed in"
+    },
+    {
+      "key": "ac.health.fix",
+      "ka": "შესწორება",
+      "en": "Fix"
+    },
+    {
+      "key": "ac.health.all",
+      "ka": "ყველაფერი რიგზეა.",
+      "en": "All good."
+    },
+    {
+      "key": "ac.co.title",
+      "ka": "ჩემი კომპანიები",
+      "en": "My companies"
+    },
+    {
+      "key": "ac.co.current",
+      "ka": "ახლა ეს",
+      "en": "Current"
+    },
+    {
+      "key": "ac.co.settings",
+      "ka": "კომპანიის პარამეტრები",
+      "en": "Company settings"
+    },
+    {
+      "key": "ac.co.add",
+      "ka": "კომპანიის დამატება",
+      "en": "Add a company"
+    },
+    {
+      "key": "ac.recent.title",
+      "ka": "ბოლოს რა გავაკეთე",
+      "en": "What I did lately"
+    },
+    {
+      "key": "ac.recent.all",
+      "ka": "ყველა",
+      "en": "See all"
+    },
+    {
+      "key": "ac.recent.empty",
+      "ka": "ჯერ არაფერი გაგიკეთებია.",
+      "en": "Nothing yet."
+    },
+    {
+      "key": "ac.act.mine",
+      "ka": "მხოლოდ ჩემი",
+      "en": "Only mine"
+    }
+  ]
+}

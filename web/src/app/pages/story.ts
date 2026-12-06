@@ -127,7 +127,8 @@ export class StoryPage implements OnInit {
     if (ev.has('search_started')) out.add('search');
     if (ev.has('analysis_ready')) out.add('analysis');
     if (has((t) => t.status === 0 && !logs(t).has('waiting_global_limit'))) out.add('paid');
-    if (has((t) => logs(t).has('amount_held'))) out.add('hold');
+    if (has((t) => logs(t).has('amount_held'))) out.add('hold').add('hold_one');
+    if (has((t) => t.status === 0 && logs(t).has('amount_held'))) out.add('approved');
     if (has((t) => logs(t).has('waiting_global_limit'))) out.add('wait');
     if (has((t) => t.status === 313 && t.reason === 'rejected_by_user')) out.add('reject');
     if (has((t) => t.bank_status === 'Released')) out.add('released');

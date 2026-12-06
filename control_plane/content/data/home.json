@@ -1,0 +1,412 @@
+{
+  "_doc": "Home screen content (ADR-0026): texts, the trust pipeline steps and the screen's tunables. Seeded by migration 0032; edit in the database.",
+  "screen": "home",
+  "settings": [
+    [
+      "home.refresh_seconds",
+      "8",
+      "How often the home screen refreshes its live data, seconds (3-120)."
+    ],
+    [
+      "home.approvals_shown",
+      "3",
+      "Approvals listed in the home inbox before 'N more' (1-10)."
+    ],
+    [
+      "home.recent_shown",
+      "4",
+      "Latest events shown on the home screen (1-10)."
+    ],
+    [
+      "home.limit_warn_pct",
+      "70",
+      "Limit meter turns amber at this share used, percent."
+    ],
+    [
+      "home.limit_danger_pct",
+      "90",
+      "Limit meter turns red at this share used, percent."
+    ]
+  ],
+  "pipeline": [
+    {
+      "code": "request",
+      "sort": 1,
+      "icon": "file",
+      "actor": "human",
+      "name_ka": "შენი მოთხოვნა",
+      "name_en": "Your request",
+      "desc_ka": "აღწერ რა გჭირდება: კრიტერიუმები, ბიუჯეტი, ვადა.",
+      "desc_en": "Describe what you need: criteria, budget, deadline.",
+      "active_on": [],
+      "blocked_by": [],
+      "optional": false
+    },
+    {
+      "code": "agent",
+      "sort": 2,
+      "icon": "bot",
+      "actor": "ai",
+      "name_ka": "აგენტი ეძებს",
+      "name_en": "Agent searches",
+      "desc_ka": "ეძებს დაკავშირებულ წყაროებში და ახარისხებს შეთავაზებებს.",
+      "desc_en": "Searches your connected sources and ranks the offers.",
+      "active_on": [],
+      "blocked_by": [],
+      "optional": false
+    },
+    {
+      "code": "checks",
+      "sort": 3,
+      "icon": "shield",
+      "actor": "guard",
+      "name_ka": "კოდი ამოწმებს",
+      "name_en": "Code verifies",
+      "desc_ka": "ყოველ პირობას კოდი ამოწმებს ✓ ✗; ტექსტი firewall-ს გადის.",
+      "desc_en": "Code checks every condition ✓ ✗; text passes the firewall.",
+      "active_on": [],
+      "blocked_by": [
+        "lot_closed",
+        "revalidation_failed",
+        "signal_lost"
+      ],
+      "optional": false
+    },
+    {
+      "code": "limits",
+      "sort": 4,
+      "icon": "scale",
+      "actor": "guard",
+      "name_ka": "ლიმიტის კონტროლი",
+      "name_en": "Limit control",
+      "desc_ka": "24-საათიანი ლიმიტის ფარგლებში იხდის მაშინვე.",
+      "desc_en": "Within the 24-hour limits it pays at once.",
+      "active_on": [
+        120
+      ],
+      "blocked_by": [
+        "max_wait_exceeded",
+        "limit_denied"
+      ],
+      "optional": false
+    },
+    {
+      "code": "approval",
+      "sort": 5,
+      "icon": "user",
+      "actor": "human",
+      "name_ka": "შენი დასტური",
+      "name_en": "Your approval",
+      "desc_ka": "ლიმიტს ზემოთ არაფერი იხდება შენი თანხმობის გარეშე.",
+      "desc_en": "Nothing above the limit is paid without your consent.",
+      "active_on": [
+        110
+      ],
+      "blocked_by": [
+        "rejected_by_user",
+        "approval_expired"
+      ],
+      "optional": true
+    },
+    {
+      "code": "pay",
+      "sort": 6,
+      "icon": "card",
+      "actor": "rail",
+      "name_ka": "უსაფრთხო გადახდა",
+      "name_en": "Safe payment",
+      "desc_ka": "გადახდამდე შეთავაზება თავიდან მოწმდება — უფრო ძვირად არასდროს.",
+      "desc_en": "Re-checked right before paying — never at a higher price.",
+      "active_on": [
+        -1
+      ],
+      "blocked_by": [
+        "payment_declined",
+        "kill_switch"
+      ],
+      "optional": false
+    }
+  ],
+  "texts": [
+    {
+      "key": "pipeline.eyebrow",
+      "ka": "როგორ იცავს TrustZenix ყოველ შესყიდვას",
+      "en": "How TrustZenix protects every purchase"
+    },
+    {
+      "key": "pipeline.title",
+      "ka": "ექვსი ნაბიჯი, რომლითაც ყოველი შესყიდვა დაცულია.",
+      "en": "Six steps that guard every purchase."
+    },
+    {
+      "key": "pipeline.live.idle",
+      "ka": "მზად ვარ ახალი მოთხოვნისთვის",
+      "en": "Ready for a new request"
+    },
+    {
+      "key": "pipeline.live.working",
+      "ka": "მიმდინარეობს — ყოველი ნაბიჯი მოწმდება",
+      "en": "In progress — every step is checked"
+    },
+    {
+      "key": "pipeline.live.happy",
+      "ka": "გადახდილია — ყველა შემოწმება გავლილია",
+      "en": "Paid — every check passed"
+    },
+    {
+      "key": "pipeline.live.alert",
+      "ka": "გაჩერდა — ფული არ გადაადგილებულა",
+      "en": "Stopped — no money moved"
+    },
+    {
+      "key": "pipeline.actor.ai",
+      "ka": "AI",
+      "en": "AI"
+    },
+    {
+      "key": "pipeline.actor.human",
+      "ka": "შენ",
+      "en": "You"
+    },
+    {
+      "key": "pipeline.state.idle",
+      "ka": "მოლოდინში",
+      "en": "waiting"
+    },
+    {
+      "key": "pipeline.state.active",
+      "ka": "მიმდინარეობს",
+      "en": "in progress"
+    },
+    {
+      "key": "pipeline.state.done",
+      "ka": "შესრულდა",
+      "en": "done"
+    },
+    {
+      "key": "pipeline.state.blocked",
+      "ka": "აქ დაიბლოკა",
+      "en": "blocked here"
+    },
+    {
+      "key": "pipeline.state.skipped",
+      "ka": "არ დასჭირდა (ლიმიტის ფარგლებში)",
+      "en": "not needed (within the limit)"
+    },
+    {
+      "key": "pipeline.actor.rail",
+      "ka": "გადახდა",
+      "en": "Payment"
+    },
+    {
+      "key": "pipeline.stepOf",
+      "ka": "ნაბიჯი {n}/{total}",
+      "en": "Step {n} of {total}"
+    },
+    {
+      "key": "pipeline.actor.guard",
+      "ka": "დაცვა",
+      "en": "Protection"
+    },
+    {
+      "key": "pipeline.headline",
+      "ka": "AI გთავაზობს. კოდი ამოწმებს. შენ წყვეტ.",
+      "en": "The AI proposes. Code verifies. You decide."
+    },
+    {
+      "key": "pipeline.motto",
+      "ka": "AI გთავაზობს — კოდი წყვეტს",
+      "en": "AI proposes — code decides"
+    },
+    {
+      "key": "hm.strip",
+      "ka": "კომპანიის მდგომარეობა",
+      "en": "Company status"
+    },
+    {
+      "key": "hm.noIndustry",
+      "ka": "ინდუსტრია არ არის არჩეული",
+      "en": "No industry selected"
+    },
+    {
+      "key": "hm.agentOn",
+      "ka": "აგენტი აქტიურია",
+      "en": "Agent active"
+    },
+    {
+      "key": "hm.agentStopped",
+      "ka": "აგენტი შეჩერებულია",
+      "en": "Agent stopped"
+    },
+    {
+      "key": "hm.sources",
+      "ka": "{n} წყარო",
+      "en": "{n} sources"
+    },
+    {
+      "key": "hm.liveApis",
+      "ka": "{n}/{total} API",
+      "en": "{n}/{total} API"
+    },
+    {
+      "key": "hm.autoOn",
+      "ka": "ავტოყიდვა ჩართულია",
+      "en": "Auto-buy on"
+    },
+    {
+      "key": "hm.autoOff",
+      "ka": "ავტოყიდვა გამორთულია",
+      "en": "Auto-buy off"
+    },
+    {
+      "key": "hm.newRequest",
+      "ka": "ახალი მოთხოვნა",
+      "en": "New request"
+    },
+    {
+      "key": "hm.latest",
+      "ka": "ბოლო გადახდა",
+      "en": "Latest payment"
+    },
+    {
+      "key": "hm.inbox",
+      "ka": "შენ გელოდება",
+      "en": "Waiting for you"
+    },
+    {
+      "key": "hm.in.stopped",
+      "ka": "აგენტი შეჩერებულია — შეამოწმე დაცვა",
+      "en": "The agent is stopped — check security"
+    },
+    {
+      "key": "hm.in.approval",
+      "ka": "დაადასტურე: {title}",
+      "en": "Approve: {title}"
+    },
+    {
+      "key": "hm.in.moreApprovals",
+      "ka": "კიდევ {n} დასტური ელოდება",
+      "en": "{n} more approvals waiting"
+    },
+    {
+      "key": "hm.in.sourceError",
+      "ka": "წყარო „{name}“ არ პასუხობს",
+      "en": "Source “{name}” is not answering"
+    },
+    {
+      "key": "hm.in.candidates",
+      "ka": "{n} მოთხოვნას კანდიდატები ელოდება",
+      "en": "{n} requests have candidates to review"
+    },
+    {
+      "key": "hm.in.waiting",
+      "ka": "{n} გადახდა საერთო ლიმიტს ელოდება",
+      "en": "{n} payments wait for the overall limit"
+    },
+    {
+      "key": "hm.left",
+      "ka": "დარჩა {t}",
+      "en": "{t} left"
+    },
+    {
+      "key": "hm.expired",
+      "ka": "ვადა გავიდა",
+      "en": "expired"
+    },
+    {
+      "key": "hm.clear",
+      "ka": "ყველაფერი წესრიგშია",
+      "en": "All clear"
+    },
+    {
+      "key": "hm.clearHint",
+      "ka": "აგენტი მუშაობს. რაც შენს გადაწყვეტილებას საჭიროებს, აქ გამოჩნდება.",
+      "en": "The agent is working. Anything that needs your decision shows up here."
+    },
+    {
+      "key": "hm.limits",
+      "ka": "24-საათიანი ლიმიტები",
+      "en": "24-hour limits"
+    },
+    {
+      "key": "hm.lim.industry",
+      "ka": "ინდუსტრიის ლიმიტი",
+      "en": "Industry limit"
+    },
+    {
+      "key": "hm.lim.overall",
+      "ka": "საერთო ლიმიტი",
+      "en": "Overall limit"
+    },
+    {
+      "key": "hm.limitsNote",
+      "ka": "ლიმიტის ფარგლებში იხდის მაშინვე; ზემოთ — მხოლოდ შენი დასტურით.",
+      "en": "Within a limit it pays at once; above it, only with your approval."
+    },
+    {
+      "key": "hm.payments",
+      "ka": "გადახდები",
+      "en": "Payments"
+    },
+    {
+      "key": "hm.numbers",
+      "ka": "მაჩვენებლები",
+      "en": "At a glance"
+    },
+    {
+      "key": "hm.n.open",
+      "ka": "ღია მოთხოვნა",
+      "en": "open requests"
+    },
+    {
+      "key": "hm.n.ready",
+      "ka": "კანდიდატი მზადაა",
+      "en": "candidates ready"
+    },
+    {
+      "key": "hm.n.paid",
+      "ka": "გადახდილი · 24სთ",
+      "en": "paid · 24 h"
+    },
+    {
+      "key": "hm.n.stopped",
+      "ka": "შეჩერებული · 24სთ",
+      "en": "stopped · 24 h"
+    },
+    {
+      "key": "hm.recent",
+      "ka": "ბოლო მოვლენები",
+      "en": "Latest events"
+    },
+    {
+      "key": "hm.journal",
+      "ka": "ჟურნალი",
+      "en": "Journal"
+    },
+    {
+      "key": "hm.noEvents",
+      "ka": "ჯერ არაფერი მომხდარა — შექმენი პირველი მოთხოვნა.",
+      "en": "Nothing yet — create your first request."
+    },
+    {
+      "key": "hm.ago.now",
+      "ka": "ახლახან",
+      "en": "just now"
+    },
+    {
+      "key": "hm.ago.min",
+      "ka": "{n} წთ წინ",
+      "en": "{n} min ago"
+    },
+    {
+      "key": "hm.ago.hour",
+      "ka": "{n} სთ წინ",
+      "en": "{n} h ago"
+    },
+    {
+      "key": "hm.error",
+      "ka": "მთავარი გვერდის ჩატვირთვა ვერ მოხერხდა. ცდა თავიდან რამდენიმე წამში.",
+      "en": "The home screen could not load. Retrying in a few seconds."
+    }
+  ]
+}

@@ -41,3 +41,8 @@ OWASP ASVS 5.0 V6–V7, NIST SP 800-63B. Supersedes the ACCESS_CODE-only login o
 **Consequences.** No passwords or tokens in the browser's JS; a stolen password alone is not enough once 2FA
 is on; sensitive changes need a fresh second factor. Code: `control_plane/auth/`, `control_plane/api/auth.py`,
 `control_plane/security.py`; migration `0009`; tests: `tests/test_auth.py`.
+
+**Amendment (2026-12-06): closing the browser signs out.** The session cookie has no `Max-Age`/`Expires`, so
+the browser drops it when it closes, as on bank sites. Opening the site again shows the sign-in page. The
+server limits are unchanged: 30 min idle, 12 h absolute. A browser set to "continue where you left off" may
+keep session cookies; the 30-minute idle limit still ends the session on the server.

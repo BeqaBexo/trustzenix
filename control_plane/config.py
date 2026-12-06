@@ -24,6 +24,7 @@ class Settings(BaseSettings):
 
     # Mode
     demo_mode: bool = True
+    demo_sample_activity: bool = True  # fill a new demo company with sample requests/payments (ADR-0032)
     payment_provider: Literal["mock", "tbc"] = "mock"
     tbc_agent_mode: Literal["recurring", "redirect"] = "recurring"
     approval_channel: Literal["web", "telegram", "sms", "ciba_mock"] = "web"

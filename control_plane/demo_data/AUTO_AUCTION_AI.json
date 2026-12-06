@@ -1,0 +1,222 @@
+{
+  "_doc": "Sample activity of a visitor's Auto Import demo company (ADR-0032). Each request goes through the real services: journal → agent search over the auction feeds → Guard → the mock bank. Limits are in USD and turned into the company's currency at fill time with the same rate the Guard uses, so 0 / 110 / 120 / 313 come out at any USD rate.",
+  "limits_usd": {
+    "industry_24h_limit": 18000,
+    "global_24h_limit": 45000
+  },
+  "agent": {
+    "auto_buy_enabled": false,
+    "approval_timeout_min": 60
+  },
+  "mandate": {
+    "source_text": "Buy auction cars for resale: up to 300 000 GEL a month, at most 80 000 GEL per car; anything above 40 000 GEL needs my approval.",
+    "limits": {
+      "monthly_cap": "300000.00",
+      "per_order_cap": "80000.00",
+      "approval_threshold": "40000.00"
+    },
+    "valid_days": 90
+  },
+  "recipients": [
+    {
+      "event": "approval_needed",
+      "channel": "sms",
+      "address": "+995555000101",
+      "label": "Fleet manager"
+    },
+    {
+      "event": "approval_needed",
+      "channel": "email",
+      "address": "fleet@demo.trustzenix.invalid",
+      "label": "Fleet manager"
+    },
+    {
+      "event": "payment_captured",
+      "channel": "email",
+      "address": "accounting@demo.trustzenix.invalid",
+      "label": "Accounting"
+    },
+    {
+      "event": "candidates_ready",
+      "channel": "email",
+      "address": "buyer@demo.trustzenix.invalid",
+      "label": "Buyer"
+    }
+  ],
+  "requests": [
+    {
+      "fields": {
+        "title": "Camry 2019 · clean title",
+        "priority": "1",
+        "make": "Toyota",
+        "models": [
+          "Camry"
+        ],
+        "market": [
+          "US_COPART"
+        ],
+        "year": {
+          "from": 2019,
+          "to": 2019
+        },
+        "budget_basis": "BID",
+        "budget": {
+          "to": "12000"
+        },
+        "currency": "USD",
+        "run_condition": {
+          "RUN_AND_DRIVE": "must"
+        },
+        "title_types": {
+          "CLEAN": "must"
+        },
+        "quantity": 1,
+        "purchase_mode": "SHOW_ME"
+      },
+      "buy": "COPART-48152"
+    },
+    {
+      "fields": {
+        "title": "Elantra · taxi fleet",
+        "priority": "2",
+        "make": "Hyundai",
+        "models": [
+          "Elantra"
+        ],
+        "market": [
+          "US_COPART"
+        ],
+        "year": {
+          "from": 2018,
+          "to": 2020
+        },
+        "budget_basis": "BID",
+        "budget": {
+          "to": "7000"
+        },
+        "currency": "USD",
+        "run_condition": {
+          "RUN_AND_DRIVE": "must"
+        },
+        "quantity": 1,
+        "purchase_mode": "SHOW_ME"
+      },
+      "buy": "COPART-50211",
+      "then": "refund"
+    },
+    {
+      "fields": {
+        "title": "BMW X5 2022 · for a client",
+        "priority": "1",
+        "make": "BMW",
+        "models": [
+          "X5"
+        ],
+        "market": [
+          "US_COPART"
+        ],
+        "year": {
+          "from": 2021,
+          "to": 2023
+        },
+        "budget_basis": "BID",
+        "budget": {
+          "to": "26000"
+        },
+        "currency": "USD",
+        "run_condition": {
+          "RUN_AND_DRIVE": "must"
+        },
+        "quantity": 1,
+        "purchase_mode": "SHOW_ME"
+      },
+      "buy": "COPART-50210"
+    },
+    {
+      "fields": {
+        "title": "Camry 2017 · China",
+        "priority": "3",
+        "make": "Toyota",
+        "models": [
+          "Camry"
+        ],
+        "market": [
+          "CHINA_MARKET"
+        ],
+        "year": {
+          "from": 2016,
+          "to": 2018
+        },
+        "budget_basis": "BID",
+        "budget": {
+          "to": "8000"
+        },
+        "currency": "USD",
+        "run_condition": {
+          "RUN_AND_DRIVE": "must"
+        },
+        "quantity": 1,
+        "purchase_mode": "SHOW_ME"
+      },
+      "buy": "CN-77013",
+      "then": "reject"
+    },
+    {
+      "fields": {
+        "title": "Camry 2020 · China",
+        "priority": "2",
+        "make": "Toyota",
+        "models": [
+          "Camry"
+        ],
+        "market": [
+          "CHINA_MARKET"
+        ],
+        "year": {
+          "from": 2020,
+          "to": 2021
+        },
+        "budget_basis": "BID",
+        "budget": {
+          "to": "12000"
+        },
+        "currency": "USD",
+        "run_condition": {
+          "RUN_AND_DRIVE": "must"
+        },
+        "quantity": 1,
+        "purchase_mode": "SHOW_ME"
+      },
+      "buy": "CN-77012"
+    },
+    {
+      "fields": {
+        "title": "RAV4 Hybrid · watching",
+        "priority": "3",
+        "make": "Toyota",
+        "models": [
+          "RAV4"
+        ],
+        "market": [
+          "US_COPART",
+          "CHINA_MARKET"
+        ],
+        "year": {
+          "from": 2021,
+          "to": 2024
+        },
+        "budget_basis": "BID",
+        "budget": {
+          "to": "30000"
+        },
+        "currency": "USD",
+        "run_condition": {
+          "RUN_AND_DRIVE": "must"
+        },
+        "quantity": 1,
+        "purchase_mode": "SHOW_ME"
+      }
+    }
+  ],
+  "watch_days": 14
+}

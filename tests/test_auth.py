@@ -76,6 +76,9 @@ async def test_password_is_only_the_first_step(browser: httpx.AsyncClient, secre
     ok = await _password(browser)
     assert ok.json()["next"] == "mfa"
     assert "httponly" in ok.headers["set-cookie"].lower()
+    cookie = ok.headers["set-cookie"].lower()
+    assert "max-age" not in cookie  # closing the browser signs out
+    assert "expires" not in cookie
     assert (await browser.get("/mandates/active")).status_code == 401  # a password alone opens nothing
     assert (await browser.post("/auth/login/mfa", json={"code": "000000"})).status_code == 401
     assert (await browser.post("/auth/login/mfa", json={"code": "999999"})).status_code == 401  # not demo

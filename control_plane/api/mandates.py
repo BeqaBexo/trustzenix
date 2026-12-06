@@ -10,7 +10,7 @@ from control_plane.api.schemas import CreateMandate, ParseMandate, Revoke
 from control_plane.api.views import budget
 from control_plane.context import get_context
 from control_plane.errors import AppError, not_found
-from control_plane.mandates import parser
+from control_plane.mandates import cards, parser
 from control_plane.mandates import service as mandates
 from control_plane.mandates.schema import MandateTerms
 from control_plane.models import Mandate, MerchantCatalog, Offer
@@ -67,8 +67,38 @@ async def refresh_binding(pk: int) -> dict:
         m = await s.get(Mandate, pk)
         if m is None:
             raise not_found("mandate")
+        before = await mandates.active(s)
+        old_pk = before.pk if before is not None else None
         await mandates.finalize_binding(ctx, s, m)
-        return {"mandate": mandates.summary(m)}
+        view = mandates.summary(m)
+    await cards.forget_old_card(ctx, old_pk, pk)  # after commit: the bank is never called inside a txn
+    return {"mandate": view}
+
+
+def _needs_second_factor(who: Principal) -> None:
+    """Changing a payment card is a sensitive change: 2FA set up (outside demo) and confirmed just now."""
+    if who.kind == "session" and not who.has_totp and not get_context().settings.demo_mode:
+        raise AppError(403, "mfa_required", "turn on two-factor authentication before linking a card")
+    ensure_step_up(who)
+
+
+@router.post("/card/change")
+async def change_card(who: Principal = CurrentPrincipal) -> dict:
+    """Bind another TBC card: the same rules signed again; the old card works until the new one is in."""
+    _needs_second_factor(who)
+    return {"approval_url": await cards.change_tbc_card(get_context())}
+
+
+@router.post("/card/flitt")
+async def bind_flitt_card(who: Principal = CurrentPrincipal) -> dict:
+    _needs_second_factor(who)
+    return {"approval_url": await cards.start_flitt_binding(get_context())}
+
+
+@router.post("/card/flitt/refresh")
+async def refresh_flitt_card() -> dict:
+    """Called on return from Flitt's page; reads Flitt's own status (never trusts the redirect)."""
+    return {"state": await cards.finish_flitt_binding(get_context())}
 
 
 @router.get("/active")

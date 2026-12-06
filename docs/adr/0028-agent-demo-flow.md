@@ -77,9 +77,9 @@ This product already follows that pattern (spec §10, ADR-0023/0024/0025). The w
     `/api/capture/order_id/`, `/api/reverse/order_id/`, `/api/status/order_id/`; SHA-1 signature). `FLITT_MODE`
     = `mock` (the contract double `mock_tbc/flitt.py` with Flitt's published test merchant) | `live`
     (`FLITT_MERCHANT_ID` / `FLITT_PAYMENT_KEY` from `.env`; missing → the rail is not offered) | `off`.
-  - Solana stays on its own escrow flow (ADR-0016) for the old cart path. It is not a card rail and is not
-    offered to the Guard until it has hold/capture/refund semantics there — shown honestly in the UI.
-- The company's rail is data: agent setting `payment_rail` (TBC | FLITT), chosen in Settings → Automation.
+  - Solana: since ADR-0030 also a Guard rail (USDC hold → settle / release on the custodial escrow; no
+    refund after settle). The old cart path keeps its own escrow flow (ADR-0016).
+- The company's rail is data: agent setting `payment_rail` (TBC | FLITT | SOLANA), chosen in Settings → Automation.
   `guard/rails.py` picks the provider and the saved card token (mandate card; on a contract double, a demo
   company uses the double's test card from `platform_settings`). A rail that is not configured is never used.
 - **110 = amount block** (agent setting `hold_on_approval`, default on): the amount is pre-authorised on the
@@ -110,6 +110,12 @@ This product already follows that pattern (spec §10, ADR-0023/0024/0025). The w
 - The UI page "Agent at work" shows four lanes with a live timeline: upload → search (sources, counts) →
   analysis (score, BUY/WAIT/SKIP, why) → decision → payment path (0 / 110 hold + SMS / 120 / 313 / refund) →
   result. Each step links to the journal request, the transaction and the sent SMS (delivery log / Mailpit).
+- As built (2026-12-06): `GET /story` + `POST /story/start` on `/story`, per company. Each story is the
+  `platform_settings` row `story.<PROFILE>` (settings, request, lines, steps); request dates are `dates`
+  {field: days from today} (older rows: `need_by_days`). Stories exist for FASHION_DISCOUNT and
+  IMPORT_LANDED_COST (three lines: 0 / 110 / 120, reject → 313, the waiting one pays) and AUTO_AUCTION_AI
+  (one car per request, so one path: 110 hold → a person approves → captured; migration 0039). The limits
+  leave room for a USD/GEL rate between about 2.5 and 2.9.
 
 ## Consequences
 - With `LLM_PROVIDER=anthropic` and a key in `.env`, the analysis is Claude's. Without them it is rule-based

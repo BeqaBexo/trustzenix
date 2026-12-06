@@ -43,6 +43,7 @@ async def bootstrap(ctx: AppContext) -> None:
     async with db.session_scope() as s:
         fee_payer = await keys.ensure(s, rail.vault, "fee_payer")
         await keys.ensure(s, rail.vault, "escrow")
+        await keys.ensure(s, rail.vault, "payee")  # the Guard's demo payee wallet (ADR-0030)
         faucet = (
             await keys.ensure(s, rail.vault, "faucet") if isinstance(rail.client, LocalnetClient) else None
         )

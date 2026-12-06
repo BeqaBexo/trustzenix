@@ -54,6 +54,7 @@ class PaymentTransaction(SQLModel, table=True):
     created_by: str | None = None
     idempotency_key: str
     checks_json: list = _jsonb(list)
+    rail_json: dict = _jsonb(dict)  # what a non-card rail needs later (Solana: order, buyer, payee, USDC)
     created_at: datetime = _created()
     updated_at: datetime = _created()
 

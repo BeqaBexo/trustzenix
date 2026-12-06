@@ -13,6 +13,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
+from solders.keypair import Keypair
 from solders.pubkey import Pubkey
 from sqlalchemy import text
 from sqlmodel import col, select
@@ -38,6 +39,17 @@ class RailHalted(Exception):
     pass
 
 
+@dataclass(frozen=True)
+class Spend:
+    """Whose USDC a hold moves: the method's mode and token account, and the key that signs for it."""
+
+    mode: str  # delegate | managed
+    ata: str
+    agent: str | None
+    buyer: Pubkey
+    authority: Keypair
+
+
 async def is_halted(rail_name: str = "solana") -> bool:
     async with db.session_scope() as s:
         row = await s.get(RailState, rail_name)
@@ -61,7 +73,7 @@ class SolanaProvider:
     async def hold(self, payment_id: str) -> RailResult:
         if await is_halted():
             return RailResult("Failed", reason="rail_halted")
-        rail, mint = self.rail, self.rail.mint
+        rail = self.rail
         async with db.session_scope() as s:
             p = await s.get(Payment, payment_id)
             assert p is not None
@@ -97,19 +109,29 @@ class SolanaProvider:
                 "method": method.id,
                 "mode": method.mode,
             }
-            mode, ata_s, agent_s = method.mode, method.sol_ata, method.agent_pubkey
-        problem = await self._spendable(ata_s, amount, mode, agent_s)
+            spend = Spend(method.mode, method.sol_ata, method.agent_pubkey, buyer, authority)
+        return await self.send_hold(payment_id, spend, fee_payer, escrow, amount)
+
+    async def send_hold(
+        self, order_id: str, spend: Spend, fee_payer, escrow: Pubkey, amount: int
+    ) -> RailResult:
+        """buyer → escrow for `order_id` (idempotent per order: a confirmed hold is never sent again)."""
+        mint = self.rail.mint
+        problem = await self._spendable(spend.ata, amount, spend.mode, spend.agent)
         if problem:
             return RailResult("Failed", reason=problem)
-        memo = f"tzx:v1:hold:{payment_id}"
+        memo = f"tzx:v1:hold:{order_id}"
+        authority = spend.authority
 
         def make(blockhash, last_valid):
-            ixs = txb.hold_instructions(fee_payer.pubkey(), buyer, authority.pubkey(), escrow, mint, amount)
+            ixs = txb.hold_instructions(
+                fee_payer.pubkey(), spend.buyer, authority.pubkey(), escrow, mint, amount
+            )
             signers = [fee_payer] if authority.pubkey() == fee_payer.pubkey() else [fee_payer, authority]
             return txb.build(fee_payer.pubkey(), ixs, blockhash, last_valid, memo), signers
 
-        expect = verify.Expect(str(mint), memo, {ata_s: -amount, str(txb.ata(escrow, mint)): amount})
-        outcome = await ledger.run(rail.client, payment_id, "hold", make, expect, amount=amount)
+        expect = verify.Expect(str(mint), memo, {spend.ata: -amount, str(txb.ata(escrow, mint)): amount})
+        outcome = await ledger.run(self.rail.client, order_id, "hold", make, expect, amount=amount)
         return self._map(outcome, "WaitingConfirm")
 
     async def _spendable(self, ata_s: str, amount: int, mode: str, agent_s: str | None) -> str | None:
@@ -124,13 +146,19 @@ class SolanaProvider:
     # ── settle / release ──────────────────────────────────────────────────────────────────────────────
     async def settle(self, payment_id: str, delivered: int) -> RailResult:
         """escrow → merchant (delivered) + escrow → buyer (rest) in ONE transaction; 0 = release."""
-        rail, mint = self.rail, self.rail.mint
         async with db.session_scope() as s:
             p = await s.get(Payment, payment_id)
             assert p is not None
             assert p.raw_last_json
             info = dict(p.raw_last_json)
-            held = await self.held_base(s, payment_id)
+        return await self.send_settle(payment_id, info["merchant"], info["buyer"], delivered)
+
+    async def send_settle(self, order_id: str, merchant_s: str, buyer_s: str, delivered: int) -> RailResult:
+        """escrow → merchant (delivered) + escrow → buyer (the rest) for `order_id`; 0 = release."""
+        payment_id = order_id
+        rail, mint = self.rail, self.rail.mint
+        async with db.session_scope() as s:
+            held = await self.held_base(s, order_id)
             fee_payer = await keys.load(s, rail.vault, "fee_payer")
             escrow_kp = await keys.load(s, rail.vault, "escrow")
         if held is None:
@@ -141,8 +169,8 @@ class SolanaProvider:
         assert delivered + refund == held  # invariant (spec §4.2): otherwise nothing is sent
         escrow, merchant, buyer = (
             escrow_kp.pubkey(),
-            Pubkey.from_string(info["merchant"]),
-            Pubkey.from_string(info["buyer"]),
+            Pubkey.from_string(merchant_s),
+            Pubkey.from_string(buyer_s),
         )
         kind = "refund" if delivered == 0 else "settle"
         memo = f"tzx:v1:{kind}:{payment_id}"

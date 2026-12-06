@@ -38,7 +38,7 @@ import { CompanyPath } from '../core/company';
     }
 
     @if (s(); as st) {
-      <div class="grid gap-5 lg:grid-cols-2">
+      <div class="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
         <!-- Bank card -->
         <section class="panel flex flex-col" aria-labelledby="card-h">
           <div class="panel-h">
@@ -54,11 +54,47 @@ import { CompanyPath } from '../core/company';
               </p>
             </div>
             <p class="text-[13.5px] leading-relaxed text-muted">{{ 'pay.tbcSub' | t }}</p>
-            @if (st.preferred_rail !== 'tbc') {
-              <button type="button" class="btn-ghost mt-auto" [disabled]="busy()" (click)="prefer('tbc')">{{ 'pay.makePreferred' | t }}</button>
-            }
+            <div class="mt-auto flex flex-wrap gap-2">
+              @if (st.card?.bound) {
+                <button type="button" class="btn-ghost" [disabled]="busy()" (click)="changeCard()"><tt-icon name="refresh" [size]="16" />{{ 'pay.changeCard' | t }}</button>
+              } @else {
+                <a class="btn-ghost" [routerLink]="'/settings/limits' | cpath">{{ 'pay.bindCard' | t }}</a>
+              }
+              @if (st.preferred_rail !== 'tbc') {
+                <button type="button" class="btn-ghost" [disabled]="busy()" (click)="prefer('tbc')">{{ 'pay.makePreferred' | t }}</button>
+              }
+            </div>
           </div>
         </section>
+
+        @if (st.flitt; as fl) {
+          <!-- Flitt card (ADR-0031) -->
+          <section class="panel flex flex-col" aria-labelledby="flitt-h">
+            <div class="panel-h">
+              <h2 id="flitt-h"><tt-icon name="card" [size]="17" />{{ 'pay.rail.flitt' | t }}</h2>
+              @if (fl.simulated) { <span class="badge">{{ 'pay.flittTest' | t }}</span> }
+            </div>
+            <div class="panel-b flex flex-1 flex-col gap-4">
+              <div class="rounded-[20px] bg-paper px-5 py-4 ring-1 ring-line">
+                <p class="text-[12px] text-muted">Flitt</p>
+                <p class="mt-3 font-mono text-[22px] tracking-[0.18em]">{{ fl.mask ?? '•••• ····' }}</p>
+                <p class="mt-2 flex items-center gap-1.5 text-[12.5px]" [class]="fl.bound ? 'text-ok' : 'text-muted'">
+                  <tt-icon [name]="fl.bound ? 'check' : 'alert'" [size]="14" />{{ (fl.bound ? 'pay.bound' : 'pay.notBound') | t }}
+                </p>
+              </div>
+              <p class="text-[13.5px] leading-relaxed text-muted">{{ 'pay.flittSub' | t }}</p>
+              <div class="mt-auto flex flex-wrap gap-2">
+                @if (fl.can_bind) {
+                  <button type="button" class="btn-ghost" [disabled]="busy()" (click)="bindFlitt()">
+                    <tt-icon [name]="fl.bound ? 'refresh' : 'card'" [size]="16" />{{ (fl.bound ? 'pay.changeCard' : 'pay.bindCard') | t }}
+                  </button>
+                } @else {
+                  <p class="text-[12.5px] text-muted">{{ 'pay.flittNeedsRules' | t }}</p>
+                }
+              </div>
+            </div>
+          </section>
+        }
 
         <!-- Crypto wallet -->
         <section class="panel flex flex-col" aria-labelledby="wal-h">
@@ -199,6 +235,35 @@ export class PaymentsPage implements OnInit {
 
   async ngOnInit(): Promise<void> {
     await this.reload();
+    if (new URLSearchParams(window.location.search).get('flitt') === 'back') await this.flittReturned();
+  }
+
+  /** Another TBC card: the same rules are signed again and the bank's page opens for the new card. */
+  protected async changeCard(): Promise<void> {
+    await this.act(async () => {
+      const r = await firstValueFrom(this.api.changeCard());
+      window.location.assign(r.approval_url);
+    });
+  }
+
+  protected async bindFlitt(): Promise<void> {
+    await this.act(async () => {
+      const r = await firstValueFrom(this.api.bindFlittCard());
+      window.location.assign(r.approval_url);
+    });
+  }
+
+  /** Back from Flitt's page: the server asks Flitt itself; the redirect alone proves nothing. */
+  private async flittReturned(): Promise<void> {
+    let state = '';
+    await this.act(async () => {
+      state = (await firstValueFrom(this.api.refreshFlittCard())).state;
+    });
+    history.replaceState(null, '', window.location.pathname);
+    await this.refreshKeepNotice();
+    if (state === 'bound') this.notice.set(this.i18n.t('pay.done.flitt'));
+    else if (state === 'failed') this.error.set({ status: 409, code: 'flitt_binding_failed', detail: '' });
+    else if (state === 'pending') this.notice.set(this.i18n.t('pay.flittPending'));
   }
 
   protected short(address: string): string {

@@ -734,7 +734,10 @@ def view(tx: PaymentTransaction) -> dict[str, Any]:
         "initiated_by": tx.initiated_by,
         "rail": tx.rail,
         "bank_status": tx.bank_status,
-        "refundable": tx.status == 0 and tx.bank_status == "Succeeded" and bool(tx.bank_pay_id),
+        "refundable": tx.status == 0
+        and tx.bank_status == "Succeeded"
+        and bool(tx.bank_pay_id)
+        and tx.rail != "solana",  # a settled USDC payment cannot be given back (ADR-0016 §7)
         "checks": tx.checks_json,
         "created_at": tx.created_at,
     }

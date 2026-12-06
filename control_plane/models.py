@@ -215,7 +215,9 @@ class Mandate(SQLModel, table=True):
     rec_id_enc: str | None = None
     card_mask: str | None = None
     binding_pay_id: str | None = None
-    flitt_token_enc: str | None = None  # Flitt rectoken of the same card, when bound through Flitt (ADR-0028)
+    flitt_token_enc: str | None = None  # Flitt rectoken of a card bound through Flitt (ADR-0028)
+    flitt_card_mask: str | None = None
+    flitt_binding_id: str | None = None  # the Flitt checkout order of a binding in progress (ADR-0031)
     created_at: datetime = _created()
     activated_at: datetime | None = _ts(nullable=True)
 

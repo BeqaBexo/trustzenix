@@ -110,6 +110,15 @@ async def payment_settings(who: Principal = CurrentPrincipal) -> dict:
         mandate = await mandates.active(s)
         terms = mandates.body_of(mandate).terms if mandate else None
         card = {"mask": mandate.card_mask, "bound": bool(mandate.rec_id_enc)} if mandate else None
+        flitt = None
+        if ctx.flitt is not None:
+            simulated = ctx.flitt.name == "flitt_mock"
+            flitt = {
+                "mask": mandate.flitt_card_mask if mandate else None,
+                "bound": bool(mandate and mandate.flitt_token_enc),
+                "simulated": simulated,
+                "can_bind": mandate is not None,
+            }
         state = await s.get(RailState, "solana")
         listed = await methods.listing(s, user_id) if ctx.solana else []
         spent = 0
@@ -126,6 +135,7 @@ async def payment_settings(who: Principal = CurrentPrincipal) -> dict:
     return {
         "preferred_rail": user.preferred_rail if user else "tbc",
         "card": card,
+        "flitt": flitt,
         "mandate_rails": terms.allowed_rails if terms else ["tbc"],
         "budget_usdc": f"{terms.rails.budget_usdc:.2f}" if terms and terms.rails else None,
         "spent_usdc": fmt_usdc(spent),

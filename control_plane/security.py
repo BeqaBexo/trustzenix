@@ -67,10 +67,11 @@ def cookie_name(settings: Settings) -> str:
 
 
 def set_session_cookie(response: Response, settings: Settings, token: str) -> None:
+    """A browser-session cookie (no Max-Age/Expires): closing the browser signs the person out. The server
+    still ends the session after `sessions.IDLE` idle or `sessions.ABSOLUTE` in all (ADR-0015 amendment)."""
     response.set_cookie(
         cookie_name(settings),
         token,
-        max_age=int(sessions.ABSOLUTE.total_seconds()),
         httponly=True,
         samesite="lax",
         secure=secure_cookies(settings),

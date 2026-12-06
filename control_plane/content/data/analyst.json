@@ -1,0 +1,213 @@
+{
+  "_doc": "The analyst's texts and thresholds (ADR-0028 §B). Seeded by migration 0037; edit in the database.",
+  "screen": "analyst",
+  "texts": [
+    {
+      "key": "an.title",
+      "ka": "აგენტის ანალიზი",
+      "en": "Agent's analysis"
+    },
+    {
+      "key": "an.mode.rules",
+      "ka": "წესებით შეფასება",
+      "en": "Rule-based assessment"
+    },
+    {
+      "key": "an.mode.llm",
+      "ka": "AI ანალიზი ({model})",
+      "en": "AI analysis ({model})"
+    },
+    {
+      "key": "an.rec.BUY",
+      "ka": "ყიდვა",
+      "en": "Buy"
+    },
+    {
+      "key": "an.rec.WAIT",
+      "ka": "დაველოდოთ",
+      "en": "Wait"
+    },
+    {
+      "key": "an.rec.SKIP",
+      "ka": "გამოვტოვოთ",
+      "en": "Skip"
+    },
+    {
+      "key": "an.score",
+      "ka": "ღირებულება",
+      "en": "Value"
+    },
+    {
+      "key": "an.confidence",
+      "ka": "სანდოობა",
+      "en": "Confidence"
+    },
+    {
+      "key": "an.pros",
+      "ka": "უპირატესობები",
+      "en": "Pros"
+    },
+    {
+      "key": "an.cons",
+      "ka": "ნაკლოვანებები",
+      "en": "Cons"
+    },
+    {
+      "key": "an.risks",
+      "ka": "რისკები",
+      "en": "Risks"
+    },
+    {
+      "key": "an.none",
+      "ka": "ჯერ არ შეფასებულა",
+      "en": "Not assessed yet"
+    },
+    {
+      "key": "an.note",
+      "ka": "ანალიზი რჩევაა. ყიდვაზე გადაწყვეტილებას შენი წესები და ლიმიტები იღებს.",
+      "en": "The analysis is advice. Your rules and limits decide what is bought."
+    },
+    {
+      "key": "an.sum.BUY",
+      "ka": "{title}: კარგი შეთავაზებაა, ქულა {score}/100.",
+      "en": "{title}: a good offer, score {score}/100."
+    },
+    {
+      "key": "an.sum.WAIT",
+      "ka": "{title}: შესაფერისია, მაგრამ ჯობს გადაამოწმო, ქულა {score}/100.",
+      "en": "{title}: it fits, but check it first, score {score}/100."
+    },
+    {
+      "key": "an.sum.SKIP",
+      "ka": "{title}: არ გირჩევთ, ქულა {score}/100.",
+      "en": "{title}: not recommended, score {score}/100."
+    },
+    {
+      "key": "an.pro.rating_high",
+      "ka": "მყიდველების შეფასება {rating}/5 ({reviews} შეფასება)",
+      "en": "Buyers rate it {rating}/5 ({reviews} reviews)"
+    },
+    {
+      "key": "an.pro.in_stock",
+      "ka": "მარაგშია: {stock} ცალი",
+      "en": "In stock: {stock}"
+    },
+    {
+      "key": "an.pro.discount",
+      "ka": "ფასდაკლება {discount}%",
+      "en": "{discount}% discount"
+    },
+    {
+      "key": "an.pro.warranty",
+      "ka": "გარანტია: {warranty}",
+      "en": "Warranty: {warranty}"
+    },
+    {
+      "key": "an.pro.under_limit",
+      "ka": "შენს ლიმიტზე {pct}%-ით იაფია",
+      "en": "{pct}% under your limit"
+    },
+    {
+      "key": "an.con.rating_low",
+      "ka": "დაბალი შეფასება: {rating}/5",
+      "en": "Low rating: {rating}/5"
+    },
+    {
+      "key": "an.con.no_warranty",
+      "ka": "გარანტია არ აქვს",
+      "en": "No warranty"
+    },
+    {
+      "key": "an.con.near_limit",
+      "ka": "ფასი ლიმიტთან ახლოსაა (მარჯი {pct}%)",
+      "en": "Price is close to your limit ({pct}% headroom)"
+    },
+    {
+      "key": "an.risk.stock_low",
+      "ka": "მარაგში მხოლოდ {stock} დარჩა",
+      "en": "Only {stock} left in stock"
+    },
+    {
+      "key": "an.risk.no_returns",
+      "ka": "დაბრუნება არ შეიძლება",
+      "en": "No returns"
+    },
+    {
+      "key": "an.risk.slow_shipping",
+      "ka": "მიწოდება: {shipping}",
+      "en": "Shipping: {shipping}"
+    },
+    {
+      "key": "an.risk.min_order",
+      "ka": "მინიმალური შეკვეთაა {min_order}, შენ გჭირდება {quantity}",
+      "en": "Minimum order is {min_order}, you need {quantity}"
+    },
+    {
+      "key": "an.risk.unknown",
+      "ka": "წყარო არ ადასტურებს: {fields}",
+      "en": "Not confirmed by the source: {fields}"
+    }
+  ],
+  "settings": [
+    [
+      "analyst.top_n",
+      "3",
+      "How many best candidates per line the analyst assesses."
+    ],
+    [
+      "analyst.llm_enabled",
+      "1",
+      "1 = the LLM analyses candidates when an LLM is configured; 0 = rules only."
+    ],
+    [
+      "analyst.rating_good",
+      "4.0",
+      "A rating at or above this is a pro."
+    ],
+    [
+      "analyst.rating_low",
+      "3.0",
+      "A rating below this is a con."
+    ],
+    [
+      "analyst.rating_skip",
+      "2.0",
+      "A rating below this means SKIP."
+    ],
+    [
+      "analyst.stock_low",
+      "10",
+      "Stock below this is a risk."
+    ],
+    [
+      "analyst.discount_good",
+      "10",
+      "A discount (%) at or above this is a pro."
+    ],
+    [
+      "analyst.near_limit_pct",
+      "5",
+      "Less headroom (%) under the limit than this is a con."
+    ],
+    [
+      "analyst.buy_from",
+      "75",
+      "Value score from which the rules say BUY."
+    ],
+    [
+      "analyst.skip_below",
+      "40",
+      "Value score below which the rules say SKIP."
+    ],
+    [
+      "analyst.slow_words",
+      "month,weeks",
+      "Shipping texts with these words are a risk (comma list)."
+    ],
+    [
+      "analyst.none_words",
+      "no warranty,no return",
+      "Policy texts with these words mean none (comma list)."
+    ]
+  ]
+}

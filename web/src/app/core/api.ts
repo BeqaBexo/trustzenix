@@ -292,6 +292,16 @@ export class Api {
     return this.post<{ run_id: string }>(`/repeat-orders/${id}/run`);
   }
 
+  // ── changing the card, binding a Flitt card (ADR-0031) ──
+  changeCard() {
+    return this.post<{ approval_url: string }>('/mandates/card/change');
+  }
+  bindFlittCard() {
+    return this.post<{ approval_url: string }>('/mandates/card/flitt');
+  }
+  refreshFlittCard() {
+    return this.post<{ state: 'bound' | 'failed' | 'pending' | 'none' }>('/mandates/card/flitt/refresh');
+  }
   // ── payment methods & the Solana rail (ADR-0016) ──
   paymentSettings() {
     return this.get<PaymentSettings>('/settings/payments');

@@ -1,0 +1,153 @@
+{
+ "_doc": "The demo story (ADR-0028 §E): the page's texts; each industry's story is the setting story.<PROFILE> (JSON).",
+ "screen": "story",
+ "texts": [
+  {
+   "key": "story.title",
+   "ka": "აგენტი მუშაობს — დემო ისტორია",
+   "en": "The agent at work — demo story"
+  },
+  {
+   "key": "story.lead",
+   "ka": "ერთი ღილაკი: ჟურნალში იქმნება ნიმუში მოთხოვნა, აგენტი ეძებს რეალურ კატალოგში, აანალიზებს, თავად ყიდულობს და Guard ყველა გადახდის გზას აჩვენებს. ყველაფერი ჩვეულებრივი გზით ხდება — ღილაკი მხოლოდ ლიმიტებს აყენებს და მოთხოვნას აგზავნის.",
+   "en": "One button: a sample request goes into the journal, the agent searches a real catalogue, analyses, buys by itself, and the Guard shows every payment path. Everything runs the normal way — the button only sets the limits and submits the request."
+  },
+  {
+   "key": "story.start",
+   "ka": "ისტორიის დაწყება",
+   "en": "Start the story"
+  },
+  {
+   "key": "story.starting",
+   "ka": "იწყება…",
+   "en": "Starting…"
+  },
+  {
+   "key": "story.again",
+   "ka": "კიდევ ერთხელ",
+   "en": "Run again"
+  },
+  {
+   "key": "story.notDemo",
+   "ka": "ისტორია მხოლოდ დემო კომპანიაში ეშვება.",
+   "en": "The story runs only in a demo company."
+  },
+  {
+   "key": "story.none",
+   "ka": "ამ ინდუსტრიისთვის ისტორია ჯერ არ არის.",
+   "en": "There is no story for this industry yet."
+  },
+  {
+   "key": "story.fresh",
+   "ka": "საუკეთესოა ახალ დემოზე: 24 საათის წინანდელი ხარჯები ლიმიტებში ითვლება.",
+   "en": "Best on a fresh demo: spending of the last 24 hours counts in the limits."
+  },
+  {
+   "key": "story.open",
+   "ka": "ჟურნალში გახსნა",
+   "en": "Open in the journal"
+  },
+  {
+   "key": "story.lines",
+   "ka": "სტრიქონები და გადახდები",
+   "en": "Lines and payments"
+  },
+  {
+   "key": "story.timeline",
+   "ka": "რა მოხდა",
+   "en": "What happened"
+  },
+  {
+   "key": "story.waiting",
+   "ka": "ელოდება აგენტს…",
+   "en": "Waiting for the agent…"
+  },
+  {
+   "key": "story.tx",
+   "ka": "გადახდა",
+   "en": "Payment"
+  },
+  {
+   "key": "story.step.upload",
+   "ka": "ჟურნალი აიტვირთა და გაიგზავნა",
+   "en": "The journal is uploaded and submitted"
+  },
+  {
+   "key": "story.step.search",
+   "ka": "აგენტი ეძებს კატალოგში (DummyJSON)",
+   "en": "The agent searches the catalogue (DummyJSON)"
+  },
+  {
+   "key": "story.step.analysis",
+   "ka": "ანალიზი: ქულა, ყიდვა / ლოდინი / გამოტოვება და რატომ",
+   "en": "Analysis: score, buy / wait / skip and why"
+  },
+  {
+   "key": "story.step.paid",
+   "ka": "სტრიქონი 1 ლიმიტშია — გადახდილია ავტომატურად (0)",
+   "en": "Line 1 is within limits — paid automatically (0)"
+  },
+  {
+   "key": "story.step.hold",
+   "ka": "სტრიქონი 2 ინდუსტრიის ლიმიტს აჭარბებს — თანხა დაიბლოკა, წავიდა SMS / ელფოსტა (110)",
+   "en": "Line 2 is above the industry limit — amount held, SMS / e-mail sent (110)"
+  },
+  {
+   "key": "story.step.wait",
+   "ka": "სტრიქონი 3 საერთო ლიმიტს აჭარბებს — ელოდება (120)",
+   "en": "Line 3 is above the overall limit — waiting (120)"
+  },
+  {
+   "key": "story.step.reject",
+   "ka": "შენ უარყოფ 110-ს — შესყიდვა გაუქმდა (313)",
+   "en": "You reject the 110 — the purchase is cancelled (313)"
+  },
+  {
+   "key": "story.step.released",
+   "ka": "დაბლოკილი თანხა გათავისუფლდა",
+   "en": "The held amount is released"
+  },
+  {
+   "key": "story.step.waited_paid",
+   "ka": "ლიმიტში ადგილი გაჩნდა — სტრიქონი 3 თავად გადაიხადა",
+   "en": "Room in the limit — line 3 paid by itself"
+  },
+  {
+   "key": "story.step.refund",
+   "ka": "გადახდილზე „დაბრუნება“ — თანხა ბარათზე ბრუნდება",
+   "en": "“Refund” on a paid one — the money goes back to the card"
+  },
+  {
+   "key": "story.err",
+   "ka": "ისტორია ვერ დაიწყო. ფული არ გადაადგილებულა.",
+   "en": "The story could not start. No money moved."
+  },
+  {
+   "key": "story.step.hold_one",
+   "ka": "ავტომობილი ინდუსტრიის ლიმიტს აჭარბებს — თანხა დაიბლოკა, წავიდა SMS / ელფოსტა (110)",
+   "en": "The car is above the industry limit — amount held, SMS / e-mail sent (110)"
+  },
+  {
+   "key": "story.step.approved",
+   "ka": "შენ ადასტურებ 110-ს — დაბლოკილი თანხა ჩამოიჭრა, გადახდილია (0)",
+   "en": "You approve the 110 — the held amount is captured, paid (0)"
+  }
+ ],
+ "settings": [
+  [
+   "story.FASHION_DISCOUNT",
+   "{\"need_by_days\": 30, \"request\": {\"title\": \"Demo story — spring sneakers\", \"purchase_mode\": \"AUTO_BUY\"}, \"industry\": {\"industry_24h_limit\": 250000, \"max_order_amount\": 250000}, \"agent\": {\"auto_buy_enabled\": true, \"auto_buy_max_amount\": 400000, \"global_24h_limit\": 380000, \"hold_on_approval\": true}, \"lines\": [{\"name\": \"Nike Baseball Cleats\", \"brand\": {\"Nike\": \"must\"}, \"category\": \"FOOTWEAR\", \"size_run\": \"41:1, 42:1, 43:1\", \"condition\": \"NEW_ORIGINAL\", \"max_unit_price\": \"250\"}, {\"name\": \"Puma Future Rider\", \"brand\": {\"Puma\": \"must\"}, \"category\": \"FOOTWEAR\", \"size_run\": \"40:2, 41:2, 42:2, 43:2, 44:2\", \"condition\": \"NEW_ORIGINAL\", \"max_unit_price\": \"300\"}, {\"name\": \"Off White sneakers\", \"brand\": {\"Off White\": \"must\"}, \"category\": \"FOOTWEAR\", \"size_run\": \"41:1, 42:2, 43:2\", \"condition\": \"NEW_ORIGINAL\", \"max_unit_price\": \"310\"}], \"steps\": [\"upload\", \"search\", \"analysis\", \"paid\", \"hold\", \"wait\", \"reject\", \"released\", \"waited_paid\", \"refund\"]}",
+   "Demo story of the fashion industry: settings, sample request, steps (ADR-0028 §E)."
+  ],
+  [
+   "story.IMPORT_LANDED_COST",
+   "{\"need_by_days\": 30, \"request\": {\"title\": \"Demo story — electronics restock\", \"purchase_mode\": \"AUTO_BUY\"}, \"industry\": {\"industry_24h_limit\": 500000, \"max_budget_per_sku\": 600000}, \"agent\": {\"auto_buy_enabled\": true, \"auto_buy_max_amount\": 600000, \"global_24h_limit\": 760000, \"hold_on_approval\": true}, \"lines\": [{\"name\": \"Apple Airpods\", \"brand\": {\"Apple\": \"must\"}, \"quantity\": \"4\", \"unit\": \"PCS\", \"quality_grade\": {\"NEW\": \"must\"}, \"max_unit_price\": \"400\", \"currency\": \"GEL\"}, {\"name\": \"iPhone X\", \"brand\": {\"Apple\": \"must\"}, \"quantity\": \"2\", \"unit\": \"PCS\", \"quality_grade\": {\"NEW\": \"must\"}, \"max_unit_price\": \"2700\", \"currency\": \"GEL\"}, {\"name\": \"Apple Watch Series 4\", \"brand\": {\"Apple\": \"must\"}, \"quantity\": \"3\", \"unit\": \"PCS\", \"quality_grade\": {\"NEW\": \"must\"}, \"max_unit_price\": \"1100\", \"currency\": \"GEL\"}], \"steps\": [\"upload\", \"search\", \"analysis\", \"paid\", \"hold\", \"wait\", \"reject\", \"released\", \"waited_paid\", \"refund\"]}",
+   "Demo story of the import industry: settings, sample request, steps (ADR-0028 §E)."
+  ],
+  [
+   "story.AUTO_AUCTION_AI",
+   "{\"dates\": {\"watch_until\": 14}, \"request\": {\"title\": \"Demo story — Dodge Hornet\", \"purchase_mode\": \"AUTO_BUY\", \"make\": \"Dodge\", \"market\": [\"US_DEALER\"], \"year\": {\"from\": 2023, \"to\": 2025}, \"odometer_max_km\": \"30000\", \"budget_basis\": \"BID\", \"budget\": {\"to\": \"26000\"}, \"currency\": \"USD\", \"run_condition\": {\"RUN_AND_DRIVE\": \"must\"}, \"title_types\": {\"CLEAN\": \"must\"}, \"quantity\": 1}, \"industry\": {\"industry_24h_limit\": 5000000}, \"agent\": {\"auto_buy_enabled\": true, \"auto_buy_max_amount\": 10000000, \"global_24h_limit\": 12000000, \"hold_on_approval\": true}, \"steps\": [\"upload\", \"search\", \"analysis\", \"hold_one\", \"approved\", \"refund\"]}",
+   "Demo story of the auto industry: one car, 110 hold and approval (ADR-0028 §E)."
+  ]
+ ]
+}

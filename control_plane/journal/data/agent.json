@@ -1,0 +1,673 @@
+{
+  "adapters": [
+    {
+      "code": "copart",
+      "profile_code": "AUTO_AUCTION_AI",
+      "name_ka": "Copart (აშშ აუქციონი)",
+      "name_en": "Copart (US auction)",
+      "kind": "api",
+      "base_url": "https://www.copart.com",
+      "auth": "api_key",
+      "provider": null
+    },
+    {
+      "code": "china_market",
+      "profile_code": "AUTO_AUCTION_AI",
+      "name_ka": "ჩინეთის ავტობაზარი",
+      "name_en": "China car market",
+      "kind": "feed",
+      "base_url": "https://example.cn/cars",
+      "auth": "api_key",
+      "provider": null
+    },
+    {
+      "code": "supplier_a",
+      "profile_code": "FASHION_DISCOUNT",
+      "name_ka": "მომწოდებელი A",
+      "name_en": "Supplier A",
+      "kind": "feed",
+      "base_url": "https://supplier-a.example",
+      "auth": "api_key",
+      "provider": null
+    },
+    {
+      "code": "supplier_b",
+      "profile_code": "FASHION_DISCOUNT",
+      "name_ka": "მომწოდებელი B",
+      "name_en": "Supplier B",
+      "kind": "feed",
+      "base_url": "https://supplier-b.example",
+      "auth": "api_key",
+      "provider": null
+    },
+    {
+      "code": "region_eu",
+      "profile_code": "IMPORT_LANDED_COST",
+      "name_ka": "ევროპის მომწოდებლები",
+      "name_en": "European suppliers",
+      "kind": "api",
+      "base_url": "https://eu.example",
+      "auth": "api_key",
+      "provider": null
+    },
+    {
+      "code": "region_us",
+      "profile_code": "IMPORT_LANDED_COST",
+      "name_ka": "ამერიკის მომწოდებლები",
+      "name_en": "US suppliers",
+      "kind": "api",
+      "base_url": "https://us.example",
+      "auth": "api_key",
+      "provider": null
+    },
+    {
+      "code": "region_cn",
+      "profile_code": "IMPORT_LANDED_COST",
+      "name_ka": "ჩინეთის მომწოდებლები",
+      "name_en": "Chinese suppliers",
+      "kind": "api",
+      "base_url": "https://cn.example",
+      "auth": "api_key",
+      "provider": null
+    },
+    {
+      "code": "exchange",
+      "profile_code": "CRYPTO_DIP_REVERSAL",
+      "name_ka": "კრიპტობირჟა (დემო)",
+      "name_en": "Crypto exchange (demo)",
+      "kind": "api",
+      "base_url": "https://exchange.example",
+      "auth": "api_key",
+      "provider": null
+    },
+    {
+      "code": "shopify_store",
+      "profile_code": "FASHION_DISCOUNT",
+      "name_ka": "Shopify მაღაზია",
+      "name_en": "Shopify store",
+      "kind": "api",
+      "base_url": "https://mock.shop",
+      "auth": "optional_key",
+      "provider": "shopify_storefront",
+      "config": {
+        "compare_currency": "GEL"
+      }
+    },
+    {
+      "code": "ebay_market",
+      "profile_code": "IMPORT_LANDED_COST",
+      "name_ka": "eBay (აშშ / ევროპა)",
+      "name_en": "eBay (US / Europe)",
+      "kind": "api",
+      "base_url": "https://api.ebay.com",
+      "auth": "oauth",
+      "provider": "ebay_browse",
+      "config": {
+        "compare_currency": "GEL"
+      }
+    },
+    {
+      "code": "binance_spot",
+      "profile_code": "CRYPTO_DIP_REVERSAL",
+      "name_ka": "Binance (ბაზრის ფასი)",
+      "name_en": "Binance (market price)",
+      "kind": "api",
+      "base_url": "https://testnet.binance.vision",
+      "auth": "none",
+      "provider": "binance_spot",
+      "config": {
+        "compare_currency": "USD"
+      }
+    },
+    {
+      "code": "coingecko",
+      "profile_code": "CRYPTO_DIP_REVERSAL",
+      "name_ka": "CoinGecko (ფასი)",
+      "name_en": "CoinGecko (price)",
+      "kind": "api",
+      "base_url": "https://api.coingecko.com",
+      "auth": "optional_key",
+      "provider": "coingecko",
+      "config": {
+        "compare_currency": "USD"
+      }
+    },
+    {
+      "code": "autodev",
+      "profile_code": "AUTO_AUCTION_AI",
+      "name_ka": "auto.dev (აშშ დილერები)",
+      "name_en": "auto.dev (US dealers)",
+      "kind": "api",
+      "base_url": "https://api.auto.dev",
+      "auth": "api_key",
+      "provider": "autodev_listings",
+      "config": {
+        "compare_currency": "USD"
+      }
+    },
+    {
+      "code": "dummyjson_fashion",
+      "profile_code": "FASHION_DISCOUNT",
+      "name_ka": "DummyJSON — ტანსაცმელი და ფეხსაცმელი",
+      "name_en": "DummyJSON — apparel & footwear",
+      "config": {
+        "host": "dummyjson.com",
+        "ref_prefix": "DJ",
+        "currency": "USD",
+        "auto_connect": true,
+        "fields": {
+          "discount": "discountPercentage",
+          "warranty": "warrantyInformation",
+          "shipping": "shippingInformation",
+          "returns": "returnPolicy",
+          "min_order": "minimumOrderQuantity",
+          "availability": "availabilityStatus"
+        },
+        "compare_currency": "GEL",
+        "attrs": {
+          "name": "title",
+          "brand": "brand",
+          "max_unit_price": "price"
+        },
+        "defaults": {
+          "condition": "NEW_ORIGINAL"
+        },
+        "categories": {
+          "mens-shoes": {
+            "category": "FOOTWEAR",
+            "size_run": [
+              "40",
+              "41",
+              "42",
+              "43",
+              "44",
+              "45"
+            ]
+          },
+          "womens-shoes": {
+            "category": "FOOTWEAR",
+            "size_run": [
+              "36",
+              "37",
+              "38",
+              "39",
+              "40",
+              "41"
+            ]
+          },
+          "mens-shirts": {
+            "category": "APPAREL",
+            "size_run": [
+              "S",
+              "M",
+              "L",
+              "XL",
+              "XXL"
+            ]
+          },
+          "tops": {
+            "category": "APPAREL",
+            "size_run": [
+              "XS",
+              "S",
+              "M",
+              "L"
+            ]
+          },
+          "womens-dresses": {
+            "category": "APPAREL",
+            "size_run": [
+              "XS",
+              "S",
+              "M",
+              "L"
+            ]
+          },
+          "womens-bags": {
+            "category": "ACCESSORY"
+          },
+          "sunglasses": {
+            "category": "ACCESSORY"
+          }
+        }
+      },
+      "kind": "api",
+      "base_url": "https://dummyjson.com",
+      "auth": "none",
+      "provider": "json_catalog"
+    },
+    {
+      "code": "dummyjson_import",
+      "profile_code": "IMPORT_LANDED_COST",
+      "name_ka": "DummyJSON — ელექტრონიკა",
+      "name_en": "DummyJSON — electronics",
+      "config": {
+        "host": "dummyjson.com",
+        "ref_prefix": "DJ",
+        "currency": "USD",
+        "auto_connect": true,
+        "fields": {
+          "discount": "discountPercentage",
+          "warranty": "warrantyInformation",
+          "shipping": "shippingInformation",
+          "returns": "returnPolicy",
+          "min_order": "minimumOrderQuantity",
+          "availability": "availabilityStatus"
+        },
+        "compare_currency": "GEL",
+        "attrs": {
+          "name": "title",
+          "brand": "brand",
+          "max_unit_price": "price"
+        },
+        "defaults": {
+          "quality_grade": "NEW",
+          "regions": "US"
+        },
+        "categories": {
+          "smartphones": {},
+          "tablets": {},
+          "laptops": {},
+          "mobile-accessories": {}
+        }
+      },
+      "kind": "api",
+      "base_url": "https://dummyjson.com",
+      "auth": "none",
+      "provider": "json_catalog"
+    },
+    {
+      "code": "dummyjson_auto",
+      "profile_code": "AUTO_AUCTION_AI",
+      "name_ka": "DummyJSON — ავტომობილები (აშშ)",
+      "name_en": "DummyJSON — vehicles (US)",
+      "config": {
+        "host": "dummyjson.com",
+        "ref_prefix": "DJ",
+        "currency": "USD",
+        "auto_connect": true,
+        "fields": {
+          "discount": "discountPercentage",
+          "warranty": "warrantyInformation",
+          "shipping": "shippingInformation",
+          "returns": "returnPolicy",
+          "min_order": "minimumOrderQuantity",
+          "availability": "availabilityStatus"
+        },
+        "compare_currency": "USD",
+        "attrs": {
+          "make": "brand",
+          "models": "title",
+          "budget": "price"
+        },
+        "defaults": {
+          "market": "US_DEALER",
+          "run_condition": "RUN_AND_DRIVE",
+          "title_types": "CLEAN"
+        },
+        "categories": {
+          "vehicle": {}
+        },
+        "items": {
+          "167": {
+            "year": 2022,
+            "odometer_max_km": 38000
+          },
+          "168": {
+            "year": 2023,
+            "odometer_max_km": 21000
+          },
+          "169": {
+            "year": 2024,
+            "odometer_max_km": 9000
+          },
+          "170": {
+            "year": 2023,
+            "odometer_max_km": 27000
+          },
+          "171": {
+            "year": 2022,
+            "odometer_max_km": 44000
+          }
+        }
+      },
+      "kind": "api",
+      "base_url": "https://dummyjson.com",
+      "auth": "none",
+      "provider": "json_catalog"
+    }
+  ],
+  "settings": [
+    {
+      "key": "watch_interval_min",
+      "section": "intensity",
+      "value_type": "int",
+      "default_value": 30,
+      "label_ka": "ხელახალი ძიება ყოველ",
+      "label_en": "Search again every",
+      "hint_ka": "რამდენად ხშირად ამოწმებს ლოდინში მყოფ მოთხოვნებს",
+      "hint_en": "How often waiting requests are checked again",
+      "unit": "min",
+      "min_value": 1,
+      "max_value": 1440,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 1
+    },
+    {
+      "key": "results_per_source",
+      "section": "intensity",
+      "value_type": "int",
+      "default_value": 50,
+      "label_ka": "შედეგები ერთ წყაროზე",
+      "label_en": "Results per source",
+      "hint_ka": "რამდენ შეთავაზებას იღებს თითო წყაროდან",
+      "hint_en": "How many offers it takes from each source",
+      "unit": null,
+      "min_value": 5,
+      "max_value": 500,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 2
+    },
+    {
+      "key": "top_n",
+      "section": "intensity",
+      "value_type": "int",
+      "default_value": 5,
+      "label_ka": "კანდიდატები სტრიქონზე",
+      "label_en": "Candidates per line",
+      "hint_ka": "საუკეთესო რამდენი შეგთავაზოთ",
+      "hint_en": "How many of the best it offers you",
+      "unit": null,
+      "min_value": 1,
+      "max_value": 20,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 3
+    },
+    {
+      "key": "weight_price",
+      "section": "ranking",
+      "value_type": "int",
+      "default_value": 40,
+      "label_ka": "ფასი",
+      "label_en": "Price",
+      "hint_ka": "რამდენად მნიშვნელოვანია დაბალი ფასი",
+      "hint_en": "How much a low price matters",
+      "unit": "%",
+      "min_value": 0,
+      "max_value": 100,
+      "options": null,
+      "is_locked": false,
+      "sum_group": "ranking",
+      "sort": 1
+    },
+    {
+      "key": "weight_quality",
+      "section": "ranking",
+      "value_type": "int",
+      "default_value": 30,
+      "label_ka": "ხარისხი და მდგომარეობა",
+      "label_en": "Quality and condition",
+      "hint_ka": "სასურველი პირობების დამთხვევა",
+      "hint_en": "Matching the preferred conditions",
+      "unit": "%",
+      "min_value": 0,
+      "max_value": 100,
+      "options": null,
+      "is_locked": false,
+      "sum_group": "ranking",
+      "sort": 2
+    },
+    {
+      "key": "weight_delivery",
+      "section": "ranking",
+      "value_type": "int",
+      "default_value": 20,
+      "label_ka": "მიწოდების ვადა",
+      "label_en": "Delivery time",
+      "hint_ka": "რამდენად მალე ჩამოვა",
+      "hint_en": "How soon it arrives",
+      "unit": "%",
+      "min_value": 0,
+      "max_value": 100,
+      "options": null,
+      "is_locked": false,
+      "sum_group": "ranking",
+      "sort": 3
+    },
+    {
+      "key": "weight_trust",
+      "section": "ranking",
+      "value_type": "int",
+      "default_value": 10,
+      "label_ka": "მომწოდებლის სანდოობა",
+      "label_en": "Supplier trust",
+      "hint_ka": "წარმატებული მიწოდებების წილი",
+      "hint_en": "Share of successful deliveries",
+      "unit": "%",
+      "min_value": 0,
+      "max_value": 100,
+      "options": null,
+      "is_locked": false,
+      "sum_group": "ranking",
+      "sort": 4
+    },
+    {
+      "key": "min_supplier_trust",
+      "section": "behaviour",
+      "value_type": "int",
+      "default_value": 60,
+      "label_ka": "მინიმალური სანდოობა",
+      "label_en": "Minimum trust",
+      "hint_ka": "ამაზე დაბალი სანდოობის მომწოდებელს არ შემოგთავაზებთ",
+      "hint_en": "Suppliers below this are not offered",
+      "unit": "%",
+      "min_value": 0,
+      "max_value": 100,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 1
+    },
+    {
+      "key": "substitutes_default",
+      "section": "behaviour",
+      "value_type": "bool",
+      "default_value": false,
+      "label_ka": "მსგავსი მისაღებია ნაგულისხმევად",
+      "label_en": "Substitutes allowed by default",
+      "hint_ka": "როცა მოთხოვნაში არ წერია",
+      "hint_en": "When the request doesn't say",
+      "unit": null,
+      "min_value": null,
+      "max_value": null,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 2
+    },
+    {
+      "key": "max_price_drift_pct",
+      "section": "behaviour",
+      "value_type": "percent",
+      "default_value": "2",
+      "label_ka": "ფასის მაქს. ცვლილება ყიდვამდე",
+      "label_en": "Max price change before buying",
+      "hint_ka": "ამაზე მეტზე ხელახლა გკითხავთ",
+      "hint_en": "Above this it asks you again",
+      "unit": "%",
+      "min_value": "0",
+      "max_value": "20",
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 3
+    },
+    {
+      "key": "notes_are_hints",
+      "section": "behaviour",
+      "value_type": "bool",
+      "default_value": true,
+      "label_ka": "შენიშვნა მხოლოდ მინიშნებაა",
+      "label_en": "Notes are hints only",
+      "hint_ka": "შენიშვნის ტექსტი ვერ შეცვლის ბიუჯეტს და კრიტერიუმებს",
+      "hint_en": "Note text can never change budget or criteria",
+      "unit": null,
+      "min_value": null,
+      "max_value": null,
+      "options": null,
+      "is_locked": true,
+      "sum_group": null,
+      "sort": 4
+    },
+    {
+      "key": "auto_buy_enabled",
+      "section": "approval",
+      "value_type": "bool",
+      "default_value": false,
+      "label_ka": "ავტომატური ყიდვა",
+      "label_en": "Automatic purchase",
+      "hint_ka": "როცა ყველა სავალდებულო პირობა სრულდება",
+      "hint_en": "When every required condition holds",
+      "unit": null,
+      "min_value": null,
+      "max_value": null,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 1
+    },
+    {
+      "key": "auto_buy_max_amount",
+      "section": "approval",
+      "value_type": "money",
+      "default_value": 100000,
+      "label_ka": "ავტომატურად მაქსიმუმ",
+      "label_en": "Automatically up to",
+      "hint_ka": "ამაზე მეტზე ყოველთვის გკითხავთ",
+      "hint_en": "Above this it always asks",
+      "unit": "GEL",
+      "min_value": 1,
+      "max_value": null,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 2
+    },
+    {
+      "key": "approval_timeout_min",
+      "section": "approval",
+      "value_type": "int",
+      "default_value": 10,
+      "label_ka": "დასტურის ვადა",
+      "label_en": "Approval window",
+      "hint_ka": "110 სტატუსის ლოდინის დრო",
+      "hint_en": "How long a 110 waits",
+      "unit": "min",
+      "min_value": 1,
+      "max_value": 60,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 3
+    },
+    {
+      "key": "approval_channel",
+      "section": "approval",
+      "value_type": "label",
+      "default_value": "EMAIL",
+      "label_ka": "დასტურის არხი",
+      "label_en": "Approval channel",
+      "hint_ka": "სად მოგივათ დასტურის მოთხოვნა",
+      "hint_en": "Where approval requests go",
+      "unit": null,
+      "min_value": null,
+      "max_value": null,
+      "options": [
+        "EMAIL",
+        "SMS",
+        "EMAIL_SMS"
+      ],
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 4
+    },
+    {
+      "key": "require_all_must",
+      "section": "approval",
+      "value_type": "bool",
+      "default_value": true,
+      "label_ka": "ყველა სავალდებულო პირობა",
+      "label_en": "All required conditions",
+      "hint_ka": "ავტომატური ყიდვა მხოლოდ ყველა ✓-ის შემთხვევაში",
+      "hint_en": "Automatic purchase only when every ✓ holds",
+      "unit": null,
+      "min_value": null,
+      "max_value": null,
+      "options": null,
+      "is_locked": true,
+      "sum_group": null,
+      "sort": 5
+    },
+    {
+      "key": "global_24h_limit",
+      "section": "approval",
+      "value_type": "money",
+      "default_value": 5000000,
+      "label_ka": "საერთო 24-საათიანი ლიმიტი",
+      "label_en": "Overall 24-hour limit",
+      "hint_ka": "ყველა ინდუსტრიაზე ერთად; ზემოთ — ლოდინი (120)",
+      "hint_en": "All industries together; above it the purchase waits (120)",
+      "unit": "GEL",
+      "min_value": 1,
+      "max_value": null,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 0
+    },
+    {
+      "key": "payment_rail",
+      "section": "approval",
+      "value_type": "label",
+      "default_value": "TBC",
+      "label_ka": "გადახდის არხი",
+      "label_en": "Payment rail",
+      "hint_ka": "რომლით გადაიხდის Guard: TBC ან Flitt (შენი შენახული ბარათით) ან Solana (USDC შენი საფულიდან)",
+      "hint_en": "What the Guard pays with: TBC or Flitt (your saved card) or Solana (USDC from your wallet)",
+      "unit": null,
+      "min_value": null,
+      "max_value": null,
+      "options": [
+        "TBC",
+        "FLITT",
+        "SOLANA"
+      ],
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 6
+    },
+    {
+      "key": "hold_on_approval",
+      "section": "approval",
+      "value_type": "bool",
+      "default_value": true,
+      "label_ka": "თანხის დაბლოკვა დასტურამდე",
+      "label_en": "Hold the amount until approved",
+      "hint_ka": "110-ზე თანხა ბარათზე იბლოკება; დადასტურებით ჩამოიჭრება, უარით ან ვადით — თავისუფლდება",
+      "hint_en": "On 110 the amount is held on the card; approve captures it, reject or timeout releases it",
+      "unit": null,
+      "min_value": null,
+      "max_value": null,
+      "options": null,
+      "is_locked": false,
+      "sum_group": null,
+      "sort": 7
+    }
+  ]
+}

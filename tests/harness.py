@@ -56,7 +56,7 @@ def build_system(tmp: Path, database_url: str, **settings: object) -> System:
         database_url=database_url,
         llm_provider="replay",
         payment_provider="mock",
-        **settings,
+        **({"demo_sample_activity": False} | settings),
     )  # type: ignore[arg-type]
     payments = TBCClient(
         name="mock",

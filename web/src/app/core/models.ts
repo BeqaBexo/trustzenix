@@ -156,6 +156,7 @@ export interface SolanaMethod {
 export interface PaymentSettings {
   preferred_rail: 'tbc' | 'solana';
   card: { mask: string | null; bound: boolean } | null;
+  flitt: { mask: string | null; bound: boolean; simulated: boolean; can_bind: boolean } | null;
   mandate_rails: string[];
   budget_usdc: Money | null;
   spent_usdc: Money;
