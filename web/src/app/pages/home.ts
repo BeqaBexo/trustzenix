@@ -5,6 +5,7 @@ import {
   computed,
   inject,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -36,6 +37,8 @@ interface InboxItem {
  * (GET /home/content, ADR-0026). Nothing is decided here and nothing is hard-coded.
  */
 @Component({
+  styleUrl: './home.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-home',
   imports: [CompanyPath, RouterLink, TPipe, DbTextPipe, Icon, TrustPipeline],
   changeDetection: ChangeDetectionStrategy.OnPush,

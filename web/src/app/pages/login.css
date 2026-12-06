@@ -1,0 +1,25 @@
+@reference "../../styles.css";
+
+/* Only this component uses these rules: they load with it, not with the first page (budget). */
+@layer components {
+  .login-brand {
+    /* the sidebar's own surface, floating with the same 12px inset and 28px corners */
+    @apply relative m-3 mb-0 flex flex-col justify-between overflow-hidden rounded-[28px] px-6 py-5 text-white
+      lg:sticky lg:top-3 lg:mb-3 lg:h-[calc(100dvh-1.5rem)] lg:px-14 lg:py-12;
+  }
+  .login-mark {
+    @apply grid size-11 place-items-center rounded-2xl text-graphite shadow-[0_8px_24px_rgb(184_146_74/0.35)];
+    background-image: linear-gradient(180deg, var(--color-gold-light), var(--color-gold-dark));
+  }
+  .login-claim { @apply max-w-lg font-display text-[42px] leading-[1.12] font-bold tracking-[-0.01em] text-white; }
+  .login-pt { @apply grid size-9 place-items-center rounded-xl bg-white/[0.06] text-gold-light ring-1 ring-white/10; }
+  .login-alt {
+    @apply flex min-h-12 w-full items-center justify-center gap-3 rounded-2xl border border-line bg-white px-4 py-2.5
+      text-[14.5px] font-semibold text-ink transition hover:border-gold hover:bg-gold-soft/40 focus-visible:ring-2
+      focus-visible:ring-gold focus-visible:outline-none disabled:opacity-60;
+  }
+  .login-alt-demo { @apply justify-start; }
+  .login-alt-icon { @apply grid size-9 shrink-0 place-items-center rounded-xl bg-graphite text-gold-light; }
+  .login-or { @apply my-7 flex items-center gap-3 text-[12px] text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line; }
+  .login-test { @apply flex items-center justify-center gap-1.5 rounded-xl bg-gold-soft px-3 py-2 text-[13px] text-gold-dark; }
+}

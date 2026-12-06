@@ -1,0 +1,44 @@
+@reference "../../styles.css";
+
+/* Only this component uses these rules: they load with it, not with the first page (budget). */
+@layer components {
+  .agent-track {
+    position: relative;
+    width: 3rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background: var(--color-ok);
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.2);
+    transition: background 200ms ease;
+  }
+  .agent-knob {
+    position: absolute;
+    top: 3px;
+    left: calc(100% - 1.75rem + 3px);
+    width: calc(1.75rem - 6px);
+    height: calc(1.75rem - 6px);
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+    transition: left 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stmt-toggle { display: inline-flex; min-height: 2.5rem; cursor: pointer; align-items: center; gap: 0.55rem; border-radius: 9999px; padding: 0 0.9rem 0 0.4rem; font-size: 13px; font-weight: 600; background: #fff; box-shadow: var(--shadow-card); }
+  .stmt-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+  .stmt-toggle .agent-track { width: 2.6rem; height: 1.5rem; background: #d6d0c4; }
+  .stmt-toggle .agent-knob { left: 3px; width: calc(1.5rem - 6px); height: calc(1.5rem - 6px); }
+  .stmt-toggle input:checked + .agent-track { background: var(--color-gold); }
+  .stmt-toggle input:checked + .agent-track .agent-knob { left: calc(100% - 1.5rem + 3px); }
+  .stmt-toggle input:focus-visible + .agent-track { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+  .stmt-sum { display: grid; gap: 0.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1rem 0; }
+  @media (min-width: 640px) {
+    .stmt-sum { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .stmt-sum > div { min-width: 0; border-radius: 14px; padding: 0.6rem 0.8rem; background: var(--color-paper); }
+  .stmt-sum dt { font-size: 11.5px; color: var(--color-muted); }
+  .stmt-sum dd { font-family: var(--font-display); font-size: 17px; font-weight: 800; white-space: nowrap; }
+  .stmt-sum .stmt-net { background: var(--color-gold-soft); }
+  .stmt-table td, .stmt-table th { font-size: 13px; }
+}
+@media print {
+  .stmt-page { break-before: page; margin-top: 0 !important; }
+}

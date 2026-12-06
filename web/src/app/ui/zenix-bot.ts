@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
@@ -21,6 +21,8 @@ interface Msg {
  * reports live facts with sources; it has no way to pay, approve or change anything.
  */
 @Component({
+  styleUrl: './zenix-bot.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-zenix-bot',
   imports: [CompanyPath, FormsModule, RouterLink, TPipe, Icon, Wordmark],
   changeDetection: ChangeDetectionStrategy.OnPush,

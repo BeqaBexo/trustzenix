@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, signal, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -21,6 +21,8 @@ type Step = 'password' | 'mfa' | 'forgot' | 'sent';
  * as they are left or submitted. Errors never reveal whether an account exists.
  */
 @Component({
+  styleUrl: './login.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-login',
   imports: [FormsModule, RouterLink, TPipe, Icon, Wordmark, FieldError],
   changeDetection: ChangeDetectionStrategy.OnPush,

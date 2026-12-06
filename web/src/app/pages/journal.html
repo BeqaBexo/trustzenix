@@ -78,7 +78,7 @@
             </td>
             <td><span class="jr-prio" [attr.data-p]="r.priority">{{ 'jl.prio.' + r.priority | dt }}</span></td>
             <td class="text-right tabular-nums">
-              @if (r.budget) { <b class="font-semibold text-ink">{{ r.budget }}</b> <span class="text-[12px] text-muted">{{ r.currency }}</span> }
+              @if (r.budget) { <b class="font-semibold text-ink">{{ r.budget }}</b> <span class="ms-1 text-[12px] text-muted">{{ r.currency }}</span> }
               @else { <span class="text-[12.5px] text-muted">{{ 'jl.noBudget' | dt }}</span> }
             </td>
             <td class="max-w-0">

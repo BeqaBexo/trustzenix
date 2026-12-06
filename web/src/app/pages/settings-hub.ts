@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal, ViewEncapsulation } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -14,6 +14,8 @@ import { Icon } from '../ui/icon';
  * the screen that already does that job. A section without its own page header gets one from the menu row.
  */
 @Component({
+  styleUrl: './settings-hub.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-settings-hub',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, CompanyPath, DbTextPipe, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,

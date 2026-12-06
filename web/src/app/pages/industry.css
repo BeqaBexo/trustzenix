@@ -1,0 +1,24 @@
+@reference "../../styles.css";
+
+/* Only this component uses these rules: they load with it, not with the first page (budget). */
+@layer components {
+  .ind-tabs { @apply mb-6 flex gap-1.5 overflow-x-auto rounded-2xl bg-white p-1.5 shadow-[var(--shadow-card)]; scrollbar-width: none; }
+  .ind-tab { @apply flex min-h-11 min-w-0 shrink-0 items-center gap-2 rounded-xl px-3.5 text-[14px] font-semibold text-muted transition hover:bg-paper hover:text-ink; }
+  .ind-tab-on { @apply bg-graphite text-white hover:bg-graphite hover:text-white; }
+  .ind-tab-mark { @apply grid size-6 shrink-0 place-items-center rounded-lg bg-gold-soft text-[12px] font-bold text-gold-dark; }
+  .ind-tab-on .ind-tab-mark { @apply bg-gradient-to-b from-gold-light to-gold-dark text-graphite; }
+  .ind-hero { @apply flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-5; }
+  .ind-title { @apply mt-1.5 font-display text-[28px] leading-tight font-semibold tracking-[-0.01em] text-ink md:text-[34px]; }
+  .ind-live { @apply inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-1 text-[12.5px] font-semibold text-ok; }
+  .ind-live-dot { @apply size-1.5 rounded-full bg-ok; }
+  .ind-pop-wrap { @apply relative inline-flex; }
+  .ind-info { @apply inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-2.5 py-1 text-[12.5px] font-semibold text-gold-dark ring-1 ring-gold/30 transition hover:bg-gold-soft/70 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none; }
+  .ind-pop { @apply absolute top-full left-0 z-40 mt-2 w-[min(26rem,calc(100vw-2rem))] rounded-2xl bg-white p-4 text-[14px] leading-relaxed text-ink shadow-[var(--shadow-lift)] ring-1 ring-gold/25; }
+  .ind-limit { @apply flex shrink-0 flex-col rounded-2xl bg-white px-5 py-3.5 shadow-[var(--shadow-card)]; }
+  .ind-limit-label { @apply text-[12.5px] text-muted; }
+  .ind-limit-value { @apply font-display text-[22px] font-semibold text-ink tabular-nums; }
+  .ind-flow { @apply mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))]; }
+  .ind-step { @apply relative flex items-start gap-3 rounded-2xl bg-white p-4 text-[14px] leading-snug text-ink shadow-[var(--shadow-card)]; }
+  .ind-step-n { @apply grid size-7 shrink-0 place-items-center rounded-full bg-paper text-[13px] font-bold text-gold-dark ring-1 ring-gold/30; }
+  .ind-panels { @apply mt-8 grid items-start gap-4 lg:grid-cols-2; }
+}

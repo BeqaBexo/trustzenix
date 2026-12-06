@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
@@ -22,6 +22,8 @@ import { IndustryOverview } from '../ui/industry-overview';
  * Every value is data from the server.
  */
 @Component({
+  styleUrl: './industry.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-industry',
   imports: [DatePipe, RouterLink, TPipe, Icon, IndustryAgent, IndustryEditor, IndustryFields, IndustryOverview],
   changeDetection: ChangeDetectionStrategy.OnPush,

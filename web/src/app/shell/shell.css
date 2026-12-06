@@ -1,0 +1,83 @@
+@reference "../../styles.css";
+
+/* Only this component uses these rules: they load with it, not with the first page (budget). */
+@layer components {
+  .nav-item {
+    position: relative;
+    color: rgb(255 255 255 / 0.84);
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+  .nav-item:hover {
+    background: rgb(255 255 255 / 0.07);
+    color: #fff;
+  }
+  .nav-icon {
+    color: var(--color-gold-light);
+  }
+  .nav-active,
+  .nav-active:hover {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgb(217 182 107 / 0.45), 0 6px 18px rgb(0 0 0 / 0.18);
+  }
+  .nav-active .nav-icon {
+    opacity: 1;
+  }
+  .nav-active::before {
+    content: '';
+    position: absolute;
+    left: -0.6rem;
+    top: 50%;
+    height: 1.5rem;
+    width: 4px;
+    translate: 0 -50%;
+    border-radius: 0 4px 4px 0;
+    background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold-dark));
+  }
+  .topbar {
+    background:
+      radial-gradient(80% 140% at 100% 0%, rgb(217 182 107 / 0.12), transparent 70%),
+      linear-gradient(180deg, var(--color-charcoal-top), var(--color-charcoal));
+    border-bottom: 1px solid rgb(255 255 255 / 0.06);
+  }
+  .brand-home {
+    cursor: pointer;
+    transition: background-color 180ms ease;
+  }
+  .brand-home:hover .brand-mark {
+    transform: translateY(-1px) scale(1.04);
+    filter: drop-shadow(0 6px 16px rgb(217 182 107 / 0.45));
+  }
+  .brand-home:focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 2px;
+  }
+  .brand-home:active .brand-mark {
+    transform: scale(0.97);
+  }
+  .budget-pill { background: #fff; box-shadow: var(--shadow-card); transition: box-shadow 200ms ease; }
+  .budget-pill:hover { box-shadow: var(--shadow-card), inset 0 0 0 1px var(--color-gold); }
+  .env-chip { @apply inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[12.5px] font-semibold text-muted shadow-[var(--shadow-card)]; }
+  .env-dot { @apply size-2 rounded-full bg-gold; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 25%, transparent); }
+  .agent-power {
+    @apply relative grid size-11 shrink-0 place-items-center rounded-full bg-white text-ok shadow-[var(--shadow-card)] transition
+      hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-60;
+  }
+  .agent-power-dot {
+    @apply absolute top-1.5 right-1.5 size-2.5 rounded-full bg-ok ring-2 ring-white;
+    animation: agent-pulse 2.4s ease-in-out infinite;
+  }
+  .agent-power-off { @apply bg-danger-soft text-danger; }
+  .agent-power-off .agent-power-dot { @apply bg-danger; animation: none; }
+  .agent-power-tip {
+    @apply pointer-events-none absolute top-[calc(100%+10px)] right-0 z-40 w-max max-w-60 rounded-xl bg-graphite px-3 py-2 text-left
+      text-[12px] leading-snug font-normal text-white/75 opacity-0 shadow-lg transition;
+    translate: 0 -4px;
+  }
+  .agent-power-tip b { @apply block text-[12.5px] font-semibold text-white; }
+  .agent-power:hover .agent-power-tip, .agent-power:focus-visible .agent-power-tip { opacity: 1; translate: 0 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .agent-power-dot { animation: none; }
+  }
+}

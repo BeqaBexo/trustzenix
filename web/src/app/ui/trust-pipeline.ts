@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, ViewEncapsulation } from '@angular/core';
 
 import { ContentTexts, DbTextPipe } from '../core/content';
 import { PipelineTx, StageDef, StageState, currentStage, pipelineOf } from '../core/pipeline';
@@ -11,6 +11,8 @@ import { Icon } from './icon';
  * the step that stopped it turns red. "The AI proposes, code decides", made visible.
  */
 @Component({
+  styleUrl: './trust-pipeline.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-trust-pipeline',
   imports: [DbTextPipe, Icon, AgentMascot],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -40,10 +40,10 @@ interface Recipient {
               <td>
                 <div class="flex flex-wrap gap-1.5">
                   @for (r of of(e.code); track r.id) {
-                    <span class="nr-chip">
+                    <span class="rc-chip">
                       <tt-icon [name]="r.channel === 'sms' ? 'phone' : 'send'" [size]="13" />
-                      {{ r.label ? r.label + ' · ' : '' }}{{ r.channel === 'sms' ? mask(r.address) : r.address }}
-                      <button type="button" class="nr-x" [attr.aria-label]="'nr.remove' | t" (click)="remove(r)"><tt-icon name="x" [size]="12" /></button>
+                      <span class="min-w-0 truncate" [attr.title]="r.channel === 'sms' ? mask(r.address) : r.address">{{ r.label ? r.label + ' · ' : '' }}{{ r.channel === 'sms' ? mask(r.address) : r.address }}</span>
+                      <button type="button" class="rc-x shrink-0" [attr.aria-label]="'nr.remove' | t" (click)="remove(r)"><tt-icon name="x" [size]="12" /></button>
                     </span>
                   } @empty {
                     <span class="text-[13px] text-muted">{{ 'nr.nobody' | t }}</span>

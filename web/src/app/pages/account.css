@@ -1,0 +1,30 @@
+@reference "../../styles.css";
+
+/* Only this component uses these rules: they load with it, not with the first page (budget). */
+@layer components {
+  .ac-hero { @apply mb-4 flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[var(--shadow-card)] sm:p-5; }
+  .ac-avatar { @apply grid size-14 shrink-0 place-items-center rounded-2xl text-[20px] font-bold text-white sm:size-16 sm:text-[22px]; background-image: linear-gradient(145deg, var(--color-gold-light), var(--color-gold-dark)); box-shadow: 0 8px 20px rgb(165 127 56 / 0.28); }
+  .ac-name { @apply flex min-w-0 items-center gap-2 font-[family-name:var(--font-display)] text-[20px] font-bold sm:text-[24px]; }
+  .ac-sub { @apply mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] text-muted; }
+  .ac-sep { @apply size-1 rounded-full bg-line; }
+  .ac-grid { @apply grid gap-4 lg:grid-cols-6; }
+  .ac-profile { @apply lg:col-span-4; }
+  .ac-health { @apply lg:col-span-2; }
+  .ac-companies { @apply lg:col-span-2; }
+  .ac-recent { @apply lg:col-span-4; }
+  .ac-field { @apply flex flex-col gap-1 text-[13px] font-semibold text-muted; }
+  .ac-ring { @apply relative grid size-14 shrink-0 place-items-center rounded-full text-[13px] font-bold text-ink; background: conic-gradient(var(--color-warn) calc(var(--p) * 1%), var(--color-line) 0); }
+  .ac-ring[data-full='true'] { background: conic-gradient(var(--color-ok) calc(var(--p) * 1%), var(--color-line) 0); }
+  .ac-ring::before { content: ''; @apply absolute inset-[5px] rounded-full bg-white; }
+  .ac-ring > span { @apply relative; }
+  .ac-check { @apply flex items-center gap-2.5 border-b border-line py-2 text-[13.5px] last:border-0; }
+  .ac-check-ico { @apply grid size-5 shrink-0 place-items-center rounded-full bg-warn-soft text-[#8a6210]; }
+  .ac-check-ok .ac-check-ico { @apply bg-ok-soft text-ok; }
+  .ac-check-ok { @apply text-muted; }
+  .ac-co { @apply flex items-center gap-3 rounded-xl px-2 py-2 text-[14px] transition hover:bg-paper; }
+  .ac-co-mark { @apply grid size-8 shrink-0 place-items-center rounded-lg bg-gold-soft text-[13px] font-bold text-gold-dark; }
+  @media (max-width: 639px) {
+    .ac-tabs { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); width: 100%; border-radius: 1.1rem; }
+    .ac-tabs button { flex-direction: column; justify-content: center; gap: 0.2rem; min-height: 3.4rem; padding: 0.35rem 0.4rem; border-radius: 0.85rem; font-size: 12px; line-height: 1.2; white-space: normal; text-align: center; }
+  }
+}

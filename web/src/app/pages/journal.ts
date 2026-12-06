@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -26,6 +27,8 @@ import { Pager, slicePage } from '../ui/pager';
  * the list refreshes itself while the agent works.
  */
 @Component({
+  styleUrl: './journal.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-journal',
   imports: [FormsModule, RouterLink, TPipe, DbTextPipe, Icon, Pager, CompanyPath],
   changeDetection: ChangeDetectionStrategy.OnPush,

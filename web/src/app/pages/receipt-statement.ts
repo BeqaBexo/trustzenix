@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, ViewEncapsulation } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
@@ -18,6 +18,8 @@ import { CompanyPath } from '../core/company';
  * browser, optionally followed by every receipt in full (each on its own page), or a CSV for accounting.
  */
 @Component({
+  styleUrl: './receipt-statement.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-receipt-statement',
   imports: [CompanyPath, DatePipe, RouterLink, TPipe, GelPipe, Icon, ReceiptDocument, Wordmark],
   changeDetection: ChangeDetectionStrategy.OnPush,

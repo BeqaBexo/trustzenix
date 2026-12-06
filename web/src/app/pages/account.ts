@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -38,6 +38,8 @@ interface Check {
  * (GET /account/content); the person edits only their own name and position, and the change is audited.
  */
 @Component({
+  styleUrl: './account.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-account',
   imports: [FormsModule, RouterLink, CompanyPath, TPipe, DbTextPipe, Icon, AccountSecurity, ActivityLog],
   changeDetection: ChangeDetectionStrategy.OnPush,

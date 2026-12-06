@@ -1,0 +1,66 @@
+@reference "../../styles.css";
+
+/* Only this component uses these rules: they load with it, not with the first page (budget). */
+@layer components {
+  .jl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; }
+  .jl-head-text { min-width: 0; flex: 1 1 22rem; }
+  .jl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .jl-live { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 11.5px; font-weight: 600; color: var(--color-ok); }
+  @media (min-width: 1024px) {
+    .jl-head { flex-wrap: nowrap; }
+    .jl-actions { flex-shrink: 0; }
+  }
+  @media (max-width: 639px) {
+    .jl-actions { width: 100%; }
+    .jl-actions > a { flex: 1 1 0; justify-content: center; }
+    .jl-search { max-width: none; flex-basis: 100%; }
+  }
+  .jl-title { margin-top: 2px; font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--color-ink); }
+  .jl-lead { margin-top: 4px; max-width: 44rem; font-size: 13.5px; line-height: 1.5; color: var(--color-muted); }
+  .jl-btn { min-height: 2.5rem !important; padding-inline: 1rem !important; font-size: 13.5px !important; white-space: nowrap; }
+  .jl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 1rem; border-radius: var(--radius-card); padding: 0.4rem; background: #fff; box-shadow: var(--shadow-card); }
+  .jl-chips { display: flex; gap: 0.2rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .jl-chip { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.45rem; min-height: 2.25rem; border-radius: 12px; padding: 0 0.7rem; font-size: 13px; font-weight: 600; color: var(--color-muted); transition: background 160ms ease, color 160ms ease; }
+  .jl-chip:hover { color: var(--color-ink); background: var(--color-paper); }
+  .jl-chip-n { min-width: 1.35rem; border-radius: 9999px; padding: 0.05rem 0.4rem; text-align: center; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--color-muted); background: var(--color-paper); }
+  .jl-chip[data-tone='info'] .jl-chip-n { color: #4338ca; background: #eef2ff; }
+  .jl-chip[data-tone='gold'] .jl-chip-n { color: var(--color-gold-dark); background: var(--color-gold-soft); }
+  .jl-chip[data-tone='ok'] .jl-chip-n { color: var(--color-ok); background: var(--color-ok-soft); }
+  .jl-chip-on, .jl-chip-on:hover { color: var(--color-ink); background: var(--color-gold-soft); box-shadow: inset 0 0 0 1px rgb(184 146 74 / 0.35); }
+  .jl-chip-on .jl-chip-n { color: var(--color-graphite) !important; background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold)) !important; }
+  .jl-search { display: flex; flex: 1 1 10rem; max-width: 20rem; align-items: center; gap: 0.5rem; height: 2.25rem; border-radius: 12px; padding: 0 0.75rem; background: var(--color-paper); }
+  .jl-search:focus-within { box-shadow: inset 0 0 0 2px var(--color-gold); }
+  .jl-list { margin-top: 0.85rem; overflow: hidden; border-radius: var(--radius-card); background: #fff; box-shadow: var(--shadow-card); }
+  .jl-table { display: none; width: 100%; table-layout: fixed; text-align: left; font-size: 14px; }
+  .jl-table th { border-bottom: 1px solid var(--color-line); padding: 0.7rem 1rem; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-muted); }
+  .jl-table td { border-bottom: 1px solid rgb(0 0 0 / 0.05); padding: 0.7rem 1rem; vertical-align: middle; }
+  .jl-table tbody tr { position: relative; cursor: pointer; transition: background 160ms ease; }
+  .jl-table tbody tr:hover { background: #fcf9f2; }
+  .jl-table tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--color-gold); }
+  .jl-table tbody tr:last-child td { border-bottom: 0; }
+  .jl-status { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; border-radius: 9999px; padding: 0.15rem 0.6rem 0.15rem 0.5rem; font-size: 12px; font-weight: 600; color: var(--color-muted); background: var(--color-paper); }
+  .jl-status[data-tone='gold'] { color: var(--color-gold-dark); background: var(--color-gold-soft); }
+  .jl-status[data-tone='info'] { color: #4338ca; background: #eef2ff; }
+  .jl-status[data-tone='ok'] { color: var(--color-ok); background: var(--color-ok-soft); }
+  .jl-status[data-tone='closed'] { color: #8b8b93; background: var(--color-paper); }
+  .jl-status-dot { position: relative; width: 6px; height: 6px; flex-shrink: 0; border-radius: 9999px; background: currentColor; }
+  .jl-status-live::after { content: ''; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid currentColor; opacity: 0; animation: hm-pulse 2s ease-out infinite; }
+  .jl-hint { display: block; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--color-muted); }
+  .jl-cards { display: grid; gap: 0.5rem; padding: 0.5rem; }
+  .jl-card { display: block; border-radius: 16px; padding: 0.8rem 0.9rem; box-shadow: inset 0 0 0 1px var(--color-line); }
+  .jl-card:hover { background: #fcf9f2; }
+  .jl-card .jl-hint { white-space: normal; }
+  .jl-empty { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; margin-top: 0.85rem; border-radius: var(--radius-card); padding: 2.5rem 1.25rem; text-align: center; background: radial-gradient(60% 80% at 50% 0%, rgb(217 182 107 / 0.12), transparent 70%), #fff; box-shadow: var(--shadow-card); }
+  .jl-empty-h { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--color-ink); }
+  .jl-empty-p { max-width: 30rem; font-size: 13.5px; line-height: 1.55; color: var(--color-muted); }
+  .jl-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0.4rem 0 0.6rem; }
+  .jl-steps li { display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; padding: 0.35rem 0.85rem 0.35rem 0.35rem; font-size: 13px; font-weight: 600; color: var(--color-ink); background: var(--color-paper); }
+  .jl-step-n { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 9999px; font-size: 12px; font-weight: 700; color: var(--color-graphite); background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold)); }
+  @media (min-width: 768px) {
+    .jl-table { display: table; }
+    .jl-cards { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jl-status-live::after { animation: none; }
+  }
+}

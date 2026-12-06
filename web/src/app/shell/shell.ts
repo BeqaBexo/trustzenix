@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, ViewEncapsulation } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
@@ -24,6 +24,8 @@ interface NavItem {
 }
 
 @Component({
+  styleUrl: './shell.css',
+  encapsulation: ViewEncapsulation.None, // prefixed classes, shared with child markup
   selector: 'tt-shell',
   imports: [CompanyPath, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, TPipe, GelPipe, Icon, Wordmark, ZenixBot, ConfirmDialog, StepUpDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,

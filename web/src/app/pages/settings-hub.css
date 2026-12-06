@@ -1,0 +1,28 @@
+@reference "../../styles.css";
+
+/* Only this component uses these rules: they load with it, not with the first page (budget). */
+@layer components {
+  .st-hub { @apply grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-6; }
+  .st-nav { @apply lg:sticky lg:top-4 lg:block lg:self-start; }
+  .st-nav-title { @apply hidden px-3 pb-2 font-[family-name:var(--font-display)] text-[19px] font-bold lg:block; }
+  .st-nav-part { @apply hidden px-3 pt-3 pb-1 text-[11px] font-bold tracking-wide text-muted uppercase lg:block; }
+  .st-nav-item { @apply flex min-h-9 shrink-0 items-center gap-2.5 rounded-lg px-3 text-[13.5px] font-semibold whitespace-nowrap text-muted transition hover:bg-white hover:text-ink; }
+  .st-nav-item tt-icon { @apply shrink-0; }
+  .st-nav-on { @apply bg-white text-ink shadow-[var(--shadow-card)]; }
+  .st-nav-on tt-icon { color: var(--color-gold-dark); }
+  .st-main { @apply min-w-0; }
+  .st-switch { @apply relative z-30; }
+  .st-switch-btn { @apply relative z-10 flex w-full items-center gap-3 rounded-2xl bg-white px-3.5 py-2.5 shadow-[var(--shadow-card)] transition active:scale-[0.99]; }
+  .st-switch-chev { @apply text-muted transition-transform duration-200; }
+  .st-switch-open { @apply rotate-180; }
+  .st-scrim { @apply fixed inset-0 z-0 cursor-default bg-graphite/10 backdrop-blur-[2px]; }
+  .st-menu { @apply absolute inset-x-0 top-[calc(100%+0.5rem)] z-10 max-h-[70dvh] overflow-y-auto overscroll-contain rounded-2xl bg-white p-2 pb-3 shadow-[0_18px_48px_rgb(0_0_0/0.16)]; animation: st-drop 0.18s ease-out; }
+  .st-menu-item { @apply flex items-center gap-3 rounded-xl px-2.5 py-2 text-[14px] transition hover:bg-paper; }
+  .st-menu-check { @apply invisible shrink-0 text-gold-dark; }
+  .st-menu-on { @apply bg-gold-soft/60; }
+  .st-menu-on .st-menu-check { @apply visible; }
+  @media (prefers-reduced-motion: reduce) {
+    .st-menu { animation: none; }
+  }
+  .st-head { margin-bottom: 1rem; }
+}
